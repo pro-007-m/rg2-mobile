@@ -32,7 +32,35 @@ try {
     $gradleSource = Get-Content -LiteralPath (Join-Path $repoRoot 'android/app/build.gradle') -Raw
     $versionMatch = [regex]::Match($gradleSource, "versionName\s+'(\d+\.\d+\.\d+)'")
     if (!$versionMatch.Success) { throw 'Cannot identify Android release version.' }
-    $report = [pscustomobject]@{version=$versionMatch.Groups[1].Value;apkVerified=$true;aabVerified=$true;certificateSha256=$apkCertificate;files=$files}
+    $version = $versionMatch.Groups[1].Value
+    $directUpdatePermissions = $false
+    $storeUpdatePermissionsAbsent = $false
+    if ([version]$version -ge [version]'1.3.0') {
+        $permissions = & (Join-Path $SdkDirectory 'build-tools/36.0.0/aapt2.exe') dump permissions $apk 2>&1
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot read APK permissions.' }
+        $permissionText = $permissions -join "`n"
+        $directUpdatePermissions = $permissionText -match '\bandroid\.permission\.INTERNET\b' -and
+            $permissionText -match '\bandroid\.permission\.REQUEST_INSTALL_PACKAGES\b'
+        if (!$directUpdatePermissions) { throw 'Direct APK does not contain both updater permissions.' }
+        # The AAB manifest is protobuf with UTF-8 manifest attribute values.
+        # Read the base manifest itself, not the embedded app assets or source tree.
+        $archive = [IO.Compression.ZipFile]::OpenRead($bundle)
+        try {
+            $entry = $archive.GetEntry('base/manifest/AndroidManifest.xml')
+            if (!$entry -or !$entry.Length -or $entry.Length -gt 1048576) { throw 'Store bundle has no valid base manifest.' }
+            $stream = $entry.Open()
+            try {
+                $bytes = [IO.MemoryStream]::new()
+                try { $stream.CopyTo($bytes); $storeManifest = [Text.Encoding]::UTF8.GetString($bytes.ToArray()) }
+                finally { $bytes.Dispose() }
+            } finally { $stream.Dispose() }
+            $storeUpdatePermissionsAbsent = $storeManifest -notmatch 'android\.permission\.(INTERNET|REQUEST_INSTALL_PACKAGES)' -and
+                $storeManifest -notmatch 'UpdateFileProvider'
+            if (!$storeUpdatePermissionsAbsent) { throw 'Store bundle retains direct updater permissions or provider.' }
+        } finally { $archive.Dispose() }
+    }
+    $report = [pscustomobject]@{version=$version;apkVerified=$true;aabVerified=$true;certificateSha256=$apkCertificate;files=$files;
+        directUpdatePermissions=$directUpdatePermissions;storeUpdatePermissionsAbsent=$storeUpdatePermissionsAbsent}
     $report | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $repoRoot 'android/app/build/outputs/build-verification.json') -Encoding utf8
     $report | ConvertTo-Json -Depth 5
 } finally { $env:JAVA_HOME = $savedJava }

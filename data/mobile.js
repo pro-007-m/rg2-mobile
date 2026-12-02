@@ -1,9 +1,9 @@
 /* Native Android integration. The library and solver stay fully local. */
 (() => {
   'use strict';
-  const VERSION='1.2.1', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
+  const VERSION='1.3.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const $=selector=>document.querySelector(selector);
-  let nativeInfo=null,menuObserver=null,initialized=false;
+  let nativeInfo=null,menuObserver=null,initialized=false,updateUi=null;
   function post(type,values={}) {
     if(typeof window.RG2NativePort?.postMessage!=='function')return false;
     window.RG2NativePort.postMessage(JSON.stringify({type,...values}));return true;
@@ -29,7 +29,7 @@
   const platform=window.RG2Platform={version:VERSION,releases:RELEASES,copy,post,
     theme(resolved){post('theme',{resolved});},openExternal,
     mobileSettings(){return `<section class="settings-block mobile-settings"><h2>На телефоне</h2><p>Поверни куб одним пальцем, приближай двумя. Коснись наклейки, чтобы раскрасить её. Системная кнопка «Назад» закрывает меню и изображения, затем возвращает на предыдущий экран.</p><label class="settings-row" for="mobile-awake"><span><strong>Не выключать экран в тренажёрах</strong><small>Таймер и решатель останутся видимыми во время практики.</small></span><input type="checkbox" id="mobile-awake"></label><div class="mobile-data-actions"><button class="action-button" id="mobile-export">Сохранить резервную копию</button><button class="action-button" id="mobile-import">Восстановить из копии</button></div><p>Копия содержит избранное, настройки, результаты и раскраску. Она хранится там, где ты выберешь.</p><button class="action-button" id="mobile-privacy">Конфиденциальность</button></section>`;},
-    updates(){return `<section class="settings-block app-updates"><h2>Обновления</h2><p id="update-current-version">TwistForge · Android ${VERSION}</p><p>Обновляй приложение в магазине, из которого оно установлено. Для версии из GitHub новый APK устанавливается поверх старого с сохранением данных.</p><a class="app-release-link" href="${RELEASES}" target="_blank" rel="noopener noreferrer">Открыть выпуски для Android</a></section>`;}
+    updates(){return `<section class="settings-block app-updates"><h2>Обновления</h2><p id="update-current-version">TwistForge · Android ${VERSION}</p><p id="android-update-store">Обновляй приложение в магазине, из которого оно установлено. Для версии из GitHub новый APK устанавливается поверх старого с сохранением данных.</p><div id="android-update-controls" hidden><p>Официальный APK из GitHub. Android попросит подтвердить установку поверх текущей версии.</p><div class="app-update-actions"><button type="button" class="action-button" id="android-update-check">Проверить обновления</button><button type="button" class="action-button update-install" id="android-update-download" hidden>Скачать APK</button><button type="button" class="action-button update-install" id="android-update-install" hidden>Установить обновление</button><button type="button" class="action-button" id="android-update-cancel" hidden>Отменить</button></div><progress id="android-update-progress" aria-label="Загрузка обновления" max="100" value="0" hidden></progress><p id="android-update-status" class="app-update-status" role="status" aria-live="polite"></p></div><a class="app-release-link" href="${RELEASES}" target="_blank" rel="noopener noreferrer">Открыть выпуски для Android</a></section>`;}
   };
   function awakeEnabled(){try{return localStorage.getItem('rg2.mobile.keepAwake')!=='false';}catch{return true;}}
   function syncAwake(){post('keep-awake',{enabled:awakeEnabled()&&document.visibilityState!=='hidden'&&window.RG2App?.state.route?.type==='tool'});}
@@ -87,7 +87,7 @@
   }
   function privacy(){
     let d=$('#mobile-privacy-dialog');
-    if(!d){d=document.createElement('dialog');d.id='mobile-privacy-dialog';d.className='mobile-dialog';d.innerHTML='<h2>Конфиденциальность</h2><p>TwistForge работает без регистрации, рекламы и аналитики. Библиотека, цвета куба, избранное, результаты и настройки обрабатываются и хранятся на этом устройстве.</p><p>Приложение не запрашивает доступ к камере, микрофону, контактам или геопозиции и само не отправляет данные на сервер. Видео, магазин и GitHub открываются отдельно в браузере. Для них действуют правила соответствующих сайтов.</p><p>Резервная копия создаётся и открывается только по твоей команде через системный выбор файла. Удаление данных приложения в настройках Android очищает локальный профиль; выбранные тобой внешние копии остаются у тебя.</p><form method="dialog"><button class="action-button">Закрыть</button></form>';document.body.append(d);}
+    if(!d){d=document.createElement('dialog');d.id='mobile-privacy-dialog';d.className='mobile-dialog';d.innerHTML='<h2>Конфиденциальность</h2><p>TwistForge работает без регистрации, рекламы и аналитики. Библиотека, цвета куба, избранное, результаты и настройки обрабатываются и хранятся на этом устройстве.</p><p>В версии из GitHub проверка и загрузка обновлений обращаются к GitHub только по твоей команде. Данные профиля в этих запросах не передаются. Видео, магазин и внешние ссылки открываются отдельно в браузере.</p><p>Резервная копия создаётся и открывается только по твоей команде через системный выбор файла. Удаление данных приложения в настройках Android очищает локальный профиль; выбранные тобой внешние копии остаются у тебя.</p><form method="dialog"><button class="action-button">Закрыть</button></form>';document.body.append(d);}
     d.showModal();
   }
   async function receivePuzzleImport(text){
@@ -101,7 +101,13 @@
     }catch(error){window.RG2App?.toast(error.message);return false;}
   }
   const mobile=window.RG2Mobile={back,receiveImport,receivePuzzleImport,exportData,validateImport,
-    receiveNativeInfo(value){if(value&&typeof value==='object')nativeInfo=value;},get nativeInfo(){return nativeInfo;}
+    receiveNativeInfo(value){
+      if(!value||typeof value!=='object')return;
+      nativeInfo=value;
+      if(value.githubUpdates===true&&typeof window.RG2NativePort?.postMessage==='function'&&!updateUi){
+        updateUi=import('./android-update.mjs').then(({mountAndroidUpdate})=>mountAndroidUpdate({document,window,post})).catch(()=>{updateUi=null;});
+      }
+    },get nativeInfo(){return nativeInfo;}
   };
   document.addEventListener('visibilitychange',syncAwake);
   window.addEventListener('rg2:pause',()=>{post('keep-awake',{enabled:false});window.dispatchEvent(new Event('blur'));});

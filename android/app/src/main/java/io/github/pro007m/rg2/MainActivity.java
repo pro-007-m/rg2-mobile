@@ -62,6 +62,7 @@ public final class MainActivity extends Activity {
     private static final int MAX_MESSAGE_CHARS = 2 * MAX_DATA_BYTES + 4096;
     private final ExecutorService documents = Executors.newSingleThreadExecutor();
     private WebView webView;
+    private AndroidUpdater updater;
     private FrameLayout content;
     private boolean keepAwakeRequested;
     private boolean destroyed;
@@ -77,6 +78,7 @@ public final class MainActivity extends Activity {
         content = new FrameLayout(this);
         content.setBackgroundColor(Color.rgb(245, 242, 235));
         webView = new WebView(this);
+        updater = new AndroidUpdater(this, status -> dispatch("twistforge:update", status.toString()));
         content.addView(webView, new FrameLayout.LayoutParams(-1, -1));
         setContentView(content);
         configureInsets();
@@ -129,6 +131,7 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setBlockNetworkLoads(true);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
@@ -170,8 +173,7 @@ public final class MainActivity extends Activity {
             @Override public void onPageFinished(WebView view, String url) {
                 if (isTrustedPage()) {
                     dispatchSystemTheme();
-                    evaluate("if(window.RG2Mobile&&window.RG2Mobile.receiveNativeInfo){window.RG2Mobile.receiveNativeInfo({version:"
-                        + JSONObject.quote(BuildConfig.VERSION_NAME) + ",sdk:" + Build.VERSION.SDK_INT + ",installer:null});}");
+                    dispatchNativeInfo();
                 }
             }
         });
@@ -213,9 +215,13 @@ public final class MainActivity extends Activity {
         switch (command) {
             case "ready":
                 dispatchSystemTheme();
-                evaluate("if(window.RG2Mobile&&window.RG2Mobile.receiveNativeInfo){window.RG2Mobile.receiveNativeInfo({version:"
-                    + JSONObject.quote(BuildConfig.VERSION_NAME) + ",sdk:" + Build.VERSION.SDK_INT + ",installer:null});}");
+                dispatchNativeInfo();
                 break;
+            case "update-status": updater.announce(); break;
+            case "update-check": updater.check(); break;
+            case "update-download": updater.download(); break;
+            case "update-cancel": updater.cancel(); break;
+            case "update-install": updater.install(); break;
             case "clipboard": {
                 String text = data.getString("text");
                 if (text.length() > 1024 * 1024) throw new IllegalArgumentException();
@@ -312,6 +318,10 @@ public final class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == AndroidUpdater.SETTINGS_REQUEST || requestCode == AndroidUpdater.INSTALL_REQUEST) {
+            updater.activityResult(requestCode);
+            return;
+        }
         if (requestCode != EXPORT_REQUEST && requestCode != IMPORT_REQUEST) return;
         if (!documentPickerOpen || pendingDocumentKind == null || requestCode != pendingDocumentRequest) return;
         String exportText = pendingExport;
@@ -425,6 +435,10 @@ public final class MainActivity extends Activity {
     private void dispatchSystemTheme() {
         dispatch("rg2:system-theme", "{dark:" + isSystemDark() + "}");
     }
+    private void dispatchNativeInfo() {
+        evaluate("window.RG2Mobile?.receiveNativeInfo({version:" + JSONObject.quote(BuildConfig.VERSION_NAME)
+            + ",sdk:" + Build.VERSION.SDK_INT + ",installer:null,githubUpdates:" + updater.isEnabled() + "});");
+    }
     private boolean isSystemDark() {
         return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
@@ -480,6 +494,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         destroyed = true;
+        if (updater != null) updater.close();
         documents.shutdown();
         pendingExport = null;
         pendingDocumentKind = null;

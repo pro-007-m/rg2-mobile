@@ -60,6 +60,9 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
     private boolean reviewDatabaseRestored;
     private boolean launcherIcons;
     private JSONObject launcherIconEvidence;
+    private boolean blindMode;
+    private boolean expectGithubUpdater;
+    private JSONObject githubUpdaterEvidence;
 
     @Override public void onCreate(Bundle arguments) {
         super.onCreate(arguments);
@@ -74,7 +77,9 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             String iconArgument = arguments.getString("launcherIcons", "false");
             require("true".equals(iconArgument) || "false".equals(iconArgument), "launcherIcons must be true or false");
             launcherIcons = "true".equals(iconArgument);
-            long maximum = reviewMode ? 240000 : virtualPuzzles ? 180000 : 90000;
+            blindMode = "true".equals(arguments.getString("blindMode"));
+            expectGithubUpdater = "true".equals(arguments.getString("githubUpdater"));
+            long maximum = reviewMode || blindMode ? 240000 : virtualPuzzles ? 180000 : 90000;
             try { limit = Math.max(40000, Math.min(maximum, Long.parseLong(arguments.getString("timeoutMs", String.valueOf(maximum))))); }
             catch (NumberFormatException ignored) { }
         }
@@ -95,16 +100,28 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             PackageInfo info = getTargetContext().getPackageManager().getPackageInfo(PACKAGE, PackageManager.GET_PERMISSIONS);
             targetVersionName = info.versionName;
             targetVersionCode = android.os.Build.VERSION.SDK_INT >= 28 ? info.getLongVersionCode() : info.versionCode;
+            boolean internet = false;
+            boolean installer = false;
             if (info.requestedPermissions != null) for (String permission : info.requestedPermissions) {
-                require(!"android.permission.INTERNET".equals(permission), "Offline target unexpectedly requests INTERNET permission");
+                if ("android.permission.INTERNET".equals(permission)) internet = true;
+                else if ("android.permission.REQUEST_INSTALL_PACKAGES".equals(permission)) installer = true;
+                else require((PACKAGE + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION").equals(permission),
+                    "Unexpected target permission: " + permission);
             }
-            record("native-offline-permissions", new JSONObject().put("internetPermission", false));
+            require(internet == expectGithubUpdater && installer == expectGithubUpdater,
+                "Target permissions do not match the requested release channel");
             Intent launch = new Intent().setClassName(PACKAGE, PACKAGE + ".MainActivity")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             activity = startActivitySync(launch);
             require(activity != null, "Target activity did not start");
             runOnMainSync(() -> webView = findWebView(activity.getWindow().getDecorView()));
             require(webView != null, "Target WebView not found");
+            AtomicReference<Boolean> blocked = new AtomicReference<>(false);
+            runOnMainSync(() -> blocked.set(webView.getSettings().getBlockNetworkLoads()));
+            require(blocked.get(), "WebView must not make network requests");
+            record("native-offline-permissions", new JSONObject()
+                .put("internetPermission", internet).put("requestInstallPackages", installer)
+                .put("webViewNetworkBlocked", blocked.get()));
             waitFor("app exposed", "Boolean(window.RG2App)", 10000);
             record("boot", runJs("""
                 const a=window.RG2App,ok=await a.ready;
@@ -113,6 +130,19 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 return {ready:ok,origin:location.origin,bootError:a.state.bootError,userAgent:navigator.userAgent};
                 """, 10000));
             storageBackup = evalObject("Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('rg2.')||k.startsWith('twistforge.')).map(k=>[k,localStorage.getItem(k)]))");
+            if (expectGithubUpdater) {
+                waitFor("GitHub update capability", "RG2Mobile.nativeInfo?.githubUpdates === true", 5000);
+                runJs("RG2App.navigate({type:'settings'});return { opened:true };", 4000);
+                waitFor("idle update controls", """
+                    document.querySelector('#android-update-status')?.dataset.phase==='idle'
+                    && !document.querySelector('#android-update-controls')?.hidden
+                    && !document.querySelector('#android-update-check')?.hidden
+                    && document.querySelector('#android-update-download')?.hidden
+                    && document.querySelector('#android-update-install')?.hidden
+                    """, 6000);
+                githubUpdaterEvidence = UpdaterSmoke.verifyPolicy().put("enabled", true)
+                    .put("webViewNetworkBlocked", blocked.get()).put("explicitOnly", true);
+            }
             record("catalog-and-local-resources", runJs("""
                 const a=RG2App,c=a.catalog;
                 if(c.phases.length!==60||a.items.size!==560)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
@@ -246,6 +276,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             screenshot("06-solver-portrait-paused");
             if (virtualPuzzles) runVirtualChecks();
             if (reviewMode) runReviewChecks();
+            if (blindMode) runBlindChecks();
         } catch (Throwable error) {
             failure = error;
             try { screenshot("failure"); } catch (Throwable ignored) { }
@@ -281,8 +312,10 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 .put("virtualPuzzlesRequested", virtualPuzzles).put("virtualDatabaseRestored", virtualDatabaseRestored)
                 .put("reviewModeRequested", reviewMode).put("reviewDatabaseRestored", reviewDatabaseRestored)
                 .put("launcherIconsRequested", launcherIcons).put("launcherIcons", launcherIconEvidence == null ? JSONObject.NULL : launcherIconEvidence)
+                .put("blindModeRequested", blindMode)
+                .put("githubUpdater", githubUpdaterEvidence == null ? JSONObject.NULL : githubUpdaterEvidence)
                 .put("checks", checks).put("screenshots", screenshots).put("storageRestored", restored)
-                .put("offlineEvidence", "No INTERNET permission; only APK-local same-origin resource requests")
+                .put("offlineEvidence", "WebView networking blocked; tests run in an offline emulator with APK-local resources")
                 .put("error", failure == null ? JSONObject.NULL : failure.toString());
             if (output != null) {
                 File reportFile = new File(output, "offline-smoke-result.json");
@@ -298,6 +331,50 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
     }
 
     /** Optional review extension preserves both historical smoke-test contracts. */
+    private void runBlindChecks() throws Exception {
+        runJs("""
+            const raw = "U2 F2 L' D2 R U F' L2 B2 R L2 B2 U R";
+            RG2App.navigate({type:'tool',id:'blind-3x3',scramble:raw});
+            return { opened: true };
+            """, 4000);
+        waitFor("blind lesson", "Boolean(document.querySelector('#tool-host')?.blindTool?.debug().result)", 12000);
+        record("blind-memo-replay", runJs("""
+            const host = document.querySelector('#tool-host'), tool = host.blindTool;
+            await tool.ready;
+            const click = selector => {
+              const control = host.querySelector(selector);
+              if (!control) throw Error('Missing blind control '+selector);
+              control.click();
+            };
+            const training = host.querySelector('[data-field=training]');
+            if (!training.checked) training.click();
+            if (tool.debug().visible !== 0 || host.querySelector('.blind-letter,.blind-equator')) throw Error('Visible hidden answer');
+            click('[data-action=reveal-one]');
+            if (tool.debug().visible !== 1) throw Error('Reveal one failed');
+            click('[data-action=reveal-all]');
+            const result = tool.debug().result;
+            const edges = result.edges.map(step => step.letter).join('');
+            const corners = result.corners.map(step => step.letter).join('');
+            if (edges !== 'КЁПОМВЛИЖЯЭ' || corners !== 'ЖВЁЯЕЭЗШМБУ' || result.parity.name !== 'экватор') {
+              throw Error('Wrong Chechnev chain');
+            }
+            const core = await import(new URL('./solver/core.mjs',location.href));
+            const replay = core.applyAlg(result.initial,result.steps.flatMap(step => step.moves));
+            if (!core.isSolved(replay)) throw Error('Blind replay did not solve');
+            click('[data-tab=steps]');
+            const initial = tool.debug();
+            if (!initial.renderer || initial.markers.length !== 2) throw Error('3D sticker markers missing');
+            click('[data-action=next]');
+            for(let i=0;i<60&&tool.debug().moveIndex!==1;i++)await new Promise(r=>setTimeout(r,40));
+            const moved = tool.debug();
+            if (moved.moveIndex!==1 || moved.visualState.every((color,index)=>color===initial.visualState[index])) {
+              throw Error('3D step did not update');
+            }
+            return { edges, corners, parity:result.parity.name, hiddenMode:true, replaySolved:true, markerCount:initial.markers.length, moveIndex:moved.moveIndex };
+            """, 12000));
+        screenshot("19-blind-memo");
+    }
+
     private void runReviewChecks() throws Exception {
         String appLabel = getTargetContext().getPackageManager().getApplicationLabel(getTargetContext().getApplicationInfo()).toString();
         require("TwistForge".equals(appLabel), "Visible Android application name was not renamed");

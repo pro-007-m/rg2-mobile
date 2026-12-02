@@ -107,7 +107,7 @@ try {
             throw 'The private key does not match the canonical release certificate. Restore the original signing backup.'
         }
     }
-    [string[]]$tasks = if ($Configuration -eq 'Release') { @(':app:assembleRelease', ':app:bundleRelease') } else { @(':app:assembleDebug') }
+    [string[]]$tasks = if ($Configuration -eq 'Release') { @(':app:assembleRelease') } else { @(':app:assembleDebug') }
     $gradleArgs = @('-p', $androidRoot, '--no-daemon', '--console=plain', '--max-workers=2')
     if ($IncludeInstrumentation) {
         $testBuildType = $Configuration.ToLowerInvariant()
@@ -115,9 +115,13 @@ try {
         $gradleArgs += '-Prg2TestBuildType=' + $testBuildType
     }
     if ($Offline) { $gradleArgs += '--offline' }
-    & (Join-Path $gradleRoot 'bin/gradle.bat') @gradleArgs @tasks
+    $gradle = Join-Path $gradleRoot 'bin/gradle.bat'
+    $channel = if ($Configuration -eq 'Release') { 'github' } else { 'store' }
+    & $gradle @gradleArgs "-PtwistForgeChannel=$channel" @tasks
     if ($LASTEXITCODE -ne 0) { throw 'Android build failed. See the Gradle diagnostics above.' }
     if ($Configuration -eq 'Release') {
+        & $gradle @gradleArgs '-PtwistForgeChannel=store' ':app:bundleRelease'
+        if ($LASTEXITCODE -ne 0) { throw 'Android store bundle build failed. See the Gradle diagnostics above.' }
         & (Join-Path $PSScriptRoot 'android-verify.ps1') -SdkDirectory $sdkRoot -JavaDirectory $javaRoot
     }
     if ($IncludeInstrumentation) {

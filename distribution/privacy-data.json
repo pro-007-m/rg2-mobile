@@ -1,7 +1,7 @@
 {
   "appId": "io.github.pro007m.rg2",
-  "versionName": "1.2.1",
-  "versionCode": 5,
+  "versionName": "1.3.0",
+  "versionCode": 6,
   "containsAds": false,
   "inAppPurchases": false,
   "requiresAccount": false,
@@ -15,5 +15,12 @@
   "externalLinks": "user initiated; opened outside WebView",
   "privacyPolicy": "https://pro-007-m.github.io/twistforge-mobile/privacy.html",
   "support": "https://github.com/pro-007-m/twistforge-mobile/issues",
-  "note": "Technical facts for store questionnaires. Age ratings, publisher identity and rights declarations must use the store-specific verified account information."
+  "note": "Technical facts for store questionnaires. Age ratings, publisher identity and rights declarations must use the store-specific verified account information.",
+  "directGitHubBuild": {
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.REQUEST_INSTALL_PACKAGES"
+    ],
+    "updates": "Only after the user checks or downloads. GitHub receives ordinary network request metadata, not app profile or training data. Android confirms installation."
+  }
 }

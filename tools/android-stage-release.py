@@ -206,22 +206,35 @@ def stage(root, qa_report):
     require(identity.get('installedApkSha256') == sha256(apk), 'QA APK identity differs from staged artifact')
     require(identity.get('signerSha256') == [pin] and identity.get('buildType') == 'release' and identity.get('releaseGateRequired') is True and
             identity.get('debuggable') is False and identity.get('testOnly') is False, 'QA target is not the canonical Release APK')
-    if tuple(map(int, version.split('.'))) >= (1, 1, 0):
+    version_parts = tuple(map(int, version.split('.')))
+    github_updater = version_parts >= (1, 3, 0)
+    if version_parts >= (1, 1, 0):
         required = {'virtual-game-boot', 'virtual-nxn50', 'virtual-polyhedra', 'virtual-ortega-worker', 'virtual-native-touch-and-restore'}
-        review = tuple(map(int, version.split('.'))) >= (1, 2, 0)
+        review = version_parts >= (1, 2, 0)
+        required_count = 21 if review else 18
         if review:
             required |= {'review-developer-unlock', 'review-edit-preview-persistence', 'review-native-document-roundtrip'}
-        require(len(qa['checks']) == (21 if review else 18) and all(sum(check.get('name') == name for check in qa['checks']) == 1 for name in required) and
+        if github_updater:
+            required.add('blind-memo-replay')
+            required_count += 1
+            require(qa.get('blindModeRequested') is True, 'Required blind memo QA is missing')
+        require(len(qa['checks']) == required_count and all(sum(check.get('name') == name for check in qa['checks']) == 1 for name in required) and
                 qa.get('virtualPuzzlesRequested') is True and qa.get('virtualDatabaseRestored') is True, 'Required virtual puzzle QA is missing')
         if review:
             require(qa.get('reviewModeRequested') is True and qa.get('reviewDatabaseRestored') is True, 'Required review mode QA is missing')
-    if tuple(map(int, version.split('.'))) >= (1, 2, 1):
+    if version_parts >= (1, 2, 1):
         icon_qa = qa.get('launcherIcons', {})
         require(qa.get('launcherIconsRequested') is True and icon_qa.get('passed') is True and
                 icon_qa.get('actualInstalledAdaptiveResource') is True and icon_qa.get('backgroundCount') == 1 and
                 icon_qa.get('foregroundCornersTransparent') is True and icon_qa.get('circleClippedPixels') == 0 and
                 icon_qa.get('squircleClippedPixels') == 0 and icon_qa.get('monochromeAvailable') is True,
                 'Required installed launcher icon QA is missing')
+    if github_updater:
+        update_qa = qa.get('githubUpdater', {})
+        require(verification.get('directUpdatePermissions') is True and verification.get('storeUpdatePermissionsAbsent') is True,
+                'Direct APK/store bundle update permissions were not verified')
+        require(all(update_qa.get(flag) is True for flag in ['enabled', 'webViewNetworkBlocked', 'explicitOnly', 'releasePolicyPassed']),
+                'Required installed Android updater QA is missing')
     target, existing, old_bundles = inspect_existing(root, version)
     require(not git_bytes(root, ['status', '--porcelain']).strip(), 'Commit release sources before staging')
     revision, source = release_source(root, existing)
@@ -259,8 +272,10 @@ def stage(root, qa_report):
                 'createdUtc': existing.get('createdUtc') if existing else datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
                 'signing': {'certificateSha256': pin, 'apkVerified': True},
                 'offlineAssets': {'files': audits[0]['expectedAssets'], 'sourceTreeSha256': tree.hexdigest(), 'apkByteForByte': True, 'windowsRuntimeFiles': 0},
-                'nativeQa': {'passed': True, 'checks': len(qa['checks']), 'api': qa['api'], 'durationMs': qa['durationMs'], 'internetPermission': False,
+                'nativeQa': {'passed': True, 'checks': len(qa['checks']), 'api': qa['api'], 'durationMs': qa['durationMs'], 'internetPermission': github_updater,
                              'versionName': qa.get('versionName', version), 'versionCode': qa.get('versionCode', code)}, 'files': files}
+    if github_updater:
+        manifest['nativeQa']['githubUpdater'] = qa['githubUpdater']
     if bundle.exists():
         stash_bundles(root, version, [bundle], {'buildVerification': verification, 'assetAudits': audits[1:]})
     return finish_public(root, version, manifest, old_bundles)

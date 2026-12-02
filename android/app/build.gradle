@@ -4,6 +4,12 @@ def secret = { name -> System.getenv(name) }
 def hasReleaseKey = ['RG2_SIGNING_STORE_FILE', 'RG2_SIGNING_STORE_PASSWORD',
     'RG2_SIGNING_KEY_ALIAS', 'RG2_SIGNING_KEY_PASSWORD'].every { secret(it) }
 def rg2TestBuildType = providers.gradleProperty('rg2TestBuildType').getOrElse('debug')
+def updateChannel = providers.gradleProperty('twistForgeChannel').getOrElse('store')
+if (!(updateChannel in ['github', 'store'])) throw new GradleException('twistForgeChannel must be github or store')
+def githubUpdates = updateChannel == 'github'
+def pinFile = rootProject.file('release-certificate.sha256')
+def updatePin = pinFile.isFile() ? pinFile.getText('UTF-8').trim() : ''
+if (githubUpdates && !(updatePin ==~ /[0-9a-f]{64}/)) throw new GradleException('GitHub updates require the canonical public certificate pin')
 if (!(rg2TestBuildType in ['debug', 'release'])) {
     throw new GradleException('rg2TestBuildType must be debug or release')
 }
@@ -21,9 +27,11 @@ android {
         applicationId 'io.github.pro007m.rg2'
         minSdk 24
         targetSdk 36
-        versionCode 5
-        versionName '1.2.1'
+        versionCode 6
+        versionName '1.3.0'
         testInstrumentationRunner 'io.github.pro007m.rg2.OfflineSmokeInstrumentation'
+        buildConfigField 'boolean', 'GITHUB_UPDATES', githubUpdates.toString()
+        buildConfigField 'String', 'UPDATE_CERTIFICATE_SHA256', '"' + updatePin + '"'
     }
     buildFeatures { buildConfig true }
     compileOptions {
@@ -51,6 +59,12 @@ android {
         }
     }
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/rg2assets'))
+    if (githubUpdates) {
+        sourceSets.release.manifest.srcFile 'src/github/AndroidManifest.xml'
+        sourceSets.release.res.srcDir 'src/github/res'
+        sourceSets.debug.manifest.srcFile 'src/github/AndroidManifest.xml'
+        sourceSets.debug.res.srcDir 'src/github/res'
+    }
 }
 
 androidComponents {
@@ -74,5 +88,9 @@ tasks.register('syncWebAssets', Sync) {
     }
 }
 tasks.named('preBuild').configure { dependsOn 'syncWebAssets' }
+// Store bundles use the default channel and have no self-update permissions.
+tasks.matching { it.name == 'bundleRelease' }.configureEach {
+    doFirst { if (githubUpdates) throw new GradleException('Build the store bundle without -PtwistForgeChannel=github') }
+}
 
 dependencies { implementation 'androidx.webkit:webkit:1.18.0' }

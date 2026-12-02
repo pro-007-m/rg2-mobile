@@ -1,0 +1,38 @@
+{
+  "schema": "twistforge-shared-blind",
+  "version": 1,
+  "files": [
+    {
+      "path": "data/blind/core.mjs",
+      "sha256": "986a16f5153f197e6a6520e019c73c28a4f45ac17cf9efe8ff0e0fda10dd0455"
+    },
+    {
+      "path": "data/blind/tool.mjs",
+      "sha256": "a45be18e860baf9d254f034f9fcf63de78d55db846d89798470737b70845710b"
+    },
+    {
+      "path": "data/blind/view.css",
+      "sha256": "6994b90083386aa8d030cd162741e94c427f6c9bf648d66ef0559eb363d2fb8c"
+    },
+    {
+      "path": "data/blind/words.mjs",
+      "sha256": "624c34167e1db04ba135c315ba8a8fe316fa6a7519183e4e4cfbe6315a7ab5fe"
+    },
+    {
+      "path": "data/solver/renderer.mjs",
+      "sha256": "570fe16ac5e720d0c715ce882accda07f14678d12d87e08c1189062621203310"
+    },
+    {
+      "path": "tests/blind-core.test.mjs",
+      "sha256": "0d129654c738426272f136a08acdf2ef17be899443dcc0350acfed90a9f7a021"
+    },
+    {
+      "path": "tests/blind-ui.test.mjs",
+      "sha256": "ada3cdf757cca7c5242c8e55b6dcb4b4c6d4bb99a6fb7d2009bca84b5df053a8"
+    },
+    {
+      "path": "tests/blind-words.test.mjs",
+      "sha256": "6581e5802431773ba6a7acd5a1ed48c4180eb51696d334488365a757362e7911"
+    }
+  ]
+}

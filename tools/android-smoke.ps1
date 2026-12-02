@@ -12,6 +12,8 @@ param(
     [switch]$VirtualPuzzles,
     [switch]$ReviewMode,
     [switch]$LauncherIcons,
+    [switch]$BlindMode,
+    [switch]$GithubUpdater,
     [string]$SdkDirectory = '',
     [string]$JavaDirectory = ''
 )
@@ -36,6 +38,7 @@ $failure = $null
 $stage = 'verify-input'
 $expectedCheckCount = if ($VirtualPuzzles) { 18 } else { 13 }
 if ($ReviewMode) { $expectedCheckCount += 3 }
+if ($BlindMode) { $expectedCheckCount += 1 }
 function Capture-Command([string]$Name, [string]$Program, [string[]]$CommandArguments) {
     $lines = @(& $Program @CommandArguments 2>&1)
     $code = $LASTEXITCODE
@@ -105,11 +108,15 @@ try {
     $virtualFlag = if ($VirtualPuzzles) { 'true' } else { 'false' }
     $reviewFlag = if ($ReviewMode) { 'true' } else { 'false' }
     $iconFlag = if ($LauncherIcons) { 'true' } else { 'false' }
-    $smokeTimeout = if ($ReviewMode) { '240000' } elseif ($VirtualPuzzles) { '180000' } else { '90000' }
+    $blindFlag = if ($BlindMode) { 'true' } else { 'false' }
+    $updaterFlag = if ($GithubUpdater) { 'true' } else { 'false' }
+    $smokeTimeout = if ($ReviewMode -or $BlindMode) { '240000' } elseif ($VirtualPuzzles) { '180000' } else { '90000' }
     $report.virtualPuzzlesRequired = [bool]$VirtualPuzzles
     $report.reviewModeRequired = [bool]$ReviewMode
     $report.launcherIconsRequired = [bool]$LauncherIcons
-    $result = Adb-Command $stage @('shell','am','instrument','-w','-e','timeoutMs',$smokeTimeout,'-e','virtualPuzzles',$virtualFlag,'-e','reviewMode',$reviewFlag,'-e','launcherIcons',$iconFlag,'-e','requireRelease',$requireRelease,
+    $report.blindModeRequired = [bool]$BlindMode
+    $report.githubUpdaterRequired = [bool]$GithubUpdater
+    $result = Adb-Command $stage @('shell','am','instrument','-w','-e','timeoutMs',$smokeTimeout,'-e','virtualPuzzles',$virtualFlag,'-e','reviewMode',$reviewFlag,'-e','launcherIcons',$iconFlag,'-e','blindMode',$blindFlag,'-e','githubUpdater',$updaterFlag,'-e','requireRelease',$requireRelease,
         '-e','expectedApkSha256',$actualHash,'-e','expectedFixtureSha256',$report.testApkSha256,'-e','expectedSignerSha256',$ExpectedSignerSha256,'-e','expectedVersionName',$ExpectedVersionName,
         '-e','expectedVersionCode',[string]$ExpectedVersionCode,'io.github.pro007m.rg2.test/io.github.pro007m.rg2.OfflineSmokeInstrumentation')
     Require-Success $result 'Instrumentation command failed.'
@@ -131,6 +138,12 @@ try {
         }
     }
     if ($LauncherIcons -and (!$runtime.launcherIconsRequested -or !$runtime.launcherIcons.passed)) { throw 'Installed native launcher icon mask/themed verification did not pass.' }
+    if ($BlindMode -and (!$runtime.blindModeRequested -or @($runtime.checks | Where-Object { $_.name -eq 'blind-memo-replay' -and $_.passed }).Count -ne 1)) {
+        throw 'Blind training verification is missing.'
+    }
+    if ($GithubUpdater -and (!$runtime.githubUpdater.enabled -or !$runtime.githubUpdater.webViewNetworkBlocked)) {
+        throw 'GitHub updater capability or offline WebView verification is missing.'
+    }
     $identity = $runtime.installedTarget
     if (!$identity -or $identity.installedApkSha256 -ne $actualHash -or $identity.fixtureApkSha256 -ne $report.testApkSha256 -or $identity.signerSha256.Count -ne 1 -or
         $identity.signerSha256[0] -ne $ExpectedSignerSha256 -or $runtime.versionName -ne $ExpectedVersionName -or $runtime.versionCode -ne $ExpectedVersionCode) { throw 'Runtime identity does not match the frozen target APK.' }
