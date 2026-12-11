@@ -102,14 +102,17 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             targetVersionCode = android.os.Build.VERSION.SDK_INT >= 28 ? info.getLongVersionCode() : info.versionCode;
             boolean internet = false;
             boolean installer = false;
+            boolean camera = false;
             if (info.requestedPermissions != null) for (String permission : info.requestedPermissions) {
                 if ("android.permission.INTERNET".equals(permission)) internet = true;
                 else if ("android.permission.REQUEST_INSTALL_PACKAGES".equals(permission)) installer = true;
+                else if ("android.permission.CAMERA".equals(permission)) camera = true;
                 else require((PACKAGE + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION").equals(permission),
                     "Unexpected target permission: " + permission);
             }
             require(internet == expectGithubUpdater && installer == expectGithubUpdater,
                 "Target permissions do not match the requested release channel");
+            if (targetVersionCode >= 7) require(camera, "Missing camera scanner permission");
             Intent launch = new Intent().setClassName(PACKAGE, PACKAGE + ".MainActivity")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             activity = startActivitySync(launch);
@@ -121,6 +124,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             require(blocked.get(), "WebView must not make network requests");
             record("native-offline-permissions", new JSONObject()
                 .put("internetPermission", internet).put("requestInstallPackages", installer)
+                .put("cameraPermission", camera)
                 .put("webViewNetworkBlocked", blocked.get()));
             waitFor("app exposed", "Boolean(window.RG2App)", 10000);
             record("boot", runJs("""
@@ -219,6 +223,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
 
             evalObject("(RG2App.navigate({type:'tool',id:'cfop-solver'}),{navigated:true})");
             waitFor("solver mounts", "Boolean(document.querySelector('#tool-host')?.cfopSolver)", 8000);
+            if (targetVersionCode >= 7) verifyCubeScanner();
             record("solver-WebGL2", runJs("""
                 const host=document.querySelector('#tool-host'),d=host.cfopSolver.debug(),canvas=host.querySelector('.cfop-cube canvas');
                 canvas?.scrollIntoView({block:'center'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
@@ -477,6 +482,75 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
         runOnMainSync(() -> { try { java.lang.reflect.Field field = MainActivity.class.getDeclaredField("documentPickerOpen"); field.setAccessible(true); busy.set(field.getBoolean(activity)); }
             catch (ReflectiveOperationException error) { throw new AssertionError(error); } });
         return busy.get();
+    }
+
+    private void verifyCubeScanner() throws Exception {
+        boolean emulated = "true".equals(testArguments.getString("emulatedCamera"));
+        if (emulated) {
+            runJs("document.querySelector('[data-action=scan]').click();return {opened:true};", 3000);
+            waitFor("live emulated video", "document.querySelector('.cube-scan video')?.videoWidth>0", 12000);
+            screenshot("20-cube-camera");
+            runJs("""
+                const stream=document.querySelector('.cube-scan video').srcObject;
+                if(stream.getAudioTracks().length||!stream.getVideoTracks().length)throw Error('wrong camera tracks');
+                document.querySelector('[data-scan=close]').click();
+                if(stream.getTracks().some(track=>track.readyState!=='ended'))throw Error('camera not released');
+                return {stopped:true};
+                """, 3000);
+        }
+        JSONObject evidence = runJs("""
+            const host=document.querySelector('#tool-host');
+            const core=await import(new URL('./solver/core.mjs',location.href).href);
+            const {PALETTE}=await import(new URL('./solver/renderer.mjs',location.href).href);
+            const {ORDER,FRAME_FRACTION}=await import(new URL('./solver/scan-colors.mjs',location.href).href);
+            const state=core.applyAlg(core.SOLVED, "R U2 L' D B2 R F U' L2");
+            const canvas=document.createElement('canvas');
+            canvas.width=canvas.height=400;
+            const ctx=canvas.getContext('2d'),stream=canvas.captureStream(15);
+            const original=navigator.mediaDevices.getUserMedia;
+            const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+            const pitch=canvas.width*FRAME_FRACTION/3;
+            const edge=(canvas.width-3*pitch)/2;
+            navigator.mediaDevices.getUserMedia=async opts=>{
+                if(opts.audio!==false)throw Error('audio requested');
+                return stream;
+            };
+            const draw=face=>{
+                ctx.fillStyle='#24282b';ctx.fillRect(0,0,400,400);
+                for(let i=0;i<9;i++){
+                    ctx.fillStyle=PALETTE[state[face*9+i]];
+                    ctx.fillRect(edge+(i%3)*pitch+3,edge+Math.floor(i/3)*pitch+3,pitch-6,pitch-6);
+                }
+            };
+            try{
+                host.querySelector('[data-action=scan]').click();
+                for(const face of ORDER){
+                    const start=performance.now();
+                    while(!document.querySelector('.scan-review:not([hidden])')&&document.querySelector('.scan-progress .active')?.textContent.trim()===core.FACE_NAMES[face]){
+                        draw(face);
+                        if(performance.now()-start>5500)throw Error('scan '+face+' '+document.querySelector('.scan-feedback')?.textContent);
+                        await delay(95);
+                    }
+                }
+                if(!document.querySelector('.scan-review:not([hidden])')||document.querySelector('[data-scan=solve]').disabled)throw Error('invalid scan review');
+                if(stream.getTracks().some(track=>track.readyState!=='ended'))throw Error('stream still active');
+                if(document.querySelector('.cube-scan').scrollWidth>document.querySelector('.cube-scan').clientWidth+2)throw Error('camera overflow');
+                return {offline:true};
+            }finally{
+                navigator.mediaDevices.getUserMedia=original;
+                stream.getTracks().forEach(track=>track.stop());
+            }
+            """, 40000);
+        screenshot("21-cube-recheck");
+        runJs("""
+            const core=await import(new URL('./solver/core.mjs',location.href).href);
+            const state=core.applyAlg(core.SOLVED, "R U2 L' D B2 R F U' L2");
+            document.querySelector('[data-scan=edit]').click();
+            const input=document.querySelector('#tool-host').cfopSolver.debug().input;
+            if(state.some((value,i)=>value!==input[i]))throw Error('scanned colours mismatch');
+            return {matched:true};
+            """, 3000);
+        record("cube-camera-scan", evidence.put("emulatedVideo", emulated).put("matched", 54));
     }
 
     /** The optional extension preserves the original 13-check contract. */

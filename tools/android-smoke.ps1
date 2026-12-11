@@ -14,6 +14,7 @@ param(
     [switch]$LauncherIcons,
     [switch]$BlindMode,
     [switch]$GithubUpdater,
+    [switch]$EmulatedCamera,
     [string]$SdkDirectory = '',
     [string]$JavaDirectory = ''
 )
@@ -39,6 +40,7 @@ $stage = 'verify-input'
 $expectedCheckCount = if ($VirtualPuzzles) { 18 } else { 13 }
 if ($ReviewMode) { $expectedCheckCount += 3 }
 if ($BlindMode) { $expectedCheckCount += 1 }
+if ($ExpectedVersionCode -ge 7) { $expectedCheckCount += 1 }
 function Capture-Command([string]$Name, [string]$Program, [string[]]$CommandArguments) {
     $lines = @(& $Program @CommandArguments 2>&1)
     $code = $LASTEXITCODE
@@ -116,7 +118,8 @@ try {
     $report.launcherIconsRequired = [bool]$LauncherIcons
     $report.blindModeRequired = [bool]$BlindMode
     $report.githubUpdaterRequired = [bool]$GithubUpdater
-    $result = Adb-Command $stage @('shell','am','instrument','-w','-e','timeoutMs',$smokeTimeout,'-e','virtualPuzzles',$virtualFlag,'-e','reviewMode',$reviewFlag,'-e','launcherIcons',$iconFlag,'-e','blindMode',$blindFlag,'-e','githubUpdater',$updaterFlag,'-e','requireRelease',$requireRelease,
+    $cameraFlag = ([bool]$EmulatedCamera).ToString().ToLowerInvariant()
+    $result = Adb-Command $stage @('shell','am','instrument','-w','-e','timeoutMs',$smokeTimeout,'-e','virtualPuzzles',$virtualFlag,'-e','reviewMode',$reviewFlag,'-e','launcherIcons',$iconFlag,'-e','blindMode',$blindFlag,'-e','githubUpdater',$updaterFlag,'-e','emulatedCamera',$cameraFlag,'-e','requireRelease',$requireRelease,
         '-e','expectedApkSha256',$actualHash,'-e','expectedFixtureSha256',$report.testApkSha256,'-e','expectedSignerSha256',$ExpectedSignerSha256,'-e','expectedVersionName',$ExpectedVersionName,
         '-e','expectedVersionCode',[string]$ExpectedVersionCode,'io.github.pro007m.rg2.test/io.github.pro007m.rg2.OfflineSmokeInstrumentation')
     Require-Success $result 'Instrumentation command failed.'

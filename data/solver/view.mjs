@@ -2,6 +2,7 @@ import { createRenderer,PALETTE } from './renderer.mjs';
 import { SOLVED,FACE_NAMES,applyAlg } from './core.mjs';
 import { orientForCross,determineCrossColor } from './orientation.mjs';
 import { stageCopy } from './trace.mjs';
+import { openScanner } from './scanner.mjs';
 const NAMES=['Белый','Красный','Зелёный','Жёлтый','Оранжевый','Синий'];
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const movesText=c=>Array.isArray(c.moves)?c.moves.join(' '):String(c.moves||c.alg||'');
@@ -17,6 +18,26 @@ export function createSolverView(container,callbacks={},settings={}){
   <details class="cfop-editor" open><summary>Раскраска куба <span>54 наклейки · U R F D L B</span></summary><div class="cfop-editor-content"><div><div class="cfop-palette">${NAMES.map((n,i)=>`<button type="button" data-color="${i}" aria-label="${n}" style="--paint:${PALETTE[i]}"><i></i><span>${n}</span><b data-color-count="${i}">0/9</b></button>`).join('')}</div><p class="cfop-input-help">Выбери цвет и нажимай на наклейки развёртки или 3D-модели. Каждая грань показана снаружи. Центры задают цветовую схему.</p><div class="cfop-input-actions"><button type="button" data-action="clear">Очистить</button><button type="button" data-action="solved">Собранный куб</button><button type="button" data-action="demo">Новый скрамбл</button></div><button type="button" class="cfop-solve" data-action="solve">Проверить и найти решение</button></div><div class="cfop-net">${FACE_NAMES.map((face,f)=>`<div class="cfop-face cfop-face-${face}"><div class="cfop-face-label">${face}</div><div class="cfop-face-grid">${Array.from({length:9},(_,i)=>`<button type="button" data-sticker="${f*9+i}" class="${i===4?'is-center':''}" aria-label="${face}${i+1}">${i===4?face:''}</button>`).join('')}</div></div>`).join('')}</div></div></details>
   <p class="cfop-footnote">Рейтинг оценивает удобство, а не измеренное время. Для поиска CROSS/F2L показывается достигнутая глубина; остальные варианты остаются доступны.</p></section>`;
   const root=container.querySelector('.cfop-tool'),$=s=>root.querySelector(s);
+  const scanButton = document.createElement('button');
+  scanButton.type = 'button';
+  scanButton.className = 'scan-launch';
+  scanButton.dataset.action = 'scan';
+  scanButton.innerHTML = '<span class="scan-icon" aria-hidden="true"></span>Сканировать куб';
+  $('.cfop-local').replaceWith(scanButton);
+  let closeScanner;
+  function scan() {
+    if (busy || disposed || closeScanner) return;
+    closeScanner = openScanner(PALETTE, (colors, solve) => {
+      if (disposed) return;
+      setInput(colors);
+      callbacks.onInputChange?.(colors);
+      if (solve) callbacks.onSolve?.(colors, getSettings());
+      else {
+        $('.cfop-editor').open = true;
+        $('.cfop-editor').scrollIntoView({ block: 'start' });
+      }
+    }, () => { closeScanner = null; });
+  }
   let input=Array.from(SOLVED),selectedColor=0,candidates=[],recommendedId=null,visibleCount=12,disposed=false,allMoves=[],scrambleMoves=[],busy=false,frameColor=0,frame=null,liveMoves=[],liveDisplayToInput=[],timelineTrace={segments:[],activeId:null};
   const indexLabels=Uint8Array.from({length:54},(_,index)=>index);
   const config={crossColor:0,autoCrossColor:0,rankMode:'execution',pauseForChoice:false,prepareColl:false,speed:1,...settings};
@@ -86,9 +107,10 @@ export function createSolverView(container,callbacks={},settings={}){
     if(active){const bounds=box.getBoundingClientRect(),move=active.getBoundingClientRect();if(move.top<bounds.top+8)box.scrollTop+=move.top-bounds.top-8;else if(move.bottom>bounds.bottom-8)box.scrollTop+=move.bottom-bounds.bottom+8;}
     else if(!allMoves.length)box.scrollTop=0;
   }
-  function setBusy(value){busy=Boolean(value);renderer.setEditable(!busy);root.querySelectorAll('[data-choose]').forEach(b=>b.disabled=busy);$('[data-action="solve"]').disabled=busy;root.querySelectorAll('[data-sticker]').forEach(b=>b.disabled=busy);}
+  function setBusy(value){busy=Boolean(value);scanButton.disabled=busy;renderer.setEditable(!busy);root.querySelectorAll('[data-choose]').forEach(b=>b.disabled=busy);$('[data-action="solve"]').disabled=busy;root.querySelectorAll('[data-sticker]').forEach(b=>b.disabled=busy);}
   function click(event){const target=event.target.closest('button');if(!target||!root.contains(target))return;if(target.dataset.color!==undefined){selectedColor=Number(target.dataset.color);root.querySelectorAll('[data-color]').forEach(node=>node.setAttribute('aria-pressed',String(Number(node.dataset.color)===selectedColor)));return;}if(target.dataset.sticker!==undefined){paint(Number(target.dataset.sticker));return;}if(target.dataset.choose){callbacks.onChoose?.(target.dataset.choose);return;}
     const action=target.dataset.action;
+    if(action==='scan')return scan();
     if(action==='clear'){const next=new Array(54).fill(255);for(let f=0;f<6;f++)next[f*9+4]=input[f*9+4]<6?input[f*9+4]:f;setInput(next);callbacks.onInputChange?.(Array.from(input));}
     else if(action==='solved'){setInput(SOLVED);callbacks.onInputChange?.(Array.from(input));}
     else if(action==='camera')renderer.resetCamera();
@@ -114,5 +136,5 @@ export function createSolverView(container,callbacks={},settings={}){
   function inputEvent(event){if(event.target.dataset.setting==='speed')change(event);}
   root.addEventListener('click',click);root.addEventListener('change',change);root.addEventListener('input',inputEvent);
   updateInput();
-  return {renderer,setInput,setScramble,setFrameColor,getFrame,getInput:()=>Array.from(input),getSettings,showStatus:setStatus,showValidation,showCandidates,setTimeline,setBusy,collapseEditor(){root.querySelector('.cfop-editor').open=false;},expandEditor(){root.querySelector('.cfop-editor').open=true;},dispose(){disposed=true;renderer.dispose();root.removeEventListener('click',click);root.removeEventListener('change',change);root.removeEventListener('input',inputEvent);container.replaceChildren();}};
+  return {renderer,setInput,setScramble,setFrameColor,getFrame,getInput:()=>Array.from(input),getSettings,showStatus:setStatus,showValidation,showCandidates,setTimeline,setBusy,collapseEditor(){root.querySelector('.cfop-editor').open=false;},expandEditor(){root.querySelector('.cfop-editor').open=true;},dispose(){disposed=true;closeScanner?.();renderer.dispose();root.removeEventListener('click',click);root.removeEventListener('change',change);root.removeEventListener('input',inputEvent);container.replaceChildren();}};
 }

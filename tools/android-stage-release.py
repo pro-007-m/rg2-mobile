@@ -218,6 +218,9 @@ def stage(root, qa_report):
             required.add('blind-memo-replay')
             required_count += 1
             require(qa.get('blindModeRequested') is True, 'Required blind memo QA is missing')
+        if version_parts >= (1, 4, 0):
+            required.add('cube-camera-scan')
+            required_count += 1
         require(len(qa['checks']) == required_count and all(sum(check.get('name') == name for check in qa['checks']) == 1 for name in required) and
                 qa.get('virtualPuzzlesRequested') is True and qa.get('virtualDatabaseRestored') is True, 'Required virtual puzzle QA is missing')
         if review:

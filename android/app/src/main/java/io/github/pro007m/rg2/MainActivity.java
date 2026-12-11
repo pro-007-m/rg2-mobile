@@ -1,11 +1,13 @@
 package io.github.pro007m.rg2;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
@@ -19,6 +21,7 @@ import android.webkit.ConsoleMessage;
 import android.webkit.JsPromptResult;
 import android.webkit.JsResult;
 import android.webkit.CookieManager;
+import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -56,6 +59,9 @@ public final class MainActivity extends Activity {
     private static final String START_URL = ORIGIN + "/assets/www/index.html";
     private static final int EXPORT_REQUEST = 4101;
     private static final int IMPORT_REQUEST = 4102;
+    private static final int CAMERA_REQUEST = 4103;
+    private PermissionRequest pendingCamera;
+    private boolean cameraPromptOpen;
     private static final int MAX_DATA_BYTES = 8 * 1024 * 1024;
     // The JSON envelope escapes quotes/backslashes in the document a second
     // time. Still bound the message while admitting every valid 8MiB export.
@@ -178,6 +184,26 @@ public final class MainActivity extends Activity {
             }
         });
         webView.setWebChromeClient(new WebChromeClient() {
+            @Override public void onPermissionRequest(PermissionRequest request) {
+                String[] resources = request.getResources();
+                if (!isTrustedPage() || !isTrustedOrigin(request.getOrigin()) || cameraPromptOpen
+                        || resources.length != 1 || !PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resources[0])) {
+                    request.deny();
+                    return;
+                }
+                if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                    request.grant(new String[] { PermissionRequest.RESOURCE_VIDEO_CAPTURE });
+                    return;
+                }
+                pendingCamera = request;
+                cameraPromptOpen = true;
+                requestPermissions(new String[] { Manifest.permission.CAMERA }, CAMERA_REQUEST);
+            }
+
+            @Override public void onPermissionRequestCanceled(PermissionRequest request) {
+                if (pendingCamera == request) pendingCamera = null;
+            }
+
             @Override public boolean onJsConfirm(WebView view, String url, String message, JsResult result) {
                 if (!isTrustedPage()) { result.cancel(); return true; }
                 new AlertDialog.Builder(MainActivity.this).setTitle("TwistForge").setMessage(message)
@@ -376,6 +402,21 @@ public final class MainActivity extends Activity {
         });
     }
 
+    @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code != CAMERA_REQUEST) return;
+        cameraPromptOpen = false;
+        PermissionRequest request = pendingCamera;
+        pendingCamera = null;
+        if (request == null) return;
+        if (isTrustedPage() && isTrustedOrigin(request.getOrigin()) && results.length == 1
+                && results[0] == PackageManager.PERMISSION_GRANTED && Manifest.permission.CAMERA.equals(permissions[0])) {
+            request.grant(new String[] { PermissionRequest.RESOURCE_VIDEO_CAPTURE });
+        } else {
+            request.deny();
+        }
+    }
+
     private static boolean isTrustedOrigin(Uri uri) {
         return uri != null && "https".equalsIgnoreCase(uri.getScheme()) && HOST.equalsIgnoreCase(uri.getHost())
             && (uri.getPort() == -1 || uri.getPort() == 443) && uri.getUserInfo() == null;
@@ -494,6 +535,10 @@ public final class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         destroyed = true;
+        if (pendingCamera != null) {
+            pendingCamera.deny();
+            pendingCamera = null;
+        }
         if (updater != null) updater.close();
         documents.shutdown();
         pendingExport = null;

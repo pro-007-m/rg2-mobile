@@ -1,7 +1,7 @@
 /* Native Android integration. The library and solver stay fully local. */
 (() => {
   'use strict';
-  const VERSION='1.3.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
+  const VERSION='1.4.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const $=selector=>document.querySelector(selector);
   let nativeInfo=null,menuObserver=null,initialized=false,updateUi=null;
   function post(type,values={}) {
@@ -87,7 +87,7 @@
   }
   function privacy(){
     let d=$('#mobile-privacy-dialog');
-    if(!d){d=document.createElement('dialog');d.id='mobile-privacy-dialog';d.className='mobile-dialog';d.innerHTML='<h2>Конфиденциальность</h2><p>TwistForge работает без регистрации, рекламы и аналитики. Библиотека, цвета куба, избранное, результаты и настройки обрабатываются и хранятся на этом устройстве.</p><p>В версии из GitHub проверка и загрузка обновлений обращаются к GitHub только по твоей команде. Данные профиля в этих запросах не передаются. Видео, магазин и внешние ссылки открываются отдельно в браузере.</p><p>Резервная копия создаётся и открывается только по твоей команде через системный выбор файла. Удаление данных приложения в настройках Android очищает локальный профиль; выбранные тобой внешние копии остаются у тебя.</p><form method="dialog"><button class="action-button">Закрыть</button></form>';document.body.append(d);}
+    if(!d){d=document.createElement('dialog');d.id='mobile-privacy-dialog';d.className='mobile-dialog';d.innerHTML='<h2>Конфиденциальность</h2><p>TwistForge работает без регистрации, рекламы и аналитики. Библиотека, цвета куба, избранное, результаты и настройки обрабатываются и хранятся на этом устройстве.</p><p>Камера включается по твоей команде в решателе. Кадры обрабатываются только в памяти устройства. Сохраняется подтверждённая раскраска.</p><p>В версии из GitHub проверка и загрузка обновлений обращаются к GitHub только по твоей команде. Данные профиля в этих запросах не передаются. Видео, магазин и внешние ссылки открываются отдельно в браузере.</p><p>Резервная копия создаётся и открывается только по твоей команде через системный выбор файла. Удаление данных приложения в настройках Android очищает локальный профиль; выбранные тобой внешние копии остаются у тебя.</p><form method="dialog"><button class="action-button">Закрыть</button></form>';document.body.append(d);}
     d.showModal();
   }
   async function receivePuzzleImport(text){

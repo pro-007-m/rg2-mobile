@@ -5,7 +5,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.3.0';
+  const APP_VERSION='1.4.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -49,7 +49,7 @@
     {id:'pll', title:'PLL тренажер', icon:'assets/images/trainers/pll_trainer.png', description:'Распознавание PLL по сторонам кубика.'},
     {id:'alphabet', title:'Тренажер азбуки', icon:'assets/images/trainers/azbuka_trainer.png', description:'Буквы элементов для слепой сборки.'},
     {id:'blind-3x3', title:'Блайнд 3×3', icon:'assets/images/trainers/azbuka_trainer.png', description:'Разбери скрамбл по азбуке Чечнева, запомни образы и проверь шаги на 3D-кубе.'},
-    {id:'cfop-solver', title:'Решатель CFOP + COLL', icon:'assets/images/main3x3/main_2.png', description:'Раскрась куб и собери его по этапам с выбором алгоритмов и 3D.'},
+    {id:'cfop-solver', title:'Решатель CFOP + COLL', icon:'assets/images/main3x3/main_2.png', description:'Отсканируй куб камерой или задай цвета вручную и собери его по этапам.'},
     {id:'virtual-puzzles', title:'Виртуальные головоломки', icon:'assets/images/main3x3/main_2.png', description:'Собирай кубы 2×2–50×50, пирамиды и додекаэдры. Касания, свайпы и подсказки.'}
   ];
   function normalizeTool(id) { return ({azbuka:'alphabet',plltest:'pll',scrmbl:'scramble',scrambler:'scramble'})[String(id).toLowerCase()] || String(id).toLowerCase(); }

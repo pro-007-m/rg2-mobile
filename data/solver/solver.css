@@ -1,3 +1,4 @@
+@import url('./scanner.css');
 .cfop-tool{--cfop-unpainted:#89929c;--muted:#5e7068;max-width:1300px;margin:auto;overflow-anchor:none}
 [data-theme=graphite] .cfop-tool{--muted:#a4b1c5}
 .cfop-tool .eyebrow{font-size:12px}

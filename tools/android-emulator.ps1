@@ -6,6 +6,7 @@ param(
     [ValidateSet(35,36)][int]$ApiLevel = 36,
     [ValidateRange(1536,8192)][int]$Memory = 3072,
     [ValidateRange(2,8)][int]$Cores = 4,
+    [switch]$EmulatedCamera,
     [string]$ImageDirectory = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -88,8 +89,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Cannot start the isolated ADB server.' }
 $logStem = if ($ApiLevel -eq 36 -and $Port -eq 5584 -and $Memory -eq 3072 -and $Cores -eq 4) { 'emulator-qa' } else { 'emulator-qa-' + $ApiLevel + '-' + $Port }
 $stdout = Join-Path $cacheRoot ($logStem + '.stdout.log')
 $stderr = Join-Path $cacheRoot ($logStem + '.stderr.log')
+$rearCamera = if ($EmulatedCamera) { 'emulated' } else { 'none' }
 $emulatorArguments = @('-avd', $name, '-no-window', '-no-audio', '-no-boot-anim', '-no-snapshot',
-    '-no-metrics', '-camera-back', 'none', '-camera-front', 'none', '-gpu', 'swiftshader_indirect',
+    '-no-metrics', '-camera-back', $rearCamera, '-camera-front', 'none', '-gpu', 'swiftshader_indirect',
     '-port', [string]$Port, '-memory', [string]$Memory, '-cores', [string]$Cores)
 $process = Start-Process -FilePath (Join-Path $SdkDirectory 'emulator/emulator.exe') -ArgumentList $emulatorArguments `
     -WindowStyle Hidden -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
