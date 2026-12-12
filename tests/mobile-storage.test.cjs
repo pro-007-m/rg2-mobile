@@ -17,6 +17,15 @@ test('complete current desktop settings are accepted byte-for-byte without mutat
  });
  const before=JSON.stringify(entries);assert.equal(storage.validateEntries(entries),entries);assert.equal(JSON.stringify(entries),before);
 });
+test('OLL backup retains personal grips and trial history and rejects corrupted records',()=>{
+ const item={preferred:null,personal:{raw:"R U R'",rotation:"y'"},results:{balance:{times:[2356],rating:4,note:'Правой рукой'}}};
+ const entries=encode({'rg2.oll.v1.20':item});
+ assert.equal(storage.validateEntries(entries),entries);
+ for(const change of [{personal:{raw:'F',rotation:'x'}},{results:{speed:{times:[0],rating:1,note:''}}}]){
+  assert.throws(()=>storage.validateEntries(encode({'rg2.oll.v1.20':{...item,...change}})),/замеры OLL/);
+ }
+ assert.throws(()=>storage.validateEntries(encode({'rg2.oll.v1.58':item})),/замеры OLL/);
+});
 test('a source-generated current scramble record is accepted',async()=>{
  const {createScramble}=await import('../data/solver/scramble.mjs');
  const record=createScramble(solved,{rng:()=>.25});

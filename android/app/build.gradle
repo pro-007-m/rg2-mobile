@@ -27,8 +27,8 @@ android {
         applicationId 'io.github.pro007m.rg2'
         minSdk 24
         targetSdk 36
-        versionCode 7
-        versionName '1.4.0'
+        versionCode 8
+        versionName '1.5.0'
         testInstrumentationRunner 'io.github.pro007m.rg2.OfflineSmokeInstrumentation'
         buildConfigField 'boolean', 'GITHUB_UPDATES', githubUpdates.toString()
         buildConfigField 'String', 'UPDATE_CERTIFICATE_SHA256', '"' + updatePin + '"'

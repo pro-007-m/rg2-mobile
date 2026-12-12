@@ -1,11 +1,12 @@
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
+  let ollUI;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.4.0';
+  const APP_VERSION='1.5.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -245,13 +246,32 @@
   }
   function card(item,index,{intro=false,description}={}) {
     const saved=favorites.has(item.id);
-    return `<article class="menu-card ${intro?'intro-card':''}"><button class="menu-open" data-open-item="${esc(item.id)}"><span class="menu-image">${item.icon?`<img src="${esc(asset(item.icon))}" alt="" loading="lazy">`:icon(item.kind==='submenu'?'cube':'book')}</span><span class="menu-copy"><span class="menu-index">${String(index+1).padStart(2,'0')}</span><h3 class="menu-title">${esc(item.title)}</h3>${description?`<p class="menu-description">${esc(description)}</p>`:''}</span>${icon('arrow','menu-arrow')}</button><button class="card-favorite" data-favorite="${esc(item.id)}" aria-label="${saved?'Убрать из избранного':'В избранное'}: ${esc(item.title)}" aria-pressed="${saved}" title="${saved?'Убрать из избранного':'В избранное'}">${icon('star')}</button></article>`;
+    return `<article class="menu-card ${intro?'intro-card':''}"><button class="menu-open" data-open-item="${esc(item.id)}"><span class="menu-image">${item.oll?ollUI.diagram(item.oll.pattern):item.icon?`<img src="${esc(asset(item.icon))}" alt="" loading="lazy">`:icon(item.kind==='submenu'?'cube':'book')}</span><span class="menu-copy"><span class="menu-index">${item.oll?'3×3':String(index+1).padStart(2,'0')}</span><h3 class="menu-title">${esc(item.title)}</h3>${description?`<p class="menu-description">${esc(description)}</p>`:''}</span>${icon('arrow','menu-arrow')}</button><button class="card-favorite" data-favorite="${esc(item.id)}" aria-label="${saved?'Убрать из избранного':'В избранное'}: ${esc(item.title)}" aria-pressed="${saved}" title="${saved?'Убрать из избранного':'В избранное'}">${icon('star')}</button></article>`;
   }
   function collectionFooter() {return `<div class="collection-footer"><span class="footer-text">${icon('book')} Схемы, алгоритмы и обучалки RG2.</span><span class="footer-mark">learn. solve. repeat.</span></div>`;}
   function phaseName(phase) {return phases.get(phase.id)?.title || phaseTrail(phase.id).slice(-1)[0]?.title || phase.id;}
   function renderPhase() {
     const phase=phases.get(route.id);if(!phase){renderMissing();return;}
     const title=phaseName(phase);setBreadcrumbs(phaseTrail(phase.id));
+    if(ollUI && phase.id==='OLL'){
+      const rows=phase.items.map(item=>{
+        const {number,name,pattern}=item.oll;
+        const saved=favorites.has(item.id);
+        const personal=read('rg2.oll.v1.'+number,read('twistforge.oll.v1.'+number,{}))?.preferred;
+        return `<article class="oll-tile"><button class="oll-open" data-open-item="${item.id}">
+          <span class="oll-id">OLL ${number}${personal?' · МОЙ ВЫБОР':''}</span>
+          ${ollUI.diagram(pattern)}<strong>${esc(name)}</strong></button>
+          <button class="card-favorite" data-favorite="${item.id}" aria-label="Избранное · ${esc(item.title)}" aria-pressed="${saved}">${icon('star')}</button></article>`;
+      });
+      $('#content').innerHTML=`<div class="oll-collection"><header><div class="eyebrow">3×3 · CFOP</div>
+        <h1 class="page-title">Ориентация последнего слоя</h1>
+        <p>57 случаев OLL. Смотри сверху, передняя грань на схеме внизу. ${window.RG2Mobile?'Коснись рисунка, чтобы открыть урок.':'Стрелками выбери рисунок, нажми Enter, чтобы открыть урок.'}</p>
+        </header><div class="oll-grid">${rows.join('')}</div></div>`;
+      const controller=new AbortController();
+      toolDisposer=()=>controller.abort();
+      ollUI.gridKeys($('.oll-grid'),controller.signal);
+      return;
+    }
     const main3=/^MAIN_?3X3$/i.test(phase.id);const rootPhase=parents.get(phase.id)?.category;
     const image=phase.items.find(item=>item.icon && (!main3 || item.index===1))?.icon;
     const sub=main3?'От первой сборки до скоростных методов.':rootPhase?'Выберите головоломку или методику сборки.':'';
@@ -375,7 +395,36 @@
     const backRoute=isAboutItem(item)?{type:'settings'}:item.phaseId==='__EXTRAS__'?{type:'extras'}:{type:'phase',id:item.phaseId};
     const saved=favorites.has(item.id),video=videoLink(item);
     $('#content').innerHTML=`<div class="article-layout"><button class="back-link" data-route="${esc(JSON.stringify(backRoute))}">${icon('back')} ${esc(trail.slice(-1)[0]?.title || 'К разделу')}</button><header class="page-heading article-heading"><div><div class="eyebrow">${esc(trail.slice(-1)[0]?.title || 'Обучалка')}</div><h1 class="page-title">${esc(item.title)}</h1></div><div class="article-actions"><div class="page-size-controls" aria-label="Размер текста"><button class="icon-button" data-reader="small" title="Мелкий текст" aria-label="Мелкий текст">A−</button><button class="icon-button" data-reader="normal" title="Обычный текст" aria-label="Обычный текст">A</button><button class="icon-button" data-reader="large" title="Крупный текст" aria-label="Крупный текст">A+</button></div><button class="action-button ${saved?'saved':''}" data-favorite="${esc(item.id)}" aria-pressed="${saved}">${icon(saved?'check':'star')}<span>${saved?'В избранном':'В избранное'}</span></button></div></header>${video?`<div class="article-video"><a class="action-button" href="${esc(video)}" target="_blank" rel="noopener noreferrer">${icon('play')} Открыть видеоурок ${icon('arrow')}</a></div>`:''}<article class="article-body reader-${esc(readerSize)}" id="article-body"></article><div id="article-pagination"></div><div class="article-source">${icon('book')} Материалы RG2 · RubicsGuide</div></div>`;
-    if(item.html)prepareArticle($('#article-body'),item.html);
+    if(item.oll && ollUI){
+      const host=$('#article-body'),layout=host.closest('.article-layout');
+      layout.classList.add('snowflake-preview');
+      layout.querySelectorAll('.article-video,.article-source').forEach(node=>node.remove());
+      layout.querySelector('.eyebrow').textContent='3×3  /  OLL '+item.oll.number;
+      layout.querySelector('.page-title').textContent=item.oll.name;
+      layout.querySelector('.back-link').innerHTML=icon('back')+' Все 57 OLL';
+      const links=phases.get(item.phaseId).items;
+      const go=dir=>{const target=links[item.oll.number-1+dir];if(target)openItem(target.id);};
+      const adjacent=(dir,label)=>{const entry=links[item.oll.number-1+dir];
+        return `<button type="button" class="oll-adjacent" ${entry?'data-open-item="'+entry.id+'"':'disabled'} title="${esc(entry?.title??label)}" aria-label="${label}">${icon(dir<0?'back':'forward')}</button>`;};
+      const nav=document.createElement('nav');
+      nav.className='oll-nav';
+      nav.setAttribute('aria-label','Переход между уроками');
+      nav.append(layout.querySelector('.back-link'));
+      nav.insertAdjacentHTML('beforeend',`<div>${adjacent(-1,'Предыдущий OLL')} <span>${item.oll.number} / 57</span> ${adjacent(1,'Следующий OLL')}</div>
+        <small>← → уроки　 ↑ ↓ варианты　 Shift + ← → ходы</small>`);
+      layout.prepend(nav);
+      layout.querySelector('.article-actions').insertAdjacentHTML('afterbegin',
+        `<button type="button" class="action-button oll-practice">${icon('timer')}Мои замеры</button>`);
+      host.classList.replace('article-body','snowflake-lesson');
+      host.textContent='Подбираем алгоритмы…';
+      const controller=new AbortController();
+      toolDisposer=()=>controller.abort();
+      import('./lessons/snowflake.mjs').then(module=>module.mount(host,{icon,toast,lesson:item.oll,navigate:go,signal:controller.signal})).catch(error=>{
+        if(controller.signal.aborted)return;
+        console.error(error);
+        host.textContent='Не удалось загрузить урок. Вернись в раздел OLL и открой его ещё раз.';
+      });
+    }else if(item.html)prepareArticle($('#article-body'),item.html);
     else $('#article-body').innerHTML=`<p>${video?'К этому разделу доступен видеоурок. Откройте его по ссылке выше.':'В этом разделе нет текстового описания.'}</p>`;
     const siblings=phases.get(item.phaseId)?.items || extraItems;
     const index=siblings.findIndex(other=>other.id===item.id),previous=index>0?siblings[index-1]:null,next=index>=0?siblings[index+1]:null;
@@ -406,7 +455,7 @@
     $('#content').innerHTML=`<div class="page-heading"><div class="eyebrow">По всей библиотеке</div><h1 class="page-title">Поиск</h1><p>Названия разделов, алгоритмы и текст обучалок.</p></div>`+(q?`<div class="search-meta"><span>«${esc(q)}» · найдено ${results.length}</span>${results.length>120?'<span>Показаны первые 120</span>':''}</div>`:'')+(results.length?`<div class="search-results">${results.slice(0,120).map(entry=>{
       let start=tokens.map(token=>entry.normalizedText.indexOf(token)).filter(index=>index>=0).sort((a,b)=>a-b)[0] || 0;start=Math.max(0,start-65);
       const snippet=(start?'…':'')+entry.text.slice(start,start+240)+(entry.text.length>start+240?'…':'');
-      return `<article class="search-result"><button class="result-open" data-open-item="${esc(entry.item.id)}"><span class="result-icon">${entry.item.icon?`<img src="${esc(asset(entry.item.icon))}" alt="" loading="lazy">`:icon('book')}</span><span class="result-copy"><span class="result-path">${esc(entry.path || 'Дополнительные материалы')}</span><strong class="result-title">${highlighter(entry.item.title,tokens)}</strong>${snippet?`<p class="result-snippet">${highlighter(snippet,tokens)}</p>`:''}</span></button><button class="card-favorite" data-favorite="${esc(entry.item.id)}" aria-pressed="${favorites.has(entry.item.id)}" title="В избранное" aria-label="В избранное: ${esc(entry.item.title)}">${icon('star')}</button></article>`;
+      return `<article class="search-result"><button class="result-open" data-open-item="${esc(entry.item.id)}"><span class="result-icon">${entry.item.oll?ollUI.diagram(entry.item.oll.pattern):entry.item.icon?`<img src="${esc(asset(entry.item.icon))}" alt="" loading="lazy">`:icon('book')}</span><span class="result-copy"><span class="result-path">${esc(entry.path || 'Дополнительные материалы')}</span><strong class="result-title">${highlighter(entry.item.title,tokens)}</strong>${snippet?`<p class="result-snippet">${highlighter(snippet,tokens)}</p>`:''}</span></button><button class="card-favorite" data-favorite="${esc(entry.item.id)}" aria-pressed="${favorites.has(entry.item.id)}" title="В избранное" aria-label="В избранное: ${esc(entry.item.title)}">${icon('star')}</button></article>`;
     }).join('')}</div>`:emptyState(q?'Ничего не найдено':'Что будем искать?',q?'Попробуйте другое название, формулу или короткую фразу.':'Введите название головоломки, алгоритм или фразу в строке поиска.'));
   }
   function modelImageControls() {
@@ -574,7 +623,9 @@
     try {
       const [catalogResult,trainerResult]=await Promise.allSettled([fetch('catalog.json').then(response=>{if(!response.ok)throw new Error('catalog '+response.status);return response.json();}),fetch('trainer-data.json').then(response=>response.ok?response.json():null)]);
       if(catalogResult.status!=='fulfilled')throw catalogResult.reason;
-      catalog=catalogResult.value;trainerData=trainerResult.status==='fulfilled'?trainerResult.value:null;indexCatalog(catalog);
+      catalog=catalogResult.value;trainerData=trainerResult.status==='fulfilled'?trainerResult.value:null;
+      if(window.TwistForgeLessons)ollUI=await window.TwistForgeLessons(catalog);
+      indexCatalog(catalog);
       route=normalizeRoute(routeFromHash() || read('rg2.lastRoute',null) || defaultRoute());
       if(route.type==='phase' && !phases.has(route.id))route=defaultRoute();
       if(route.type==='item' && !items.has(route.id))route=defaultRoute();

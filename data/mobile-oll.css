@@ -1,0 +1,59 @@
+/* Touch layout for the native WebView, including the on-screen keyboard. */
+body.mobile-device .oll-nav small { display:none }
+body.mobile-device .oll-nav { justify-content:space-between; margin:0 0 10px; gap:4px }
+body.mobile-device .oll-nav .back-link { margin:0 }
+body.mobile-device .oll-adjacent { padding:12px }
+body.mobile-device .oll-collection .page-title { font-size:clamp(23px,6.6vw,35px) }
+body.mobile-device .oll-grid { grid-template-columns:repeat(auto-fit,minmax(min(140px,44%),1fr)); gap:9px }
+body.mobile-device .oll-open { padding:12px 8px; gap:9px }
+body.mobile-device .oll-id { font-size:11px; margin-right:30px }
+body.mobile-device .oll-tile .card-favorite { opacity:1; top:2px; right:3px; width:37px; height:37px }
+body.mobile-device .snowflake-preview .article-heading { display:flex; flex-wrap:wrap; gap:10px }
+body.mobile-device .snowflake-preview .article-heading > div:first-child { padding-left:85px; min-height:80px }
+body.mobile-device .snowflake-preview .article-heading .oll-diagram { width:73px; height:73px }
+body.mobile-device .snowflake-preview .page-title { font-size:clamp(22px,6vw,31px); overflow-wrap:anywhere }
+body.mobile-device .sf-recognition { font-size:14px }
+body.mobile-device .snowflake-preview .article-actions { max-width:none; flex:1 0 100%; margin:0; justify-content:space-between; gap:6px }
+body.mobile-device .snowflake-preview .article-actions button { min-height:42px; font-size:13px }
+body.mobile-device .sf-viewport { top:35px }
+body.mobile-device .sf-stage { min-height:clamp(245px,40vh,360px) }
+body.mobile-device .sf-steps button { min-width:32px; min-height:38px }
+body.mobile-device .sf-controls { justify-content:space-between; gap:5px }
+body.mobile-device .sf-controls button[data-action=restart] { position:static }
+body.mobile-device .sf-controls .sf-play { flex:1; min-width:0; max-width:165px; font-size:14px }
+body.mobile-device .oll-panel { max-height:92vh; max-height:92dvh; padding:15px; width:min(94vw,800px); overscroll-behavior:contain }
+body.mobile-device .oll-panel header .icon-button { min-width:40px; min-height:40px }
+body.mobile-device .oll-panel header h2 { font-size:21px }
+body.mobile-device .oll-panel .lab-notes { padding-left:0; border:0 }
+body.mobile-device .oll-panel button { min-height:40px }
+body.mobile-device .oll-panel .lab-choices { gap:6px }
+body.mobile-device .oll-panel .lab-choices button { font-size:13px; padding:8px; line-height:1.28; overflow-wrap:anywhere }
+body.mobile-device .oll-panel .lab-choices button small { font-size:12px }
+body.mobile-device .oll-panel .lab-start { min-height:56px; width:100%; font-size:18px; touch-action:manipulation }
+body.mobile-device .oll-panel .lab-manual { flex-wrap:wrap }
+body.mobile-device .oll-panel .lab-manual label { gap:5px }
+body.mobile-device .oll-panel .lab-scale { margin:0 0 10px }
+body.mobile-device .oll-panel .personal-verdict { min-height:0 }
+@media(max-width:640px) {
+  body.mobile-device .oll-panel .lab-choices:has([data-measure="personal"]) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  body.mobile-device .oll-panel .personal-grips { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  body.mobile-device .personal-grips label { padding:8px }
+  body.mobile-device .personal-grips label .oll-diagram { width:65px; height:65px }
+  body.mobile-device .personal-actions { justify-content:stretch }
+  body.mobile-device .personal-actions [type=submit] { width:100%; order:-1 }
+  body.mobile-device .lab-setup { gap:8px; align-items:start }
+  body.mobile-device .lab-setup .oll-diagram { width:58px; height:58px }
+  body.mobile-device .oll-setup { grid-template-columns:1fr auto; gap:7px; padding:10px }
+  body.mobile-device .oll-setup-tools { gap:4px }
+  body.mobile-device .oll-setup .oll-demo { padding:9px; font-size:13px }
+  body.mobile-device .oll-setup-formula { padding:0; grid-row:2; grid-column:1/-1; border:none; word-spacing:0 }
+  body.mobile-device .sf-panel { padding:11px }
+  body.mobile-device .sf-progress { gap:6px; font-size:13px }
+  body.mobile-device .sf-camera { font-size:12px }
+}
+@media(max-width:370px) {
+  body.mobile-device .oll-panel .lab-choices { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  body.mobile-device .sf-controls .sf-play svg, body.mobile-device .oll-setup .oll-demo svg { display:none }
+  body.mobile-device .oll-setup-text span { font-size:12px }
+  body.mobile-device .lab-notes { min-width:0 }
+}

@@ -1,0 +1,94 @@
+import {
+  SOLVED, CORNER_FACELETS, EDGE_FACELETS, parseAlg, applyAlg, applyMove,
+  isF2L, isOLL, restoreFrameSequence
+} from '../solver/core.mjs';
+import { marks } from './oll.mjs';
+
+const stickers=Uint8Array.from({length:54},(_,i)=>i);
+const view=[0,1,2,3,4,5,6,7,8,9,10,11,18,19,20,36,37,38,45,46,47];
+const names=['белый','красный','зелёный','жёлтый','оранжевый','синий'];
+const colors=['#fafafa','#f52a32','#00cb62','#ffe600','#ff7900','#1767ed'];
+
+export function startingViews(setup) {
+  return ['','y','y2',"y'"].map(rotation=>{
+    const state=applyAlg(setup.frames.at(-1),rotation);
+    const front=names[state[22]],right=names[state[13]];
+    const pattern=view.map(i=>Number(state[i]===state[4])).join('');
+    const label=rotation?marks(rotation):'Без поворота';
+    const instruction=rotation
+      ? `После подготовки поверни весь куб ${marks(rotation)}. Спереди ${front} центр, справа ${right}.`
+      : 'Начни сразу после подготовки. Синий центр спереди, красный справа.';
+    return {state,pattern,rotation,label,front,right,color:colors[state[22]],instruction};
+  });
+}
+
+function permutations(xs){
+  if(!xs.length)return [[]];
+  return xs.flatMap(x=>permutations(xs.filter(y=>y!==x)).map(rest=>[x,...rest]));
+}
+const parity=sequence=>sequence.reduce((n,x,i)=>n+sequence.slice(0,i).filter(y=>y>x).length,0)%2;
+const permutations4=permutations([0,1,2,3]);
+const pairs=permutations4.flatMap(cp=>permutations4.filter(ep=>parity(cp)===parity(ep)).map(ep=>[cp,ep]));
+
+// Each cubie permutation uses the selected sticker orientation. Equal parity
+// leaves 24 × 12 legal last layers. Compute the move permutation only once.
+function allLastLayers(grip,moves) {
+  const solved=applyAlg(SOLVED,'x2 '+grip.rotation);
+  const map=applyAlg(stickers,moves);
+  const cube=solved.slice(),result=solved.slice();
+  const orientations=[CORNER_FACELETS,EDGE_FACELETS].map(tiles=>
+    tiles.slice(0,4).map(facelets=>facelets.findIndex(i=>grip.state[i]===solved[4])));
+  for(const [cp,ep] of pairs){
+    for(const [kind,tiles,permutation] of [[0,CORNER_FACELETS,cp],[1,EDGE_FACELETS,ep]]){
+      for(let pos=0;pos<4;pos++){
+        const dest=tiles[pos],from=tiles[permutation[pos]],offset=orientations[kind][pos];
+        for(let i=0;i<dest.length;i++)cube[dest[(i+offset)%dest.length]]=solved[from[i]];
+      }
+    }
+    for(let i=0;i<54;i++)result[i]=cube[map[i]];
+    if(!isOLL(result))return false;
+  }
+  return true;
+}
+
+function checkGrip(grip,moves){
+  const final=applyAlg(grip.state,moves);
+  const restore=restoreFrameSequence(final,grip.state);
+  const aligned=applyAlg(final,restore);
+  return {restore,f2l:isF2L(aligned),ok:isOLL(aligned)};
+}
+
+export function checkPersonal(views,raw,rotation) {
+  const grip=views.find(view=>view.rotation===rotation);
+  if(!grip)return {error:'Выбери положение куба.'};
+  if(typeof raw!=='string' || raw.length>1500)return {error:'Проверь длину записи.'};
+  let moves;
+  try {
+    moves=parseAlg(raw.replace(/([)\]])\s*[×*x]\s*(\d+)/g,'$1$2'));
+  } catch(error) {
+    return {error:'Проверь запись. '+error.message};
+  }
+  if(!moves.length)return {error:'Введи ходы алгоритма.'};
+  if(moves.length>150)return {error:'Слишком длинная формула. После раскрытия скобок допускается до 150 ходов.'};
+  const {ok,restore,f2l}=checkGrip(grip,moves);
+  if(!ok){
+    const matches=views.filter(v=>v!==grip && checkGrip(v,moves).ok);
+    if(matches.length)return {error:'Формула подходит для другого положения. Выбери подходящую схему.',matches};
+    return {error:f2l?'Первые два слоя целы, но жёлтая сторона не собрана. Проверь случай OLL и ходы.':
+      'Формула нарушает первые два слоя. Проверь ходы и направление поворотов.'};
+  }
+  if(!allLastLayers(grip,[...moves,...restore]))return {error:'Формула работает не при всех перестановках этого OLL.'};
+  const frames=[grip.state];
+  for(const move of moves)frames.push(applyMove(frames.at(-1),move));
+  const groups=[];
+  for(let i=0;i<moves.length;i+=4)groups.push(Math.min(4,moves.length-i));
+  const key='personal:'+rotation+':'+moves.join(' ');
+  return {plan:{
+    key:'personal',resultKey:key,title:'Личный',moves,groups,frames,view:grip,
+    source:{raw:raw.trim(),rotation},restore,
+    explanation:grip.instruction,
+    grip:grip.instruction+' Поворот для выбора хвата выполняй до запуска таймера.'
+  }};
+}
+
+export const planKey=plan=>plan.resultKey??plan.moves.join(' ');

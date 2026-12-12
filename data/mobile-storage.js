@@ -86,6 +86,16 @@
       if(typeof key!=='string'||!/^rg2\.[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(key)||key.split('.').some(part=>!part||forbidden.has(part))||seen.has(key))fail('ключи RG2');
       if(typeof raw!=='string'||raw.length>MAX_VALUE_CHARS||(total+=key.length+raw.length)>MAX_TOTAL_CHARS)fail('размер копии');
       seen.add(key);
+      if(key.startsWith('rg2.oll.')){
+        const label='мои замеры OLL',v=json(raw,label);
+        if(!/^rg2\.oll\.v1\.([1-9]|[1-4]\d|5[0-7])$/.test(key)||!isObject(v)||!isObject(v.results)||
+           !(v.preferred===null||text(v.preferred,1600,false))||
+           (v.personal!=null&&(!isObject(v.personal)||!text(v.personal.raw,1500,false)||!['','y',"y'",'y2'].includes(v.personal.rotation))))fail(label);
+        for(const row of Object.values(v.results)){
+          if(!isObject(row)||!integerIn(row.rating,0,5)||!text(row.note,600)||!arrayOf(ms=>integerIn(ms,1,3599999))(row.times))fail(label);
+        }
+        continue;
+      }
       if(key==='rg2.theme') {if(!['system','atelier','graphite'].includes(raw))fail('тема оформления');continue;}
       const validator=validators.get(key);
       if(validator){if(!validator.check(json(raw,validator.label)))fail(validator.label);}

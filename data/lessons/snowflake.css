@@ -1,0 +1,139 @@
+.snowflake-preview {
+  --sf-low: color-mix(in srgb, var(--ink) 45%, var(--muted));
+  --sf-radius: 15px;
+  max-width: 1140px;
+}
+.snowflake-preview .back-link { margin: 0 0 14px; font-size: 13px }
+.snowflake-preview .article-heading { padding: 0 0 23px; align-items: center }
+.snowflake-preview .article-heading > div:first-child { position: relative; padding-left: 103px }
+.snowflake-preview .eyebrow { font-size: 12px; color: var(--accent); margin: 0 0 3px; letter-spacing: 1.7px }
+.snowflake-preview .page-title { margin: 0; line-height: 1.16 }
+.sf-recognition { font-size: 15px; color: var(--sf-low); margin-top: 6px; line-height: 1.45 }
+.sf-face {
+  display: grid; grid-template-columns: repeat(3, 1fr); aspect-ratio: 1;
+  background: #21262d; border-radius: 7px; padding: 3px; gap: 2px;
+}
+.sf-face i { background: #68717b; border-radius: 3px }
+.snowflake-lesson {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 21px; font-size: 15px; line-height: 1.45;
+}
+.snowflake-lesson.reader-small { font-size: 14px }
+.snowflake-lesson.reader-large { font-size: 17px }
+.snowflake-lesson button { font: inherit; background: transparent; padding: 0; border: 0; color: inherit }
+.snowflake-lesson svg { width: 19px; height: 19px; flex-shrink: 0; display: block }
+.snowflake-lesson button:focus-visible, .snowflake-lesson select:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px;
+}
+.sf-player, .sf-choices { min-width: 0; display: flex; flex-direction: column }
+.sf-player { border: 1px solid var(--line); background: var(--surface); border-radius: var(--sf-radius); overflow: hidden }
+.sf-stage { position: relative; flex: 1; min-height: clamp(288px, 37vh, 418px) }
+.sf-viewport { position: absolute; inset: 0 }
+.sf-viewport canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab }
+.sf-viewport canvas:active { cursor: grabbing }
+.sf-stage .sf-camera, .sf-tempo select {
+  position: absolute; top: 15px; border: 1px solid var(--line); color: var(--sf-low);
+  background: var(--surface); border-radius: 8px; padding: 0 10px; height: 34px;
+  font: inherit; font-size: .88em; cursor: pointer;
+}
+.sf-stage .sf-camera:not([hidden]) { display: inline-flex; gap: 7px; align-items: center; left: 15px }
+.sf-tempo select { right: 15px; padding: 0 6px 0 9px }
+.sf-stage .sf-camera:hover, .sf-tempo select:hover { background: var(--soft); color: var(--accent) }
+.sf-flat { display: flex; height: 100%; align-items: center; justify-content: center; text-align: center; gap: 5% }
+.sf-flat > div { width: 24% }
+.sf-flat .sf-face { margin-top: 10px }
+.sf-cue, .sf-controls, .sf-play, .sf-control, .sf-progress, .sf-copy, .sf-title, .sf-note strong {
+  display: flex; gap: 10px; align-items: center;
+}
+.sf-cue { min-height: 45px; padding: 4px 12px; justify-content: center; color: var(--sf-low); text-align: center }
+.sf-cue strong { color: var(--accent); font: bold 1.18em Consolas, monospace }
+.sf-panel { padding: 16px 21px 20px; border-top: 1px solid var(--line) }
+.sf-progress { font-size: .92em; color: var(--sf-low); gap: 15px }
+.sf-counter { font-variant-numeric: tabular-nums }
+.sf-progress progress { appearance: none; height: 5px; border: 0; border-radius: 9px; flex: 1; min-width: 12px; width: auto; overflow: hidden }
+.sf-progress progress::-webkit-progress-bar { background-color: var(--line) }
+.sf-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 9px }
+.sf-progress .sf-copy { color: var(--accent); gap: 6px }
+.sf-copy:hover { text-decoration: underline }
+.sf-copy svg { width: 16px; height: 16px }
+.sf-steps, .sf-alg {
+  display: flex; align-items: center; flex-wrap: wrap; font: 600 1.16em/1.35 Consolas, monospace;
+  letter-spacing: .01em; gap: 5px 13px;
+}
+.sf-steps { min-height: 66px; padding: 12px 0; justify-content: center; gap: 6px 9px }
+.sf-steps span { display: inline-flex; gap: 1px }
+.sf-steps button { border-radius: 6px; min-width: 1.64em; height: 2em; font: inherit; transition: background .1s }
+.sf-steps button.is-done { color: var(--accent); background: var(--soft) }
+.sf-steps button:hover { background: var(--strong-soft) }
+.sf-steps button[aria-current] { color: var(--accent-contrast); background: var(--accent) }
+.sf-controls { justify-content: center; position: relative; gap: 9px }
+.sf-controls button { justify-content: center; height: 42px; border-radius: 9px; font-weight: 600 }
+.sf-controls .sf-control { width: 42px; border: 1px solid var(--line); color: var(--accent) }
+.sf-controls .sf-control:not(:disabled):hover { background: var(--soft) }
+.sf-controls button:disabled { opacity: .43; cursor: default }
+.sf-controls button[data-action=restart] { position: absolute; left: 0; border-color: transparent }
+.sf-controls .sf-play { width: 148px; color: var(--accent-contrast); background: var(--accent); gap: 8px }
+.sf-play:hover { filter: brightness(1.09) }
+.sf-play path { fill: currentColor }
+.sf-choices { gap: 12px }
+.sf-choices .sf-choice {
+  display: flex; flex-direction: column; flex: 1 0 auto; justify-content: center; gap: 9px;
+  text-align: left; width: 100%; border: 1px solid var(--line); border-radius: var(--sf-radius);
+  background: var(--surface); padding: 16px 20px; transition: background .16s, border-color .16s;
+}
+.sf-choice:hover { border-color: var(--accent) }
+.sf-choice[aria-pressed=true] {
+  background: color-mix(in srgb, var(--soft) 80%, var(--surface)); border-color: var(--accent);
+  box-shadow: inset 0 0 0 .5px var(--accent);
+}
+.sf-title { width: 100%; gap: 9px }
+.sf-title strong { font-size: 1.12em; font-weight: 600 }
+.sf-title > svg, .sf-note svg { color: var(--accent); width: 21px; height: 21px }
+.sf-count { color: var(--sf-low); font-size: .89em; margin-left: auto; white-space: nowrap }
+.sf-tick { border: 1px solid color-mix(in srgb, var(--muted) 55%, var(--line)); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0 }
+.sf-tick svg { width: 14px; height: 14px; visibility: hidden }
+.sf-choice[aria-pressed=true] .sf-tick { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent) }
+.sf-choice[aria-pressed=true] .sf-tick svg { visibility: visible }
+.sf-alg span { white-space: nowrap }
+.sf-alg span + span { padding-left: 13px; border-left: 1px solid color-mix(in srgb, var(--muted) 45%, var(--line)) }
+.sf-description, .sf-note p { color: var(--sf-low); font-size: .96em; line-height: 1.45 }
+.sf-note { padding: 5px 8px 0 }
+.sf-note strong { gap: 7px; font-weight: 600 }
+.sf-note p { margin: 5px 0 0 28px }
+@media (max-width: 1260px) {
+  .snowflake-lesson { gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .sf-panel, .sf-choices .sf-choice { padding: 13px 15px }
+  .sf-alg { gap: 5px 9px }
+  .sf-alg span + span { padding-left: 9px }
+  .sf-controls .sf-play { width: 137px }
+  .sf-steps { gap: 6px }
+  .sf-steps button { min-width: 1.5em }
+}
+@media (max-height: 860px) {
+  .page-content:has(.snowflake-preview) { padding-top: 16px }
+  .snowflake-preview .back-link { display: none }
+  .snowflake-preview .article-heading { padding-bottom: 15px }
+  .snowflake-preview .page-title { font-size: 33px }
+  .sf-recognition { margin-top: 2px; font-size: 14px }
+  .sf-stage { min-height: 245px }
+  .sf-choices { gap: 9px }
+  .sf-choices .sf-choice { gap: 6px; padding: 11px 15px }
+  .sf-cue { min-height: 35px }
+  .sf-panel { padding: 11px 15px 13px }
+  .sf-steps { padding: 7px 0; min-height: 51px }
+}
+@media (max-width: 1080px) {
+  .snowflake-preview .article-heading { flex-wrap: wrap; gap: 14px }
+  .sf-title { gap: 6px }
+  .sf-controls { justify-content: flex-end }
+  .sf-choices .sf-choice { padding: 12px }
+  .sf-stage .sf-camera, .sf-tempo select { top: 8px }
+  .sf-stage .sf-camera:not([hidden]) { left: 8px }
+  .sf-tempo select { right: 8px }
+  .sf-viewport { top: 28px }
+}
+@media (max-width: 965px) {
+  .snowflake-lesson { grid-template-columns: minmax(0, 1fr) }
+  .sf-controls { justify-content: center }
+  .sf-viewport { top: 0 }
+}

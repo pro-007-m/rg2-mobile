@@ -1,7 +1,7 @@
 /* Native Android integration. The library and solver stay fully local. */
 (() => {
   'use strict';
-  const VERSION='1.4.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
+  const VERSION='1.5.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const $=selector=>document.querySelector(selector);
   let nativeInfo=null,menuObserver=null,initialized=false,updateUi=null;
   function post(type,values={}) {
@@ -40,6 +40,8 @@
   }
   function closeMenu(){ $('#sidebar')?.classList.remove('expanded');syncMenu(); }
   function back(){
+    const editor=document.querySelector('dialog.oll-panel[open].editing .lab-edit');
+    if(editor){editor.click();return true;}
     if(window.TwistForgeReview?.handleBack?.())return true;
     const fullscreen=document.querySelector('.puz-fullscreen');
     if(fullscreen){fullscreen.classList.remove('puz-fullscreen');fullscreen.dispatchEvent(new Event('rg2:puzzle-fullscreen-change',{bubbles:true}));return true;}

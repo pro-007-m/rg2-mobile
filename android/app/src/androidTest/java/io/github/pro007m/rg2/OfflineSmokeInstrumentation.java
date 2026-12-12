@@ -147,6 +147,28 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 githubUpdaterEvidence = UpdaterSmoke.verifyPolicy().put("enabled", true)
                     .put("webViewNetworkBlocked", blocked.get()).put("explicitOnly", true);
             }
+            if (targetVersionCode >= 8) {
+                runJs("RG2App.openItem('OLL-5');return {opened:true};", 4000);
+                waitFor("interactive OLL", "Boolean(document.querySelector('.oll-demo') && document.querySelector('.sf-copy')?.dataset.copyAlgorithm)", 12000);
+                runJs("""
+                    const q=s=>document.querySelector(s);
+                    if(document.querySelectorAll('.sf-choice').length<3||!q('.oll-setup-formula').textContent.trim())throw Error('missing OLL choices or setup');
+                    q('.oll-practice').click();
+                    q('.lab-edit').click();
+                    const input=q('.personal-entry textarea');
+                    if(!input||document.querySelectorAll('.personal-grips label').length!==4)throw Error('missing grip selector');
+                    input.value=input.placeholder.replace('Например, ','');
+                    input.dispatchEvent(new Event('input',{bubbles:true}));
+                    return {opened:true};
+                    """, 5000);
+                waitFor("personal OLL verification", "document.querySelector('.personal-verdict')?.dataset.state==='ok'", 12000);
+                runJs("""
+                    const dialog=document.querySelector('.oll-panel');
+                    if(dialog.scrollWidth>dialog.clientWidth+2)throw Error('OLL editor overflows');
+                    dialog.close();
+                    return {verified:true};
+                    """, 5000);
+            }
             record("catalog-and-local-resources", runJs("""
                 const a=RG2App,c=a.catalog;
                 if(c.phases.length!==60||a.items.size!==560)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);

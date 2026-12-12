@@ -1,9 +1,9 @@
 {
   "name": "twistforge-mobile",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "scripts": {
-    "test": "node tests/tools.test.cjs && node tests/algorithms.test.cjs && node tests/settings.test.cjs && node tests/solver-core.test.mjs && node --test tests/solver-scan.test.mjs && node tests/solver-catalog.test.mjs && node tests/solver-scramble.test.mjs && node tests/solver-orientation.test.mjs && node tests/solver-worker-frame.test.mjs && node tests/solver-model.test.mjs && node tests/solver-image.test.mjs && node tests/solver-trace.test.mjs && node --test tests/mobile-platform.test.cjs && node tests/mobile-gestures.test.mjs && node --test tests/mobile-storage.test.cjs",
+    "test": "node tests/tools.test.cjs && node tests/algorithms.test.cjs && node tests/settings.test.cjs && node tests/solver-core.test.mjs && node --test tests/solver-scan.test.mjs && node tests/solver-catalog.test.mjs && node tests/solver-scramble.test.mjs && node tests/solver-orientation.test.mjs && node tests/solver-worker-frame.test.mjs && node tests/solver-model.test.mjs && node tests/solver-image.test.mjs && node tests/solver-trace.test.mjs && node --test tests/lesson-snowflake.test.mjs tests/lessons-oll.test.mjs tests/lessons-personal.test.mjs && node --test tests/mobile-platform.test.cjs && node tests/mobile-gestures.test.mjs && node --test tests/mobile-storage.test.cjs",
     "test:puzzles": "node --test --test-concurrency=2 tests/puzzles-*.test.mjs",
     "test:review": "node --test tests/review-*.test.mjs",
     "test:blind": "node --test tests/blind-*.test.mjs"
