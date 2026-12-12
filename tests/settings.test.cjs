@@ -19,7 +19,7 @@ test('Settings show current app version and local controls while original credit
     assert.equal(await window.RG2App.ready, true);
     window.RG2App.navigate({ type: 'settings' });
     const settings = window.document.querySelector('.settings-layout');
-    assert.ok(settings.textContent.includes('TwistForge · Android 1.5.0'));
+    assert.ok(settings.textContent.includes('TwistForge · Android 1.6.0'));
     assert.ok(!/RG2F|RubicsGuide|автор/i.test(settings.textContent));
     assert.equal(settings.querySelectorAll('[data-open-item]').length, 0);
     assert.equal(settings.querySelectorAll('input[name="theme"]').length, 3);

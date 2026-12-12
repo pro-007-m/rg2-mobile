@@ -2,7 +2,8 @@ import { diagram, marks } from './oll.mjs';
 import { checkPersonal, planKey, startingViews } from './personal.mjs';
 import { personalEditor } from './personal-editor.mjs';
 
-export const storageKey = number => 'rg2.oll.v1.'+number;
+export const storageKey = (number,family='OLL') => 'rg2.'+family.toLowerCase()+'.v1.'+number;
+export const defaultChoice = (lesson,plans) => lesson.family==='F2L'?plans[0]:plans[1];
 const seconds = ms => (ms/1000).toFixed(3).replace('.',',');
 export function stats(times) {
   const values=times.slice().sort((a,b)=>a-b),n=values.length;
@@ -15,9 +16,10 @@ export function timeInput(value) {
   return ms>0 && ms<3600000 ? ms : null;
 }
 
-function read(win,number){
+function read(win,number,family){
   try {
-    const value=JSON.parse(win.localStorage.getItem(storageKey(number))??win.localStorage.getItem('twistforge.oll.v1.'+number));
+    const raw=win.localStorage.getItem(storageKey(number,family));
+    const value=JSON.parse(raw??(family==='OLL'?win.localStorage.getItem('twistforge.oll.v1.'+number):null));
     if(value && value.results && typeof value.results==='object')return value;
   }catch{}
   return {preferred:null,results:{}};
@@ -26,7 +28,8 @@ function read(win,number){
 export function attachPractice(host,{lesson,plans,setup,signal,select,current,pause,installPersonal,toast}) {
   const doc=host.ownerDocument,win=doc.defaultView;
   const opener=host.closest('.snowflake-preview').querySelector('.oll-practice');
-  const data=read(win,lesson.number);
+  const family=lesson.family??'OLL',pair=family==='F2L';
+  const data=read(win,lesson.number,family);
   const views=startingViews(setup);
   if(data.personal){
     const restored=checkPersonal(views,data.personal.raw,data.personal.rotation);
@@ -36,14 +39,14 @@ export function attachPractice(host,{lesson,plans,setup,signal,select,current,pa
   const dialog=doc.createElement('dialog');
   dialog.className='oll-panel';
   dialog.setAttribute('aria-labelledby','oll-lab-title');
-  dialog.innerHTML=`<header><div><div class="eyebrow">OLL ${lesson.number} · Мои замеры</div><h2 id="oll-lab-title"></h2></div>
+  dialog.innerHTML=`<header><div><div class="eyebrow">${family} ${lesson.number} · Мои замеры</div><h2 id="oll-lab-title"></h2></div>
     <button class="icon-button" data-lab="close" aria-label="Закрыть замеры">×</button></header>
     <div class="lab-choices"></div>
     <div class="lab-body">
       <section>
         <div class="lab-setup">${diagram(lesson.pattern)}
           <div><strong>Общая подготовка</strong>
-          <p>Жёлтый сверху, синий спереди. Выполни до старта. Для повтора хватит жёлтого верха и двух собранных слоёв. PLL можно пропустить.</p>
+          <p>Жёлтый сверху, синий спереди. Выполни до старта. ${pair?'Для повтора достаточно двух собранных слоёв. Верх может быть любым.':'Для повтора хватит жёлтого верха и двух собранных слоёв. PLL можно пропустить.'}</p>
           <button class="lab-formula" data-copy-algorithm="" title="Копировать подготовку"></button></div>
         </div>
         <div class="lab-test">
@@ -77,7 +80,7 @@ export function attachPractice(host,{lesson,plans,setup,signal,select,current,pa
   const record=plan=>data.results[planKey(plan)]??={times:[],rating:0,note:''};
   const save=()=>{
     try {
-      win.localStorage.setItem(storageKey(lesson.number),JSON.stringify(data));
+      win.localStorage.setItem(storageKey(lesson.number,family),JSON.stringify(data));
       $('.lab-status').textContent='Сохранено на этом компьютере';
       return true;
     } catch {
@@ -163,7 +166,7 @@ export function attachPractice(host,{lesson,plans,setup,signal,select,current,pa
     if(old && preferred===planKey(old))data.preferred=plan?planKey(plan):null;
     if(!save()){data.personal=previous;data.preferred=preferred;return false;}
     installPersonal(plan);
-    const next=plan??plans.find(p=>planKey(p)===data.preferred)??plans[1];
+    const next=plan??plans.find(p=>planKey(p)===data.preferred)??defaultChoice(lesson,plans);
     select(next);show(next);
     if(plan)toast?.('Личный алгоритм сохранён');
     return true;
@@ -191,9 +194,9 @@ export function attachPractice(host,{lesson,plans,setup,signal,select,current,pa
       const old=data.preferred;
       data.preferred=old===planKey(active)?null:planKey(active);
       if(!save()){data.preferred=old;return;}
-      select(data.preferred?active:plans[1]);
+      select(data.preferred?active:defaultChoice(lesson,plans));
       compare();
-      $('.lab-status').textContent=data.preferred?'Урок будет открываться с выбранной формулой.':'При открытии снова выбран «Баланс».';
+      $('.lab-status').textContent=data.preferred?'Урок будет открываться с выбранной формулой.':`При открытии снова выбран вариант «${defaultChoice(lesson,plans).title}».`;
     }
   },opts);
   note.addEventListener('input',()=>{record(active).note=note.value;save();},opts);

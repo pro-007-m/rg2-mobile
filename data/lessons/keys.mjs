@@ -19,8 +19,8 @@ export function lessonKeys(doc,{signal,navigate,step,variant}) {
 }
 
 export function gridKeys(grid,signal) {
-  const tiles=[...grid.querySelectorAll('.oll-open')];
   grid.ownerDocument.addEventListener('keydown',e=>{
+    const tiles=[...grid.querySelectorAll('.oll-open')].filter(tile=>!tile.closest('[hidden]'));
     if(!available(e) || e.shiftKey || !tiles.length)return;
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
     if(!grid.contains(e.target) && !['BODY','MAIN','DIV'].includes(e.target.tagName))return;

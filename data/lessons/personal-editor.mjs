@@ -1,15 +1,17 @@
 import { diagram } from './oll.mjs';
 import { checkPersonal } from './personal.mjs';
 import { invertAlg } from '../solver/core.mjs';
+import { regripExample } from './f2l.mjs';
 
 export function personalEditor(dialog,{views,signal,getPersonal,commit,example}) {
+  const pair=views[0].family==='F2L';
   const $=selector=>dialog.querySelector(selector);
   $('.lab-choices').insertAdjacentHTML('beforebegin',`<button type="button" class="lab-edit" aria-expanded="false" aria-controls="personal-form">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/></svg>
     <strong>Свой алгоритм</strong><span></span></button>`);
   dialog.insertAdjacentHTML('beforeend',`<form id="personal-form" hidden>
     <fieldset><legend>Как держишь куб перед первым ходом?</legend>
-      <p>После общей подготовки оставь жёлтый сверху и поверни весь куб к себе нужным центром. Нижний край схемы смотрит на тебя.</p>
+      <p>После общей подготовки оставь жёлтый сверху и поверни весь куб к себе нужным центром. ${pair?'Ищи бело-сине-красный угол и сине-красное ребро.':'Нижний край схемы смотрит на тебя.'}</p>
       <div class="personal-grips">${views.map((view,i)=>`<label>
         <input type="radio" name="grip" value="${i}">
         ${diagram(view.pattern)}
@@ -35,6 +37,10 @@ export function personalEditor(dialog,{views,signal,getPersonal,commit,example})
   let pending=0,confirmRemoval=false;
   const selectedView=()=>views[Number(choices.find(r=>r.checked).value)];
   function updateExample(){
+    if(pair){
+      field.placeholder='Например, '+regripExample(example,selectedView().rotation).join(' ');
+      return;
+    }
     // A y regrip rotates the OLL pattern in exactly the same direction as U.
     const align=invertAlg(selectedView().rotation.replace('y','U'));
     field.placeholder='Например, '+[...align,...example].join(' ');
@@ -61,7 +67,7 @@ export function personalEditor(dialog,{views,signal,getPersonal,commit,example})
       }
       return;
     }
-    message('Подходит для всех 288 перестановок. Жёлтая сторона собрана, первые два слоя сохранены.','ok');
+    message(pair?'Пара на месте. Белый крест и три другие пары сохранены при любом последнем слое.':'Подходит для всех 288 перестановок. Жёлтая сторона собрана, первые два слоя сохранены.','ok');
     return plan;
   }
   function resetRemoval(){

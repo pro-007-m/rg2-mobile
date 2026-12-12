@@ -169,9 +169,43 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                     return {verified:true};
                     """, 5000);
             }
+            if (targetVersionCode >= 9) {
+                runJs("""
+                    RG2App.navigate({type:'phase',id:'F2L_CASES'});
+                    const q=s=>document.querySelector(s);
+                    if(document.querySelectorAll('.oll-grid .f2l-diagram').length!==41)throw Error('F2L catalog');
+                    q('[data-filter="3"]').click();
+                    if(document.querySelectorAll('.oll-tile:not([hidden])').length!==5)throw Error('F2L filters');
+                    if(q('.oll-grid').scrollWidth>q('.oll-grid').clientWidth+2)throw Error('F2L grid overflow');
+                    q('.oll-tile:not([hidden]) .oll-open').click();
+                    return {opened:true};
+                    """, 5000);
+                waitFor("interactive F2L", "Boolean(document.querySelector('.sf-copy')?.dataset.copyAlgorithm)", 12000);
+                runJs("""
+                    const q=s=>document.querySelector(s);
+                    if(!q('[data-plan=speed][aria-pressed=true]')||!q('.f2l-diagram'))throw Error('F2L default choice');
+                    const prep=q('.oll-setup-formula').textContent;
+                    q('[data-plan=balance]').click();
+                    if(!prep.trim()||q('.oll-setup-formula').textContent!==prep)throw Error('F2L preparation');
+                    q('.oll-practice').click();q('.lab-edit').click();
+                    q('.personal-grips input[value="1"]').click();
+                    const input=q('.personal-entry textarea');
+                    input.value=input.placeholder.replace('Например, ','');
+                    input.dispatchEvent(new Event('input',{bubbles:true}));
+                    return {entered:true};
+                    """, 5000);
+                waitFor("personal F2L", "document.querySelector('.personal-verdict')?.dataset.state==='ok'", 12000);
+                runJs("""
+                    const d=document.querySelector('.oll-panel');
+                    if(d.scrollWidth>d.clientWidth+2||!d.textContent.includes('Белый крест'))throw Error('F2L editor');
+                    d.close();
+                    return {verified:true};
+                    """, 4000);
+            }
             record("catalog-and-local-resources", runJs("""
                 const a=RG2App,c=a.catalog;
-                if(c.phases.length!==60||a.items.size!==560)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
+                const pairs=c.phases.some(p=>p.id==='F2L_CASES');
+                if(c.phases.length!==(pairs?61:60)||a.items.size!==(pairs?602:560))throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const manifest=await fetch('original-assets-manifest.json').then(r=>{if(!r.ok)throw Error('manifest HTTP '+r.status);return r.json()});
                 if(manifest.length!==2063)throw Error('asset manifest count '+manifest.length);
                 const checked=[];

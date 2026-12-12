@@ -26,6 +26,14 @@ test('OLL backup retains personal grips and trial history and rejects corrupted 
  }
  assert.throws(()=>storage.validateEntries(encode({'rg2.oll.v1.58':item})),/замеры OLL/);
 });
+test('F2L and OLL results with the same case number survive backup independently',()=>{
+ const pair={preferred:null,personal:{raw:"R U R'",rotation:'y'},results:{a:{times:[1630],rating:4,note:'Правая рука'}}};
+ const entries=encode({'rg2.f2l.v1.41':pair,'rg2.oll.v1.41':{preferred:null,results:{}}});
+ assert.equal(storage.validateEntries(entries),entries);
+ for(const key of ['rg2.f2l.v1.0','rg2.f2l.v1.42','rg2.f2l.v1.041','rg2.f2l.v2.1']){
+   assert.throws(()=>storage.validateEntries(encode({[key]:pair})),/замеры F2L/);
+ }
+});
 test('a source-generated current scramble record is accepted',async()=>{
  const {createScramble}=await import('../data/solver/scramble.mjs');
  const record=createScramble(solved,{rng:()=>.25});

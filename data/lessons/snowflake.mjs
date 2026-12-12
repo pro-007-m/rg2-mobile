@@ -2,7 +2,7 @@ import { createRenderer, PALETTE } from '../solver/renderer.mjs';
 import { invertAlg, isSolved } from '../solver/core.mjs';
 import { lessonPlans, diagram, recognition, preparation } from './oll.mjs';
 import { lessonKeys } from './keys.mjs';
-import { attachPractice } from './practice.mjs';
+import { attachPractice, defaultChoice } from './practice.mjs';
 import { planKey } from './personal.mjs';
 
 const paths = {
@@ -120,6 +120,7 @@ function flatView(viewport) {
 export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}, renderCube = createRenderer }) {
   if (signal.aborted) return;
   const setup=preparation(lesson),plans=lessonPlans(lesson,setup);
+  const pair=lesson.family==='F2L';
   if (!host.isConnected) return;
   const $ = selector => host.querySelector(selector);
   host.innerHTML = lessonView(plans,setup,icon);
@@ -147,7 +148,8 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     $('.sf-cue strong').textContent = done ? '✓' : marks(move);
     $('.sf-cue span').textContent = done
       ? (plan===setup ? (selected.view?.rotation ? 'Перед личным вариантом поверни куб '+marks(selected.view.rotation) : 'Можно начинать любой вариант') :
-        plan.restore?.length ? 'OLL готов. Верни хват: '+plan.restore.map(marks).join(' ') :
+        plan.restore?.length ? (pair?'Пара на месте. Верни хват ':'OLL готов. Верни хват ')+plan.restore.map(marks).join(' ') :
+        pair ? 'Пара на месте. Первые два слоя собраны' :
         isSolved(plan.frames[position]) ? 'В этом примере куб собран' : 'Жёлтая грань собрана. Подготовку можно повторить')
       : cues[move] || (move.endsWith('2')?marks(move[0]+(move.includes('w')?'w':''))+' на 180°':marks(move));
     for (const token of steps.querySelectorAll('button')) {
@@ -194,7 +196,8 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     $('.oll-setup').classList.toggle('is-playing',preparing);
     for (const card of host.querySelectorAll('[data-plan]')) card.setAttribute('aria-pressed',String(card.dataset.plan===selected.key));
     $('.sf-note p').textContent = preparing ?
-      'Начни с собранного куба. Для повторов достаточно жёлтого верха и двух собранных слоёв. PLL можно пропустить.' : plan.grip;
+      (pair?'Жёлтый сверху, синий спереди. Начни с собранных первых двух слоёв. Верхний слой можно не собирать.':
+      'Начни с собранного куба. Для повторов достаточно жёлтого верха и двух собранных слоёв. PLL можно пропустить.') : plan.grip;
     $('.sf-copy').dataset.copyAlgorithm = plan.moves.join(' ');
     steps.innerHTML = groupsOf(plan,true);
     renderer.resetCamera();
@@ -272,5 +275,5 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     }
   }
   const practice=attachPractice(host,{lesson,plans,setup,signal,select,installPersonal,toast,current:()=>selected,pause:()=>seek(position)});
-  select(plans.find(item=>planKey(item)===practice.preferred) ?? plans[1]);
+  select(plans.find(item=>planKey(item)===practice.preferred) ?? defaultChoice(lesson,plans));
 }

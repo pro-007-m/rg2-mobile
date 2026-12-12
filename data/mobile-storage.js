@@ -86,9 +86,11 @@
       if(typeof key!=='string'||!/^rg2\.[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(key)||key.split('.').some(part=>!part||forbidden.has(part))||seen.has(key))fail('ключи RG2');
       if(typeof raw!=='string'||raw.length>MAX_VALUE_CHARS||(total+=key.length+raw.length)>MAX_TOTAL_CHARS)fail('размер копии');
       seen.add(key);
-      if(key.startsWith('rg2.oll.')){
-        const label='мои замеры OLL',v=json(raw,label);
-        if(!/^rg2\.oll\.v1\.([1-9]|[1-4]\d|5[0-7])$/.test(key)||!isObject(v)||!isObject(v.results)||
+      if(key.startsWith('rg2.oll.')||key.startsWith('rg2.f2l.')){
+        const pair=key.startsWith('rg2.f2l.');
+        const label=pair?'мои замеры F2L':'мои замеры OLL',v=json(raw,label);
+        const id=/^rg2\.(?:oll|f2l)\.v1\.([1-9]\d?)$/.exec(key);
+        if(!id||+id[1]>(pair?41:57)||!isObject(v)||!isObject(v.results)||
            !(v.preferred===null||text(v.preferred,1600,false))||
            (v.personal!=null&&(!isObject(v.personal)||!text(v.personal.raw,1500,false)||!['','y',"y'",'y2'].includes(v.personal.rotation))))fail(label);
         for(const row of Object.values(v.results)){

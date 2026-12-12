@@ -1,7 +1,8 @@
 import {
   SOLVED, CORNER_FACELETS, EDGE_FACELETS, parseAlg, applyAlg, applyMove,
-  isF2L, isOLL, restoreFrameSequence
+  isF2L, isOLL, isCross, solvedSlots, restoreFrameSequence
 } from '../solver/core.mjs';
+import { pairPattern, preservesPairs } from './f2l.mjs';
 import { marks } from './oll.mjs';
 
 const stickers=Uint8Array.from({length:54},(_,i)=>i);
@@ -13,12 +14,12 @@ export function startingViews(setup) {
   return ['','y','y2',"y'"].map(rotation=>{
     const state=applyAlg(setup.frames.at(-1),rotation);
     const front=names[state[22]],right=names[state[13]];
-    const pattern=view.map(i=>Number(state[i]===state[4])).join('');
+    const pattern=setup.family==='F2L'?pairPattern(state):view.map(i=>Number(state[i]===state[4])).join('');
     const label=rotation?marks(rotation):'Без поворота';
     const instruction=rotation
       ? `После подготовки поверни весь куб ${marks(rotation)}. Спереди ${front} центр, справа ${right}.`
       : 'Начни сразу после подготовки. Синий центр спереди, красный справа.';
-    return {state,pattern,rotation,label,front,right,color:colors[state[22]],instruction};
+    return {state,pattern,rotation,label,front,right,color:colors[state[22]],instruction,family:setup.family,setup:setup.moves};
   });
 }
 
@@ -55,6 +56,14 @@ function checkGrip(grip,moves){
   const final=applyAlg(grip.state,moves);
   const restore=restoreFrameSequence(final,grip.state);
   const aligned=applyAlg(final,restore);
+  if(grip.family==='F2L'){
+    const keep=solvedSlots(grip.state).every(slot=>solvedSlots(aligned).includes(slot));
+    const ok=isF2L(aligned)&&preservesPairs(grip.setup,grip.rotation,[...moves,...restore]);
+    const error=!isCross(aligned)?'Нарушен белый крест. Проверь повороты нижнего слоя.':
+      !keep?'Разобрана другая пара F2L. Проверь, какой слот используешь.':
+      'Сине-красная пара не встала в свой слот. Проверь положение угла и ребра.';
+    return {restore,ok,error};
+  }
   return {restore,f2l:isF2L(aligned),ok:isOLL(aligned)};
 }
 
@@ -70,14 +79,15 @@ export function checkPersonal(views,raw,rotation) {
   }
   if(!moves.length)return {error:'Введи ходы алгоритма.'};
   if(moves.length>150)return {error:'Слишком длинная формула. После раскрытия скобок допускается до 150 ходов.'};
-  const {ok,restore,f2l}=checkGrip(grip,moves);
+  const {ok,restore,f2l,error}=checkGrip(grip,moves);
   if(!ok){
     const matches=views.filter(v=>v!==grip && checkGrip(v,moves).ok);
     if(matches.length)return {error:'Формула подходит для другого положения. Выбери подходящую схему.',matches};
+    if(error)return {error};
     return {error:f2l?'Первые два слоя целы, но жёлтая сторона не собрана. Проверь случай OLL и ходы.':
       'Формула нарушает первые два слоя. Проверь ходы и направление поворотов.'};
   }
-  if(!allLastLayers(grip,[...moves,...restore]))return {error:'Формула работает не при всех перестановках этого OLL.'};
+  if(grip.family!=='F2L'&&!allLastLayers(grip,[...moves,...restore]))return {error:'Формула работает не при всех перестановках этого OLL.'};
   const frames=[grip.state];
   for(const move of moves)frames.push(applyMove(frames.at(-1),move));
   const groups=[];

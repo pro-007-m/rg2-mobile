@@ -1,4 +1,15 @@
 .oll-collection { max-width: 1150px; margin: auto }
+.pair-collection .pair-filters { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:20px }
+.pair-filters button { color:var(--ink); background:var(--surface); border:1px solid var(--line); padding:9px 13px; border-radius:20px; font-size:14px; cursor:pointer }
+.pair-filters button:hover { border-color:var(--accent) }
+.pair-filters button[aria-pressed=true] { color:var(--accent-contrast); background:var(--accent); border-color:var(--accent) }
+.pair-filters button span { opacity:.78; font-size:12px; margin-left:4px; font-variant-numeric:tabular-nums }
+.pair-collection .oll-tile[hidden] { display:none }
+.pair-collection .oll-open .f2l-diagram { width:114px; height:114px }
+.pair-collection .oll-open strong { text-align:center; text-wrap:balance }
+.pair-collection .oll-tile .oll-id { letter-spacing:.03em }
+.pair-collection .oll-open { gap:8px }
+.pair-collection header p { max-width:760px }
 .oll-panel [hidden] { display:none !important }
 .oll-panel .lab-edit {
   display:flex; align-items:center; gap:9px; width:100%; padding:11px 15px; margin:14px 0 0;

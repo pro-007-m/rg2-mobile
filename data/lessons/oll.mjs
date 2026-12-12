@@ -1,4 +1,6 @@
-import { SOLVED, applyAlg, applyMove, invertAlg, isOLL } from '../solver/core.mjs';
+import { SOLVED, applyAlg, applyMove, invertAlg, isOLL, isF2L } from '../solver/core.mjs';
+import { pairDiagram } from './f2l.mjs';
+export { indexPairs, pairGroups } from './f2l.mjs';
 import { snowflakeChoices } from './snowflake-case.mjs';
 import { setups } from './setups.mjs';
 export { gridKeys } from './keys.mjs';
@@ -7,6 +9,7 @@ export const marks = move => move.replace("'",'′');
 const face = move => move.replace(/['2]/g,'');
 const hand = (moves) => {
   const bases = new Set(moves.map(face));
+  if (bases.has('Bw')) return 'Bw поворачивает два задних слоя. Удерживай передний слой и веди задние вместе.';
   if (bases.has('B')) return 'B крути со стороны задней грани. Удерживай переднюю большими пальцами, заднюю веди безымянным.';
   if (bases.has('D')) return 'Для D работай безымянным пальцем снизу. Верх остаётся на месте, куб не переворачивай.';
   if (bases.has('S')) return 'Удерживай переднюю и заднюю грани. S крутит слой между ними в направлении F, а S′ — в обратную сторону.';
@@ -17,7 +20,7 @@ const hand = (moves) => {
   if (bases.has('L') && bases.has('R')) return 'Положи большие пальцы на переднюю грань. Чередуй работу кистей, верх толкай указательными.';
   if (bases.has('L')) return 'Удерживай куб правой рукой. Левое запястье ведёт L, левый указательный толкает верх на U′.';
   if (bases.has('F')) return 'Большие пальцы спереди. На F веди верхний передний ряд вправо, на F′ — влево. Сохраняй хват второй рукой.';
-  return 'Держи левую часть куба. Правое запястье крутит R, верх толкай указательными. На U2 сделай двойной щелчок.';
+  return 'Держи левую часть куба. Правое запястье крутит R, верх толкай указательными.'+(moves.includes('U2')?' На U2 сделай двойной щелчок.':'');
 };
 
 function hint(moves) {
@@ -33,25 +36,27 @@ function hint(moves) {
 }
 
 export function preparation(lesson) {
-  const record=setups[lesson.number-1];
-  if(record?.pattern!==lesson.pattern)throw Error('Проверь схему OLL '+lesson.number);
+  const pair=lesson.family==='F2L';
+  const record=pair?{formula:lesson.setup}:setups[lesson.number-1];
+  if(!pair && record?.pattern!==lesson.pattern)throw Error('Проверь схему OLL '+lesson.number);
   const moves=record.formula.split(' ');
   const frames=[applyAlg(SOLVED,'x2')];
   for(const move of moves)frames.push(applyMove(frames.at(-1),move));
   const parts=Math.ceil(moves.length/4);
   const groups=Array.from({length:parts},(_,i)=>Math.floor((i+1)*moves.length/parts)-Math.floor(i*moves.length/parts));
-  return {key:'setup',moves,frames,groups,score:record.score};
+  return {key:'setup',family:pair?'F2L':'OLL',moves,frames,groups,score:record.score};
 }
 
 export function lessonPlans(lesson, setup=preparation(lesson)) {
   const initial=setup.frames.at(-1);
-  if(lesson.number===20) {
+  const pair=lesson.family==='F2L';
+  if(!pair && lesson.number===20) {
     return snowflakeChoices({records:lesson.choices.map(c=>({id:c.id,family:'OLL',caseId:'OLL 20',rawAlg:c.formula}))},initial);
   }
   return lesson.choices.map(({id,formula,groups},i)=>{
     const moves=formula.split(' '),frames=[initial];
     for(const move of moves)frames.push(applyMove(frames.at(-1),move));
-    if(!isOLL(frames.at(-1)))throw new Error('Проверь положение OLL '+lesson.number);
+    if(!(pair?isF2L:isOLL)(frames.at(-1)))throw new Error('Проверь положение '+setup.family+' '+lesson.number);
     return {
       key:['speed','balance','memory'][i],title:['На скорость','Баланс','На удобство'][i],
       id,moves,groups,frames,grip:hand(moves),
@@ -62,6 +67,7 @@ export function lessonPlans(lesson, setup=preparation(lesson)) {
 
 // U, R, F, L, B in face-local reading order. Back and right are reversed from above.
 export function diagram(pattern) {
+  if(pattern?.family==='F2L')return pairDiagram(pattern);
   const cells=[...pattern].map((c,i)=>{
     const j=i%3, x=i<9?j+1:i<12?4:i<15?j+1:i<18?0:3-j;
     const y=i<9?Math.floor(i/3)+1:i<12?3-j:i<15?4:i<18?j+1:0;
@@ -71,6 +77,7 @@ export function diagram(pattern) {
 }
 
 export function recognition({pattern:p,number}) {
+  if(p.family==='F2L')return p.description;
   if(number===20)return 'Жёлтый центр и четыре угла образуют X. Держи жёлтый сверху, любой боковой центр к себе.';
   const edges=[1,3,5,7].filter(i=>p[i]==='1').length;
   const corners=[0,2,6,8].filter(i=>p[i]==='1').length;
