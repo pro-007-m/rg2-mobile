@@ -202,10 +202,11 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                     return {verified:true};
                     """, 4000);
             }
-            record("catalog-and-local-resources", runJs("""
+            JSONObject catalogDetails = runJs("""
                 const a=RG2App,c=a.catalog;
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
-                if(c.phases.length!==(pairs?61:60)||a.items.size!==(pairs?602:560))throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
+                const coll=c.phases.some(p=>p.id==='COLL_CASES');
+                if(c.phases.length!==(coll?62:pairs?61:60)||a.items.size!==(coll?642:pairs?602:560))throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const manifest=await fetch('original-assets-manifest.json').then(r=>{if(!r.ok)throw Error('manifest HTTP '+r.status);return r.json()});
                 if(manifest.length!==2063)throw Error('asset manifest count '+manifest.length);
                 const checked=[];
@@ -224,7 +225,12 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                   modules.push({path,type,bytes:text.length});
                 }
                 return {phases:c.phases.length,items:a.items.size,assetManifest:manifest.length,sampledImageSha256:checked,modules};
-                """, 16000));
+                """, 16000);
+            if (targetVersionCode >= 10) {
+                catalogDetails.put("training3x3", verifyTrainingMenu());
+                screenshot("01-cfop-guide-portrait");
+            }
+            record("catalog-and-local-resources", catalogDetails);
 
             record("home-route", runJs("""
                 RG2App.navigate({type:'phase',id:RG2App.catalog.defaultPhase||'MAIN3X3'});
@@ -389,6 +395,126 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
         result.putBoolean("passed", passed);
         if (failure != null) result.putString("error", failure.toString());
         finish(passed ? Activity.RESULT_OK : Activity.RESULT_CANCELED, result);
+    }
+
+    /** Exercise the packaged navigation without opening phases through app internals. */
+    private JSONObject verifyTrainingMenu() throws Exception {
+        return runJs("""
+            const app=RG2App,q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+            const check=(ok,message)=>{if(!ok)throw Error(message)};
+            const visible=el=>el?.getClientRects().length&&getComputedStyle(el).visibility==='visible';
+            const click=el=>{
+              check(visible(el)&&!el.disabled,'Unavailable button '+(el?.outerHTML.slice(0,120)??'missing'));
+              el.scrollIntoView({block:'nearest'});el.click();
+            };
+            const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+            const wait=async(test,label)=>{
+              const end=performance.now()+8000;
+              while(!test()){check(performance.now()<end,'Timeout: '+label);await frame()}
+            };
+            const route=(type,id)=>app.state.route.type===type&&app.state.route.id===id;
+            const phase=id=>check(route('phase',id),'Expected '+id+', got '+JSON.stringify(app.state.route));
+            const back=async id=>{
+              check(RG2Mobile.back(),'Back not handled for '+id);
+              await wait(()=>route('phase',id),'return to '+id);
+            };
+            const openRoute=async(parent,type,id)=>{
+              if(parent!=='#content'&&visible(q('#sidebar-toggle'))&&!q('#sidebar.expanded'))click(q('#sidebar-toggle'));
+              const button=all(parent+' [data-route]').find(el=>{
+                const r=JSON.parse(el.dataset.route);return r.type===type&&r.id===id;
+              });
+              await wait(()=>visible(button),'menu button '+(id||type));
+              click(button);
+              check(route(type,id),'Failed navigation to '+(id||type));
+              return button;
+            };
+            const layout=label=>{
+              for(const el of all('html,#workspace,#content,.menu-grid,.oll-grid,.oll-collection,.article-layout')){
+                check(el.scrollWidth<=el.clientWidth+2,label+' overflows '+(el.id||el.className||el.tagName)+' '+el.scrollWidth+'/'+el.clientWidth);
+              }
+            };
+            const clean=label=>{
+              const text=q('#content').innerText+' '+q('#breadcrumbs').innerText;
+              check(!/ACCEL|Максимкин|долгожданн|ускорения для методики|CFOP-щиков|COLL от Дилана/i.test(text),'Unexpected CFOP text in '+label);
+              layout(label);
+            };
+            const cards=expected=>{
+              const buttons=all('#content [data-open-item]');
+              const ids=buttons.map(b=>b.dataset.openItem);
+              check(buttons.every(visible)&&ids.join()===expected.join(),'Unexpected menu '+ids);
+              return buttons;
+            };
+            const lesson=async family=>{
+              const button=q('.oll-tile:not([hidden]) .oll-open'),id=button.dataset.openItem;
+              click(button);
+              check(route('item',id)&&app.items.get(id).lesson.family===family,'Wrong lesson '+id);
+              await wait(()=>q('.sf-copy')?.dataset.copyAlgorithm,'interactive '+family);
+              check(q('.'+family.toLowerCase()+'-diagram')&&q('.oll-setup-formula')?.innerText.trim(),family+' setup');
+              const copy=()=>q('.sf-copy').dataset.copyAlgorithm;
+              const before=copy(),choice=q('.sf-choice[aria-pressed=false]:not([data-plan=personal])');
+              check(all('.sf-choice').length>=3,family+' choices');
+              click(choice);
+              check(choice.getAttribute('aria-pressed')==='true'&&copy()!==before,family+' choice did not change');
+              const selected=copy(),demo=q('.oll-demo');
+              click(demo);
+              check(demo.getAttribute('aria-pressed')==='true',family+' demo');
+              click(demo);
+              check(demo.getAttribute('aria-pressed')==='false'&&copy()===selected,family+' demo return');
+              layout(id);
+              return id;
+            };
+
+            await openRoute('#category-nav','phase','MAIN3X3');
+            const home=['MAIN3X3-3','MAIN3X3-4'],menu=cards(home);
+            check(/CFOP/i.test(menu[0].innerText)&&/Blind|вслепую|блайнд/i.test(menu[1].innerText),'3x3 titles');
+            clean('MAIN3X3');
+            click(menu[1]);phase('BLIND');
+            const blind=app.catalog.phases.find(p=>p.id==='BLIND');
+            const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(blind)));
+            const digest=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+            // SHA-256 of JSON.stringify(BLIND) in the original 1.6.0 catalog, including article HTML.
+            check(digest==='2f46c992c48003b9ce3e6edaa0751f0cc786e855eee195b22315cedf1be316aa','BLIND content changed');
+            const entries=cards(blind.items.map(i=>i.id));
+            check(entries.every((b,i)=>b.querySelector('.menu-title').textContent===blind.items[i].title),'BLIND titles');
+            await back('MAIN3X3');
+            click(cards(home)[0]);phase('G2F');clean('G2F');
+            const stages=['G2F-2','G2F-3','G2F-5','G2F-4'],extras=['G2F-6','G2F-7'],counts={},lessons={};
+            const guide=[...stages,...extras];
+            const sections=[['CROSS',3],['F2L_CASES',41],['OLL',57],['PLL',21],['COLL_CASES',40],['ROUX',5]];
+            for(const [index,[id,size]] of sections.entries()){
+              const button=cards(guide)[index];
+              check(button.innerText.toUpperCase().includes(id.split('_')[0]),'Wrong stage title '+id);
+              click(button);phase(id);
+              if(id==='F2L_CASES')click(q('[data-filter="-1"]'));
+              const articles=id==='CROSS'||id==='ROUX';
+              const nodes=all(articles?'.menu-grid [data-open-item]':'.oll-grid [data-open-item]');
+              const items=nodes.map(b=>app.items.get(b.dataset.openItem));
+              check(items.length===size&&new Set(items).size===size&&nodes.every(visible)&&
+                items.every(i=>i?.phaseId===id&&i.kind==='article'&&(articles||i.lesson)),id+' cards '+items.length);
+              counts[id]=items.length;clean(id);
+              if(id==='CROSS'){
+                for(const item of items){
+                  click(q('[data-open-item="'+item.id+'"]'));
+                  check(route('item',item.id)&&q('#article-body')?.innerText.trim(),'Missing '+item.id);
+                  clean(item.id);await back(id);
+                }
+              }
+              if(id==='PLL'){lessons.PLL=await lesson('PLL');await back(id)}
+              await back('G2F');
+            }
+            await openRoute('#utility-nav','tools');
+            const card=await openRoute('#content','phase','COLL_CASES');
+            check(/COLL/.test(card.textContent)&&!/тест/i.test(card.textContent+q('.oll-collection header').innerText),'COLL trainer card');
+            const coll=all('.oll-grid .oll-open');
+            check(coll.length===40&&coll.every((b,i)=>visible(b)&&b.dataset.openItem==='COLL-CASE-'+(i+1)),'COLL catalog');
+            layout('COLL_CASES');
+            lessons.COLL=await lesson('COLL');
+            await back('COLL_CASES');
+            check(RG2Mobile.back(),'Back from COLL');
+            await wait(()=>route('tools'),'trainers');
+            await back('G2F');cards(guide);clean('G2F');
+            return {home,stages,extras,counts,blindItems:entries.length,blindSha256:digest,lessons,collItems:coll.length};
+            """, 35000);
     }
 
     /** Optional review extension preserves both historical smoke-test contracts. */

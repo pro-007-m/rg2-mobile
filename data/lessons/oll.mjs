@@ -1,6 +1,10 @@
-import { SOLVED, applyAlg, applyMove, invertAlg, isOLL, isF2L } from '../solver/core.mjs';
+import { SOLVED, applyAlg, applyMove, invertAlg, isOLL, isF2L, isSolved } from '../solver/core.mjs';
 import { pairDiagram } from './f2l.mjs';
 export { indexPairs, pairGroups } from './f2l.mjs';
+import { pllDiagram } from './pll.mjs';
+export { indexPLL } from './pll.mjs';
+import { collDiagram, isCOLL } from './coll.mjs';
+export { indexCOLL, collGroups } from './coll.mjs';
 import { snowflakeChoices } from './snowflake-case.mjs';
 import { setups } from './setups.mjs';
 export { gridKeys } from './keys.mjs';
@@ -36,27 +40,27 @@ function hint(moves) {
 }
 
 export function preparation(lesson) {
-  const pair=lesson.family==='F2L';
-  const record=pair?{formula:lesson.setup}:setups[lesson.number-1];
-  if(!pair && record?.pattern!==lesson.pattern)throw Error('Проверь схему OLL '+lesson.number);
+  const family=lesson.family??'OLL';
+  const record=family==='OLL'?setups[lesson.number-1]:{formula:lesson.setup};
+  if(family==='OLL' && record?.pattern!==lesson.pattern)throw Error('Проверь схему OLL '+lesson.number);
   const moves=record.formula.split(' ');
   const frames=[applyAlg(SOLVED,'x2')];
   for(const move of moves)frames.push(applyMove(frames.at(-1),move));
   const parts=Math.ceil(moves.length/4);
   const groups=Array.from({length:parts},(_,i)=>Math.floor((i+1)*moves.length/parts)-Math.floor(i*moves.length/parts));
-  return {key:'setup',family:pair?'F2L':'OLL',moves,frames,groups,score:record.score};
+  return {key:'setup',family,moves,frames,groups,score:record.score};
 }
 
 export function lessonPlans(lesson, setup=preparation(lesson)) {
   const initial=setup.frames.at(-1);
-  const pair=lesson.family==='F2L';
-  if(!pair && lesson.number===20) {
+  const complete={OLL:isOLL,F2L:isF2L,PLL:isSolved,COLL:isCOLL}[setup.family];
+  if(setup.family==='OLL' && lesson.number===20) {
     return snowflakeChoices({records:lesson.choices.map(c=>({id:c.id,family:'OLL',caseId:'OLL 20',rawAlg:c.formula}))},initial);
   }
   return lesson.choices.map(({id,formula,groups},i)=>{
     const moves=formula.split(' '),frames=[initial];
     for(const move of moves)frames.push(applyMove(frames.at(-1),move));
-    if(!(pair?isF2L:isOLL)(frames.at(-1)))throw new Error('Проверь положение '+setup.family+' '+lesson.number);
+    if(!complete(frames.at(-1)))throw new Error('Проверь положение '+setup.family+' '+lesson.number);
     return {
       key:['speed','balance','memory'][i],title:['На скорость','Баланс','На удобство'][i],
       id,moves,groups,frames,grip:hand(moves),
@@ -67,6 +71,8 @@ export function lessonPlans(lesson, setup=preparation(lesson)) {
 
 // U, R, F, L, B in face-local reading order. Back and right are reversed from above.
 export function diagram(pattern) {
+  if(pattern?.family==='COLL')return collDiagram(pattern);
+  if(pattern?.family==='PLL')return pllDiagram(pattern);
   if(pattern?.family==='F2L')return pairDiagram(pattern);
   const cells=[...pattern].map((c,i)=>{
     const j=i%3, x=i<9?j+1:i<12?4:i<15?j+1:i<18?0:3-j;
@@ -77,7 +83,7 @@ export function diagram(pattern) {
 }
 
 export function recognition({pattern:p,number}) {
-  if(p.family==='F2L')return p.description;
+  if(p.family==='F2L'||p.family==='PLL'||p.family==='COLL')return p.description;
   if(number===20)return 'Жёлтый центр и четыре угла образуют X. Держи жёлтый сверху, любой боковой центр к себе.';
   const edges=[1,3,5,7].filter(i=>p[i]==='1').length;
   const corners=[0,2,6,8].filter(i=>p[i]==='1').length;

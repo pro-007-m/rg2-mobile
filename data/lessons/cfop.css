@@ -1,0 +1,34 @@
+.cfop-course{max-width:1180px;margin:0 auto;font-size:16px;line-height:1.55}
+.cfop-course>header p{max-width:80ch;margin:12px 0 24px}
+.cfop-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));align-items:start;gap:18px}
+.cfop-stage{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.1vw,28px)}
+.cfop-stage header{display:flex;align-items:center;gap:14px}
+.cfop-number{background:var(--accent);color:var(--accent-contrast);border-radius:12px;padding:10px;font-weight:650;font-variant-numeric:tabular-nums}
+.cfop-stage h2{flex:1;margin:0;font-size:23px;line-height:1.25}
+.cfop-stage h2 span{display:block;font:500 15px/1.35 'Segoe UI',sans-serif;margin-top:3px}
+.cfop-stage button[aria-pressed=true]{color:var(--accent);background:var(--soft)}
+.cfop-stage details{border-block:1px solid var(--line)}
+.cfop-stage summary{cursor:pointer;color:var(--accent);font-weight:600;padding:12px 0}
+.cfop-stage ol{margin:0;padding-left:1.4em}
+.cfop-stage li{padding-left:.2em;margin-bottom:8px}
+.cfop-stage li::marker{font-weight:bold;color:var(--accent)}
+.cfop-stage .cfop-check{background:var(--soft);border-radius:12px;padding:13px 16px}
+.cfop-check strong{display:block;color:var(--accent);margin-bottom:3px}
+.cfop-stage .action-button{width:100%;font-size:15px;justify-content:space-between;min-height:46px}
+.cfop-course footer{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;margin:24px 0}
+.cfop-course footer a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+@media(max-width:600px){
+  .cfop-course>header p{margin-bottom:16px}
+  .cfop-stage header{gap:10px}
+  .cfop-stage h2{font-size:21px}
+  .cfop-course footer{display:grid;gap:2px}
+}
+.lesson-links{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:15px;overflow-wrap:anywhere}
+.lesson-links summary{cursor:pointer;color:var(--accent);font-weight:600}
+.lesson-links ul{list-style:none;padding:0;margin:8px 0 0}
+.lesson-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+.cfop-number{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
+.cfop-number svg,.cfop-course footer svg{width:18px;height:18px}
+
+.cfop-navigation{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cfop-navigation .action-button{min-height:44px;font-size:14px}

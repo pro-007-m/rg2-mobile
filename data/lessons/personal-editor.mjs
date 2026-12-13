@@ -1,10 +1,10 @@
-import { diagram } from './oll.mjs';
+import { diagram, marks } from './oll.mjs';
 import { checkPersonal } from './personal.mjs';
 import { invertAlg } from '../solver/core.mjs';
 import { regripExample } from './f2l.mjs';
 
 export function personalEditor(dialog,{views,signal,getPersonal,commit,example}) {
-  const pair=views[0].family==='F2L';
+  const pair=views[0].family==='F2L',pll=views[0].family==='PLL',coll=views[0].family==='COLL';
   const $=selector=>dialog.querySelector(selector);
   $('.lab-choices').insertAdjacentHTML('beforebegin',`<button type="button" class="lab-edit" aria-expanded="false" aria-controls="personal-form">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/></svg>
@@ -37,7 +37,7 @@ export function personalEditor(dialog,{views,signal,getPersonal,commit,example})
   let pending=0,confirmRemoval=false;
   const selectedView=()=>views[Number(choices.find(r=>r.checked).value)];
   function updateExample(){
-    if(pair){
+    if(pair||pll||coll){
       field.placeholder='Например, '+regripExample(example,selectedView().rotation).join(' ');
       return;
     }
@@ -55,9 +55,16 @@ export function personalEditor(dialog,{views,signal,getPersonal,commit,example})
   function validate(){
     win.clearTimeout(pending);
     const grip=selectedView();
-    const {plan,error,matches}=checkPersonal(views,field.value,grip.rotation);
+    const {plan,error,matches,finish}=checkPersonal(views,field.value,grip.rotation);
     if(!plan){
       message(error,'error');
+      if(finish){
+        const button=dialog.ownerDocument.createElement('button');
+        button.type='button';
+        button.dataset.finish=finish.join(' ');
+        button.textContent='Добавить '+finish.map(marks).join(' ');
+        status.append(button);
+      }
       for(const match of matches??[]){
         const button=dialog.ownerDocument.createElement('button');
         button.type='button';
@@ -67,7 +74,9 @@ export function personalEditor(dialog,{views,signal,getPersonal,commit,example})
       }
       return;
     }
-    message(pair?'Пара на месте. Белый крест и три другие пары сохранены при любом последнем слое.':'Подходит для всех 288 перестановок. Жёлтая сторона собрана, первые два слоя сохранены.','ok');
+    message(coll?'Углы на месте, жёлтая грань и первые два слоя собраны. Перестановка рёбер допускается.':
+      pll?'Куб полностью собран. Все боковые цвета совпадают с центрами.':
+      pair?'Пара на месте. Белый крест и три другие пары сохранены при любом последнем слое.':'Подходит для всех 288 перестановок. Жёлтая сторона собрана, первые два слоя сохранены.','ok');
     return plan;
   }
   function resetRemoval(){
@@ -112,6 +121,11 @@ export function personalEditor(dialog,{views,signal,getPersonal,commit,example})
     const button=event.target.closest('button');
     if(!button)return;
     if(button.dataset.edit==='back'){close();opener.focus();return;}
+    if(button.dataset.finish){
+      field.value=field.value.trim()+' '+button.dataset.finish;
+      resetRemoval();validate();field.focus({preventScroll:true});
+      return;
+    }
     if(button.dataset.edit==='remove'){
       if(confirmRemoval){store(null);return;}
       confirmRemoval=true;

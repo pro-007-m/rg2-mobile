@@ -1,7 +1,7 @@
 /* Native Android integration. The library and solver stay fully local. */
 (() => {
   'use strict';
-  const VERSION='1.6.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
+  const VERSION='1.7.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const $=selector=>document.querySelector(selector);
   let nativeInfo=null,menuObserver=null,initialized=false,updateUi=null;
   function post(type,values={}) {
@@ -32,7 +32,7 @@
     updates(){return `<section class="settings-block app-updates"><h2>Обновления</h2><p id="update-current-version">TwistForge · Android ${VERSION}</p><p id="android-update-store">Обновляй приложение в магазине, из которого оно установлено. Для версии из GitHub новый APK устанавливается поверх старого с сохранением данных.</p><div id="android-update-controls" hidden><p>Официальный APK из GitHub. Android попросит подтвердить установку поверх текущей версии.</p><div class="app-update-actions"><button type="button" class="action-button" id="android-update-check">Проверить обновления</button><button type="button" class="action-button update-install" id="android-update-download" hidden>Скачать APK</button><button type="button" class="action-button update-install" id="android-update-install" hidden>Установить обновление</button><button type="button" class="action-button" id="android-update-cancel" hidden>Отменить</button></div><progress id="android-update-progress" aria-label="Загрузка обновления" max="100" value="0" hidden></progress><p id="android-update-status" class="app-update-status" role="status" aria-live="polite"></p></div><a class="app-release-link" href="${RELEASES}" target="_blank" rel="noopener noreferrer">Открыть выпуски для Android</a></section>`;}
   };
   function awakeEnabled(){try{return localStorage.getItem('rg2.mobile.keepAwake')!=='false';}catch{return true;}}
-  function syncAwake(){post('keep-awake',{enabled:awakeEnabled()&&document.visibilityState!=='hidden'&&window.RG2App?.state.route?.type==='tool'});}
+  function syncAwake(){const app=window.RG2App,route=app?.state.route;post('keep-awake',{enabled:awakeEnabled()&&document.visibilityState!=='hidden'&&(route?.type==='tool'||!!app?.items?.get(route?.id)?.lesson)});}
   function syncMenu(){
     const expanded=$('#sidebar')?.classList.contains('expanded')||false;
     $('#sidebar-toggle')?.setAttribute('aria-expanded',String(expanded));
@@ -55,9 +55,10 @@
     if(route?.type==='item'){
       const item=app.items.get(route.id);app.navigate(/^ABOUT(?:-|$)/.test(item?.id||'')||item?.phaseId==='ABOUT'?{type:'settings'}:item?.phaseId==='__EXTRAS__'?{type:'extras'}:{type:'phase',id:item?.phaseId||app.catalog.defaultPhase||'MAIN3X3'},{replace:true});return true;
     }
-    if(route?.type==='tool'){app.navigate({type:'tools'},{replace:true});return true;}
+    if(route?.type==='tool'||(route?.type==='phase'&&route.id==='COLL_CASES'&&route.source==='tools')){app.navigate({type:'tools'},{replace:true});return true;}
     const home=app.catalog.defaultPhase||'MAIN3X3';
     if(route?.type!=='phase'||route.id!==home){
+      if(route?.id==='F2L_CASES'||route?.id==='COLL_CASES'){app.navigate({type:'phase',id:'G2F'},{replace:true});return true;}
       const parent=route?.type==='phase'?app.catalog.phases.find(phase=>phase.items.some(item=>item.target_phase===route.id)):null;
       app.navigate({type:'phase',id:parent?.id||home},{replace:true});return true;
     }

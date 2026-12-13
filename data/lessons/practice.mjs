@@ -3,7 +3,7 @@ import { checkPersonal, planKey, startingViews } from './personal.mjs';
 import { personalEditor } from './personal-editor.mjs';
 
 export const storageKey = (number,family='OLL') => 'rg2.'+family.toLowerCase()+'.v1.'+number;
-export const defaultChoice = (lesson,plans) => lesson.family==='F2L'?plans[0]:plans[1];
+export const defaultChoice = (lesson,plans) => (lesson.family??'OLL')==='OLL'?plans[1]:plans[0];
 const seconds = ms => (ms/1000).toFixed(3).replace('.',',');
 export function stats(times) {
   const values=times.slice().sort((a,b)=>a-b),n=values.length;
@@ -28,7 +28,13 @@ function read(win,number,family){
 export function attachPractice(host,{lesson,plans,setup,signal,select,current,pause,installPersonal,toast}) {
   const doc=host.ownerDocument,win=doc.defaultView;
   const opener=host.closest('.snowflake-preview').querySelector('.oll-practice');
-  const family=lesson.family??'OLL',pair=family==='F2L';
+  const family=lesson.family??'OLL';
+  const repeat={
+    COLL:'Перед повтором совмести углы с центрами. Жёлтая грань и первые два слоя должны быть собраны. Переставлять рёбра не нужно.',
+    PLL:'Начни с полностью собранного куба. Последний доворот верхней грани входит в замер.',
+    F2L:'Для повтора достаточно двух собранных слоёв. Верх может быть любым.',
+    OLL:'Для повтора хватит жёлтого верха и двух собранных слоёв. PLL можно пропустить.'
+  }[family];
   const data=read(win,lesson.number,family);
   const views=startingViews(setup);
   if(data.personal){
@@ -46,7 +52,7 @@ export function attachPractice(host,{lesson,plans,setup,signal,select,current,pa
       <section>
         <div class="lab-setup">${diagram(lesson.pattern)}
           <div><strong>Общая подготовка</strong>
-          <p>Жёлтый сверху, синий спереди. Выполни до старта. ${pair?'Для повтора достаточно двух собранных слоёв. Верх может быть любым.':'Для повтора хватит жёлтого верха и двух собранных слоёв. PLL можно пропустить.'}</p>
+          <p>Жёлтый сверху, синий спереди. Выполни до старта. ${repeat}</p>
           <button class="lab-formula" data-copy-algorithm="" title="Копировать подготовку"></button></div>
         </div>
         <div class="lab-test">
@@ -81,7 +87,7 @@ export function attachPractice(host,{lesson,plans,setup,signal,select,current,pa
   const save=()=>{
     try {
       win.localStorage.setItem(storageKey(lesson.number,family),JSON.stringify(data));
-      $('.lab-status').textContent='Сохранено на этом компьютере';
+      $('.lab-status').textContent='Сохранено на этом устройстве';
       return true;
     } catch {
       $('.lab-status').textContent='Не удалось сохранить данные на диске';
@@ -115,7 +121,7 @@ export function attachPractice(host,{lesson,plans,setup,signal,select,current,pa
     dialog.classList.remove('timing');
     $('.lab-edit').disabled=false;
     $('.lab-start').textContent='Старт';
-    help.textContent='Зажми и отпусти пробел для старта. Нажми ещё раз для остановки. Esc отменяет попытку.';
+    help.textContent=win.RG2Mobile?'Нажмите «Старт», затем «Стоп», когда закончите сборку.':'Зажми и отпусти пробел для старта. Нажми ещё раз для остановки. Esc отменяет попытку.';
     for(const c of dialog.querySelectorAll('[data-measure], [data-rating], [data-remove], input, textarea, [type=submit], [data-lab=choose]'))c.disabled=false;
   }
   function show(plan){
@@ -141,7 +147,7 @@ export function attachPractice(host,{lesson,plans,setup,signal,select,current,pa
     dialog.classList.add('timing');
     $('.lab-edit').disabled=true;
     $('.lab-start').textContent='Стоп';
-    help.textContent='Пробел — стоп. Esc — отменить.';
+    help.textContent=win.RG2Mobile?'Нажмите «Стоп», чтобы сохранить время.':'Пробел — стоп. Esc — отменить.';
     for(const c of dialog.querySelectorAll('[data-measure], [data-rating], [data-remove], input, textarea, [type=submit], [data-lab=choose]'))c.disabled=true;
     draw();
   }
@@ -156,7 +162,7 @@ export function attachPractice(host,{lesson,plans,setup,signal,select,current,pa
   function cancel(){
     reset();
     clock.textContent=seconds(record(active).times.at(-1)??0);
-    help.textContent='Попытка отменена. Чтобы начать снова, зажми и отпусти пробел.';
+    help.textContent=win.RG2Mobile?'Попытка отменена. Для повтора нажмите «Старт».':'Попытка отменена. Чтобы начать снова, зажми и отпусти пробел.';
   }
   const opts={signal};
   const getPersonal=()=>plans.find(p=>p.key==='personal');

@@ -120,7 +120,7 @@ function flatView(viewport) {
 export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}, renderCube = createRenderer }) {
   if (signal.aborted) return;
   const setup=preparation(lesson),plans=lessonPlans(lesson,setup);
-  const pair=lesson.family==='F2L';
+  const pair=lesson.family==='F2L',pll=lesson.family==='PLL',coll=lesson.family==='COLL';
   if (!host.isConnected) return;
   const $ = selector => host.querySelector(selector);
   host.innerHTML = lessonView(plans,setup,icon);
@@ -148,7 +148,9 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     $('.sf-cue strong').textContent = done ? '✓' : marks(move);
     $('.sf-cue span').textContent = done
       ? (plan===setup ? (selected.view?.rotation ? 'Перед личным вариантом поверни куб '+marks(selected.view.rotation) : 'Можно начинать любой вариант') :
-        plan.restore?.length ? (pair?'Пара на месте. Верни хват ':'OLL готов. Верни хват ')+plan.restore.map(marks).join(' ') :
+        plan.restore?.length ? (coll?'Углы на месте. Верни хват ':pll?'Куб собран. Верни хват ':pair?'Пара на месте. Верни хват ':'OLL готов. Верни хват ')+plan.restore.map(marks).join(' ') :
+        coll ? (isSolved(plan.frames[position])?'Углы на месте. Куб собран':'Углы на месте. Осталось переставить рёбра (EPLL)') :
+        pll ? 'Куб собран. Все шесть граней готовы' :
         pair ? 'Пара на месте. Первые два слоя собраны' :
         isSolved(plan.frames[position]) ? 'В этом примере куб собран' : 'Жёлтая грань собрана. Подготовку можно повторить')
       : cues[move] || (move.endsWith('2')?marks(move[0]+(move.includes('w')?'w':''))+' на 180°':marks(move));
@@ -189,14 +191,16 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     const preparing=plan===setup;
     title.querySelector('.oll-grip').innerHTML=diagram(plan.view?.pattern??lesson.pattern);
     title.querySelector('.sf-recognition').textContent=plan.view ?
-      'Жёлтый сверху. '+plan.view.instruction : recognition(lesson);
+      'Жёлтый сверху. '+plan.view.instruction+(coll?' '+plan.view.pattern.description:'') : recognition(lesson);
     const button=$('[data-action="setup"]');
     button.setAttribute('aria-pressed',String(preparing));
     button.innerHTML=preparing?icon('back')+'К решению':glyph('play')+'Показать';
     $('.oll-setup').classList.toggle('is-playing',preparing);
     for (const card of host.querySelectorAll('[data-plan]')) card.setAttribute('aria-pressed',String(card.dataset.plan===selected.key));
     $('.sf-note p').textContent = preparing ?
-      (pair?'Жёлтый сверху, синий спереди. Начни с собранных первых двух слоёв. Верхний слой можно не собирать.':
+      (coll?'Жёлтый сверху, синий спереди. Начни с собранного куба. При повторе можно оставить рёбра верхнего слоя на других местах.':
+      pll?'Начни с полностью собранного куба. Жёлтый сверху, синий спереди. Повтори ходы и сверь боковые наклейки со схемой.':
+      pair?'Жёлтый сверху, синий спереди. Начни с собранных первых двух слоёв. Верхний слой можно не собирать.':
       'Начни с собранного куба. Для повторов достаточно жёлтого верха и двух собранных слоёв. PLL можно пропустить.') : plan.grip;
     $('.sf-copy').dataset.copyAlgorithm = plan.moves.join(' ');
     steps.innerHTML = groupsOf(plan,true);
