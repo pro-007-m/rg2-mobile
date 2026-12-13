@@ -29,7 +29,7 @@ export function attachPractice(host,{lesson,plans,setup,signal,select,current,pa
   const doc=host.ownerDocument,win=doc.defaultView;
   const opener=host.closest('.snowflake-preview').querySelector('.oll-practice');
   const family=lesson.family??'OLL';
-  const repeat={
+  const repeat=lesson.goal?'Для каждой попытки заново выполните подготовку на собранном кубе.':{
     COLL:'Перед повтором совмести углы с центрами. Жёлтая грань и первые два слоя должны быть собраны. Переставлять рёбра не нужно.',
     PLL:'Начни с полностью собранного куба. Последний доворот верхней грани входит в замер.',
     F2L:'Для повтора достаточно двух собранных слоёв. Верх может быть любым.',

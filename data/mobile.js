@@ -1,7 +1,7 @@
 /* Native Android integration. The library and solver stay fully local. */
 (() => {
   'use strict';
-  const VERSION='1.7.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
+  const VERSION='1.8.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const $=selector=>document.querySelector(selector);
   let nativeInfo=null,menuObserver=null,initialized=false,updateUi=null;
   function post(type,values={}) {

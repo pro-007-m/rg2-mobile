@@ -1,5 +1,7 @@
 import { SOLVED, applyAlg, applyMove, invertAlg, CORNER_FACELETS, EDGE_FACELETS, MOVE_PERMUTATIONS } from '../solver/core.mjs';
 
+import { pairPieces } from './focus.mjs';
+
 const base=applyAlg(SOLVED,'x2');
 const palette=['#ffffff','#f52a32','#00cb62','#ffe600','#ff7900','#1767ed'];
 const sides=['вверх','вправо','вперёд','вниз','влево','назад'];
@@ -13,10 +15,7 @@ export const pairGroups=groups;
 // The target is always the white-blue-red corner and blue-red edge, including
 // after a personal y regrip. Other top-layer pieces never define the case.
 export function pairPattern(state){
-  const locate=(pieces,key)=>pieces.findIndex(indices=>indices.map(i=>state[i]).sort().join('')===key);
-  const c=locate(CORNER_FACELETS,'015'),e=locate(EDGE_FACELETS,'15');
-  if(c<0||e<0)throw Error('Не найдена пара F2L');
-  const corner=CORNER_FACELETS[c],edge=EDGE_FACELETS[e];
+  const {c,e,corner,edge}=pairPieces(state);
   const tiles=Array(54).fill(-1);
   for(const i of [...corner,...edge])tiles[i]=state[i];
   const group=Number(c>=4)+2*Number(e>=8);
@@ -40,8 +39,8 @@ function title(p){
 export function pairDiagram(p){
   const tile=(index,x,y,center,strip=false)=>{
     const color=p.tiles[index];
-    const face=color>=0?palette[color]:center>=0?palette[center]:'#a6afb9';
-    return `<rect x="${x+.035}" y="${y+.035}" width=".93" height="${strip?.28:.93}" rx=".09" fill="${face}" fill-opacity="${color>=0?1:center>=0?.6:.48}" stroke="${color>=0?'#25313d':'#677584'}" stroke-width="${color>=0?.065:.032}"/>`;
+    const face=color>=0?palette[color]:center>=0?palette[center]:'#747e8a';
+    return `<rect x="${x+.035}" y="${y+.035}" width=".93" height="${strip?.28:.93}" rx=".09" fill="${face}" fill-opacity="${color>=0?1:center>=0?.72:1}" stroke="${color>=0?'#25313d':'#677584'}" stroke-width="${color>=0?.065:.032}"/>`;
   };
   const face=(offset,transform,center)=>`<g transform="matrix(${transform})">${Array.from({length:9},(_,i)=>tile(offset+i,i%3,Math.floor(i/3),i===4?center:-1)).join('')}</g>`;
   const strip=(offset,transform)=>`<g transform="matrix(${transform})">${[0,1,2].map(j=>tile(offset+j,j,0,-1,true)).join('')}</g>`;

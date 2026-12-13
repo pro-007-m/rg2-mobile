@@ -1,0 +1,20 @@
+.hero .hero-art .tf-cover,
+[data-theme=graphite] .hero .hero-art .tf-cover{transform:none;filter:drop-shadow(0 9px 10px #14253c28);z-index:1}
+.hero .hero-art:has(.tf-cover):before,
+[data-theme=graphite] .hero .hero-art:has(.tf-cover):before{transform:none;border:none;background:radial-gradient(closest-side,var(--soft),transparent)}
+.menu-image .tf-cover,.result-icon .tf-cover{display:block;width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 4px 3px #10253f17)}
+.menu-image .tf-position{max-width:100%;object-fit:contain}
+[data-theme=graphite] .menu-image .tf-cover{filter:drop-shadow(0 5px 5px #050e2238)}
+.tf-workshop{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;line-height:1.55;margin-bottom:16px;font-size:15px}
+.tf-workshop summary{color:var(--accent);font-weight:650;cursor:pointer}
+.tf-workshop ol{padding-left:22px;margin:12px 0}
+.tf-workshop li{margin:6px 0}
+.tf-workshop p{margin:10px 0}
+.tf-workshop .tf-check{padding:12px;background:var(--soft);border-radius:10px}
+.tf-workshop .tf-checkpoints{display:flex;flex-wrap:wrap;gap:8px}
+.tf-checkpoints button{flex:1;display:grid;min-width:104px;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;place-items:center;padding:8px}
+.tf-checkpoints img{width:80px;height:80px}
+.tf-checkpoints button[aria-current=step]{border-color:var(--accent);background:var(--soft)}
+.tf-checkpoints button:hover{border-color:var(--accent)}
+.cfop-author{color:var(--accent);font-weight:600;display:block;font-size:14px;margin-bottom:15px}
+@media (max-width:580px){.tf-workshop{padding:12px}.tf-checkpoints button{min-width:90px}}

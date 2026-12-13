@@ -1,3 +1,5 @@
+import { reaches, sceneDiagram } from './workshop.mjs';
+export { indexWorkshop } from './workshop.mjs';
 import { SOLVED, applyAlg, applyMove, invertAlg, isOLL, isF2L, isSolved } from '../solver/core.mjs';
 import { pairDiagram } from './f2l.mjs';
 export { indexPairs, pairGroups } from './f2l.mjs';
@@ -48,29 +50,30 @@ export function preparation(lesson) {
   for(const move of moves)frames.push(applyMove(frames.at(-1),move));
   const parts=Math.ceil(moves.length/4);
   const groups=Array.from({length:parts},(_,i)=>Math.floor((i+1)*moves.length/parts)-Math.floor(i*moves.length/parts));
-  return {key:'setup',family,moves,frames,groups,score:record.score};
+  return {key:'setup',family,moves,frames,groups,goal:lesson.goal,score:record.score};
 }
 
 export function lessonPlans(lesson, setup=preparation(lesson)) {
   const initial=setup.frames.at(-1);
-  const complete={OLL:isOLL,F2L:isF2L,PLL:isSolved,COLL:isCOLL}[setup.family];
+  const complete=lesson.goal?state=>reaches(state,lesson.goal):{OLL:isOLL,F2L:isF2L,PLL:isSolved,COLL:isCOLL}[setup.family];
   if(setup.family==='OLL' && lesson.number===20) {
     return snowflakeChoices({records:lesson.choices.map(c=>({id:c.id,family:'OLL',caseId:'OLL 20',rawAlg:c.formula}))},initial);
   }
-  return lesson.choices.map(({id,formula,groups},i)=>{
+  return lesson.choices.map(({id,formula,groups,hint:instruction},i)=>{
     const moves=formula.split(' '),frames=[initial];
     for(const move of moves)frames.push(applyMove(frames.at(-1),move));
     if(!complete(frames.at(-1)))throw new Error('Проверь положение '+setup.family+' '+lesson.number);
     return {
       key:['speed','balance','memory'][i],title:['На скорость','Баланс','На удобство'][i],
       id,moves,groups,frames,grip:hand(moves),
-      explanation:['Быстрее всего по оценке решателя для этого хвата.','Сочетание темпа и удобства.','Учи по коротким связкам.'][i]+' '+hint(moves)
+      explanation:instruction??(['Быстрее всего по оценке решателя для этого хвата.','Сочетание темпа и удобства.','Учи по коротким связкам.'][i]+' '+hint(moves))
     };
   });
 }
 
 // U, R, F, L, B in face-local reading order. Back and right are reversed from above.
 export function diagram(pattern) {
+  if(pattern?.state)return sceneDiagram(pattern);
   if(pattern?.family==='COLL')return collDiagram(pattern);
   if(pattern?.family==='PLL')return pllDiagram(pattern);
   if(pattern?.family==='F2L')return pairDiagram(pattern);
@@ -83,7 +86,7 @@ export function diagram(pattern) {
 }
 
 export function recognition({pattern:p,number}) {
-  if(p.family==='F2L'||p.family==='PLL'||p.family==='COLL')return p.description;
+  if(p.state||p.family==='F2L'||p.family==='PLL'||p.family==='COLL')return p.description;
   if(number===20)return 'Жёлтый центр и четыре угла образуют X. Держи жёлтый сверху, любой боковой центр к себе.';
   const edges=[1,3,5,7].filter(i=>p[i]==='1').length;
   const corners=[0,2,6,8].filter(i=>p[i]==='1').length;

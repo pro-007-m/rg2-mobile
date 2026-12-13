@@ -6,6 +6,7 @@ window.TwistForgeLessons = async catalog => {
     return response.json();
   };
   const [ui, oll, pairs, pll, coll] = await Promise.all([import('./oll.mjs'), load('oll'), load('f2l'), load('pll'), load('coll')]);
+  ui.indexWorkshop(catalog);
   ui.indexLessons(catalog, oll);
   ui.indexPairs(catalog, pairs);
   ui.indexPLL(catalog, pll);

@@ -84,10 +84,10 @@ test('UMD also exposes the same browser API',()=>{
  const vm=require('node:vm'),context={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/mobile-storage.js'),'utf8'),context);
  assert.equal(typeof context.RG2Storage.validateEntries,'function');assert.equal(context.RG2Storage.validateEntries([]).length,0);
 });
-test('PLL and COLL have independent backup limits and personal moves',()=>{
+test('PLL, COLL, Cross and Roux have independent backup limits and personal moves',()=>{
  const data={preferred:null,personal:{raw:"R U R'",rotation:'y'},results:{a:{times:[1623],rating:4,note:'Точно'}}};
- const entries=encode({'rg2.pll.v1.21':data,'rg2.coll.v1.40':data});
+ const entries=encode({'rg2.pll.v1.21':data,'rg2.coll.v1.40':data,'rg2.roux.v1.5':data,'rg2.cross.v1.3':data});
  assert.equal(storage.validateEntries(entries),entries);
- for(const key of ['rg2.pll.v1.22','rg2.coll.v1.41','rg2.coll.v1.0','rg2.pll.v2.1'])
-   assert.throws(()=>storage.validateEntries(encode({[key]:data})),/замеры (PLL|COLL)/);
+ for(const key of ['rg2.cross.v1.4','rg2.roux.v1.6','rg2.pll.v1.22','rg2.coll.v1.41','rg2.coll.v1.0','rg2.pll.v2.1'])
+   assert.throws(()=>storage.validateEntries(encode({[key]:data})),/замеры (PLL|COLL|CROSS|ROUX)/);
 });

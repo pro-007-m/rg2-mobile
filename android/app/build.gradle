@@ -17,6 +17,7 @@ if (rg2TestBuildType == 'release' && !hasReleaseKey) {
     throw new GradleException('Release instrumentation requires the canonical release signing environment')
 }
 
+def preview = providers.gradleProperty('twistforgePreview').getOrElse('false') == 'true'
 android {
     namespace 'io.github.pro007m.rg2'
     compileSdk 36
@@ -27,8 +28,8 @@ android {
         applicationId 'io.github.pro007m.rg2'
         minSdk 24
         targetSdk 36
-        versionCode 10
-        versionName '1.7.0'
+        versionCode 11
+        versionName '1.8.0'
         testInstrumentationRunner 'io.github.pro007m.rg2.OfflineSmokeInstrumentation'
         buildConfigField 'boolean', 'GITHUB_UPDATES', githubUpdates.toString()
         buildConfigField 'String', 'UPDATE_CERTIFICATE_SHA256', '"' + updatePin + '"'
@@ -52,7 +53,11 @@ android {
             }
         }
     }
+    if (preview) sourceSets.debug.res.srcDir 'src/coursePreview/res'
     buildTypes {
+        debug {
+            if (preview) applicationIdSuffix '.preview'
+        }
         release {
             minifyEnabled false
             if (hasReleaseKey) signingConfig signingConfigs.release

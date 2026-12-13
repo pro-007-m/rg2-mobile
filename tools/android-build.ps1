@@ -5,6 +5,7 @@ param(
     [string]$CacheDirectory = '',
     [string]$SigningDirectory = '',
     [switch]$Offline,
+    [switch]$CoursePreview,
     [switch]$IncludeInstrumentation
 )
 $ErrorActionPreference = 'Stop'
@@ -113,6 +114,10 @@ try {
         $testBuildType = $Configuration.ToLowerInvariant()
         $tasks += if ($Configuration -eq 'Release') { ':app:assembleReleaseAndroidTest' } else { ':app:assembleDebugAndroidTest' }
         $gradleArgs += '-Prg2TestBuildType=' + $testBuildType
+    }
+    if ($CoursePreview) {
+        if ($Configuration -ne 'Debug') { throw 'Course previews use a separate debug package' }
+        $gradleArgs += '-PtwistforgePreview=true'
     }
     if ($Offline) { $gradleArgs += '--offline' }
     $gradle = Join-Path $gradleRoot 'bin/gradle.bat'

@@ -73,10 +73,17 @@ def main():
     for alias, target in catalog.get("phaseAliases", {}).items():
         assert alias and target in phases, "Invalid phase alias: " + alias
 
+    assert len(records) == 560
+    assert sum(item.get("module") == "TwistForge" for item in records) == 160
     pages = []
     image_count = 0
     for item in records:
         assert item["title"].strip(), "Empty item title: " + item["id"]
+        if item.get("module") == "TwistForge":
+            assert not {"html", "icon", "videoId", "source_offset", "source_html_sha256"} & item.keys(), item["id"]
+            if item["kind"] == "submenu":
+                assert item["target_phase"] in phases
+            continue
         local_file(item["icon"])
         if item["kind"] == "submenu":
             assert item["target_phase"] in phases, "Missing submenu target: " + item["id"]
@@ -113,13 +120,13 @@ def main():
         if ("<p" in row["text"] or "<img" in row["text"]) and row["text"].strip() not in fragments
     }
     covered = {page["source_offset"] for page in pages}
-    assert len(original_html) == 486, "Unexpected original HTML corpus size"
+    assert len(original_html) == 337, "Unexpected original HTML corpus size"
     assert original_html <= covered, "Original HTML pages missing: " + repr(sorted(original_html - covered))
     plain = {page["source_offset"] for page in pages if "<p" not in source_by_offset[page["source_offset"]] and "<img" not in source_by_offset[page["source_offset"]]}
     assert len(plain) == 19, "Plain teaching pages missing"
-    assert len(covered) == 505, "Unexpected distinct content count"
+    assert len(covered) == 356, "Unexpected distinct content count"
 
-    assert len(manifest) == 2063, "Original asset manifest count changed"
+    assert len(manifest) == 1651, "Original asset manifest count changed"
     asset_paths = [item["path"] for item in manifest]
     assert len(asset_paths) == len(set(asset_paths)), "Duplicate asset manifest paths"
     for item in manifest:
@@ -147,7 +154,7 @@ def main():
             local_file(item["icon"])
             moves += 1
     assert moves == 212
-    print(f"Catalog tests passed: {len(phases)} phases, {len(records)} records, 486 HTML + 19 plain pages, {len(manifest)} asset hashes, {image_count} image references, {moves} notation moves.")
+    print(f"Catalog tests passed: {len(phases)} phases, {len(records)} records, 337 HTML + 19 plain pages, {len(manifest)} asset hashes, {image_count} image references, {moves} notation moves.")
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ param(
     [Parameter(Mandatory=$true)][ValidateRange(1,2147483647)][int]$ExpectedVersionCode,
     [ValidateSet('Release','Debug')][string]$BuildType = 'Release',
     [string]$ExpectedSignerSha256 = '',
+    [switch]$CoursePreview,
     [switch]$VirtualPuzzles,
     [switch]$ReviewMode,
     [switch]$LauncherIcons,
@@ -18,6 +19,8 @@ param(
     [string]$SdkDirectory = '',
     [string]$JavaDirectory = ''
 )
+if ($CoursePreview -and $BuildType -ne 'Debug') { throw 'Course previews use Debug only' }
+$targetId = if ($CoursePreview) { 'io.github.pro007m.rg2.preview' } else { 'io.github.pro007m.rg2' }
 # Only an explicitly selected isolated emulator is supported. This never uninstalls
 # packages, generates signing keys, re-signs the target, or switches to a debug APK.
 $ErrorActionPreference = 'Stop'
@@ -121,7 +124,7 @@ try {
     $cameraFlag = ([bool]$EmulatedCamera).ToString().ToLowerInvariant()
     $result = Adb-Command $stage @('shell','am','instrument','-w','-e','timeoutMs',$smokeTimeout,'-e','virtualPuzzles',$virtualFlag,'-e','reviewMode',$reviewFlag,'-e','launcherIcons',$iconFlag,'-e','blindMode',$blindFlag,'-e','githubUpdater',$updaterFlag,'-e','emulatedCamera',$cameraFlag,'-e','requireRelease',$requireRelease,
         '-e','expectedApkSha256',$actualHash,'-e','expectedFixtureSha256',$report.testApkSha256,'-e','expectedSignerSha256',$ExpectedSignerSha256,'-e','expectedVersionName',$ExpectedVersionName,
-        '-e','expectedVersionCode',[string]$ExpectedVersionCode,'io.github.pro007m.rg2.test/io.github.pro007m.rg2.OfflineSmokeInstrumentation')
+        '-e','expectedVersionCode',[string]$ExpectedVersionCode,($targetId + '.test/io.github.pro007m.rg2.OfflineSmokeInstrumentation'))
     Require-Success $result 'Instrumentation command failed.'
     $match = [regex]::Match($result.output, '(?m)^INSTRUMENTATION_RESULT: report=(.+)$')
     if (!$match.Success) { throw 'Instrumentation did not return its structured report.' }
@@ -152,12 +155,12 @@ try {
         $identity.signerSha256[0] -ne $ExpectedSignerSha256 -or $runtime.versionName -ne $ExpectedVersionName -or $runtime.versionCode -ne $ExpectedVersionCode) { throw 'Runtime identity does not match the frozen target APK.' }
     if ($BuildType -eq 'Release' -and ($identity.debuggable -or $identity.testOnly -or !$identity.releaseGateRequired -or $identity.buildType -ne 'release')) { throw 'Runtime target did not satisfy the release gate.' }
     $stage = 'pull-runtime-report'
-    Require-Success (Adb-Command $stage @('pull','/sdcard/Android/data/io.github.pro007m.rg2/files/qa/offline-smoke-result.json',(Join-Path $out 'offline-smoke-result.json'))) 'Cannot save the runtime report.'
+    Require-Success (Adb-Command $stage @('pull',('/sdcard/Android/data/' + $targetId + '/files/qa/offline-smoke-result.json'),(Join-Path $out 'offline-smoke-result.json'))) 'Cannot save the runtime report.'
     foreach ($screen in $runtime.screenshots) {
         if ($screen.name -notmatch '^[a-zA-Z0-9-]+$') { throw 'Invalid QA screenshot filename.' }
         $name = $screen.name + '.png'
         $stage = 'pull-' + $screen.name
-        Require-Success (Adb-Command $stage @('pull',('/sdcard/Android/data/io.github.pro007m.rg2/files/qa/' + $name),(Join-Path $out $name))) 'Cannot save a QA screenshot.'
+        Require-Success (Adb-Command $stage @('pull',('/sdcard/Android/data/' + $targetId + '/files/qa/' + $name),(Join-Path $out $name))) 'Cannot save a QA screenshot.'
     }
     $report.passed = $true
     $report.visualReviewRequired = $true

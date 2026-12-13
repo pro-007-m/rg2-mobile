@@ -40,6 +40,19 @@ test('COLL preserves the old library and solves all 40 cases, four grips and 12 
     assert.equal(plans.length,3);
     const views=startingViews(setup);
     assert.deepEqual(views[0].pattern,lesson.pattern);
+    for(const {state,pattern,rotation} of views){
+      const label=lesson.code+' '+rotation;
+      assert.deepEqual(pattern.top,Array.from(state.slice(0,9)),label);
+      assert.deepEqual(pattern.rows,[18,9,45,36].map(offset=>[state[offset],state[offset+2]]),label);
+      const svg=JSDOM.fragment(lessons.diagram(pattern)).firstElementChild;
+      const colors=['#ffffff','#f52a32','#00cb62','#ffe600','#ff7900','#1767ed'];
+      const fills=node=>Array.from(node.children,el=>el.getAttribute('fill'));
+      const top=fills(svg).slice(1,10);
+      assert.deepEqual(top,pattern.top.map(i=>colors[i]),label);
+      for(const i of [1,3,4,5,7])assert.equal(top[i],'#ffe600',label);
+      assert.deepEqual(Array.from(svg.querySelectorAll('g'),fills),
+        pattern.rows.map(([left,right])=>[colors[left],'#9099a5',colors[right]]),label);
+    }
     for(const plan of plans){
       assert.deepEqual(plan.frames[0],setup.frames.at(-1));
       assert.ok(complete(plan.frames.at(-1)));
@@ -104,7 +117,11 @@ test('COLL catalogue, player, personal AUF confirmation, timer, favourites, sear
   }
   click('.pair-filters [data-filter="-1"]');
   assert.equal(all('.coll-collection .coll-diagram').length,40);
-  assert.equal(all('.oll-tile:first-child .coll-diagram [fill="#9099a5"]').length,8);
+  for(const diagram of all('.coll-collection .coll-diagram')){
+    assert.equal(diagram.querySelectorAll('[fill="#9099a5"]').length,4);
+    assert.equal(diagram.querySelectorAll('g > [fill="#9099a5"]').length,4);
+    for(const i of [1,3,4,5,7])assert.equal(diagram.children[1+i].getAttribute('fill'),'#ffe600');
+  }
   click('.oll-tile .card-favorite');
   assert.ok(app.state.favorites.includes(items[0].id));
   click('.oll-open');await flush();

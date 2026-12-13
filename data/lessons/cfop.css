@@ -15,20 +15,25 @@
 .cfop-stage .cfop-check{background:var(--soft);border-radius:12px;padding:13px 16px}
 .cfop-check strong{display:block;color:var(--accent);margin-bottom:3px}
 .cfop-stage .action-button{width:100%;font-size:15px;justify-content:space-between;min-height:46px}
-.cfop-course footer{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;margin:24px 0}
-.cfop-course footer a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 @media(max-width:600px){
   .cfop-course>header p{margin-bottom:16px}
   .cfop-stage header{gap:10px}
   .cfop-stage h2{font-size:21px}
   .cfop-course footer{display:grid;gap:2px}
 }
-.lesson-links{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:15px;overflow-wrap:anywhere}
-.lesson-links summary{cursor:pointer;color:var(--accent);font-weight:600}
-.lesson-links ul{list-style:none;padding:0;margin:8px 0 0}
-.lesson-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
 .cfop-number{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
-.cfop-number svg,.cfop-course footer svg{width:18px;height:18px}
+.cfop-number svg{width:18px;height:18px}
 
 .cfop-navigation{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .cfop-navigation .action-button{min-height:44px;font-size:14px}
+
+.tf-objective{display:flex;align-items:center;margin-block:16px;gap:clamp(12px,1.3vw,20px)}
+.tf-objective p,.tf-objective figure{margin:0}
+.tf-objective figure{flex:0 0 100px;text-align:center}
+.tf-objective img{display:block;width:92px;height:auto;margin:0 auto 4px;filter:drop-shadow(0 5px 5px #14253c1c)}
+.tf-objective figcaption{font-size:13px;font-weight:600;line-height:1.3;color:var(--accent)}
+@media(max-width:500px){
+  .tf-objective{display:flow-root}
+  .tf-objective figure{float:right;width:84px;margin:0 0 8px 10px}
+  .tf-objective img{width:78px}
+}

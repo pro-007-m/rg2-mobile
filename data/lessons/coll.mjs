@@ -7,8 +7,8 @@ const palette=['#ffffff','#f52a32','#00cb62','#ffe600','#ff7900','#1767ed','#909
 const colors=['белый','красный','зелёный','жёлтый','оранжевый','синий'];
 const positions=['слева сзади','справа сзади','слева спереди','справа спереди'];
 
-// Edge orientation matters, but the four side colours can occur in any legal
-// permutation. Keep them out of both the diagram and the recognition cues.
+// Keep the oriented cross visible. Only the four side colours can vary with edge
+// permutation, so mask those in the side strips and ignore them for recognition.
 export const isCOLL=state=>isOLL(state)&&areCornersSolved(state);
 
 function describe(top,rows){
@@ -26,7 +26,7 @@ function describe(top,rows){
 export function collPattern(state){
   if(!isF2L(state)||![1,3,5,7].every(i=>state[i]===state[4])||isOLL(state))
     throw Error('Для COLL нужны два собранных слоя, крест сверху и неполная ориентация углов.');
-  const top=Array.from(state.slice(0,9), (color,i)=>i%2?6:color);
+  const top=Array.from(state.slice(0,9));
   const rows=[18,9,45,36].map(offset=>[state[offset],state[offset+2]]);
   return {family:'COLL',top,rows,description:describe(top,rows)};
 }
@@ -41,7 +41,7 @@ export function collDiagram({top,rows,description}){
     const cells=[a,6,b].map((c,i)=>square(offset(i),117,33,10,c)).join('');
     return `<g transform="rotate(${-90*side} 64 64)">${cells}</g>`;
   }).join('');
-  return `<svg class="oll-diagram coll-diagram" role="img" aria-label="Вид сверху. Передняя грань снизу. ${description}" viewBox="0 0 128 128">
+  return `<svg class="oll-diagram coll-diagram" role="img" aria-label="Вид сверху. Жёлтый крест. Передняя грань снизу. ${description}" viewBox="0 0 128 128">
     <rect x="12" y="12" width="104" height="104" rx="5" fill="#202937"/>${upper}${strips}</svg>`;
 }
 

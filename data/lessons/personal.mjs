@@ -1,3 +1,4 @@
+import { scene, reaches } from './workshop.mjs';
 import {
   SOLVED, CORNER_FACELETS, EDGE_FACELETS, parseAlg, applyAlg, applyMove,
   isF2L, isOLL, isCross, isSolved, solvedSlots, restoreFrameSequence
@@ -16,13 +17,13 @@ export function startingViews(setup) {
   return ['','y','y2',"y'"].map(rotation=>{
     const state=applyAlg(setup.frames.at(-1),rotation);
     const front=names[state[22]],right=names[state[13]];
-    const pattern=setup.family==='COLL'?collPattern(state):setup.family==='PLL'?pllPattern(state):
+    const pattern=setup.goal?scene(state,setup):setup.family==='COLL'?collPattern(state):setup.family==='PLL'?pllPattern(state):
       setup.family==='F2L'?pairPattern(state):view.map(i=>Number(state[i]===state[4])).join('');
     const label=rotation?marks(rotation):'Без поворота';
     const instruction=rotation
       ? `После подготовки поверни весь куб ${marks(rotation)}. Спереди ${front} центр, справа ${right}.`
       : 'Начни сразу после подготовки. Синий центр спереди, красный справа.';
-    return {state,pattern,rotation,label,front,right,color:colors[state[22]],instruction,family:setup.family,setup:setup.moves};
+    return {state,pattern,rotation,label,front,right,color:colors[state[22]],instruction,family:setup.family,goal:setup.goal,setup:setup.moves};
   });
 }
 
@@ -59,6 +60,10 @@ function checkGrip(grip,moves){
   const final=applyAlg(grip.state,moves);
   const restore=restoreFrameSequence(final,grip.state);
   const aligned=applyAlg(final,restore);
+  if(grip.goal){
+    const original=applyAlg(aligned,grip.rotation?grip.rotation==='y2'?'y2':grip.rotation==='y'?"y'":'y':'');
+    return {ok:reaches(original,grip.goal),restore,error:'Цель упражнения не достигнута. Проверьте хват и сравните результат с контрольной схемой.'};
+  }
   if(grip.family==='PLL'||grip.family==='COLL'){
     const coll=grip.family==='COLL',complete=coll?isCOLL:isSolved;
     if(complete(aligned))return {ok:true,restore};

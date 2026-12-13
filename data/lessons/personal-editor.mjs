@@ -4,6 +4,7 @@ import { invertAlg } from '../solver/core.mjs';
 import { regripExample } from './f2l.mjs';
 
 export function personalEditor(dialog,{views,signal,getPersonal,commit,example}) {
+  const exercise=views[0].goal;
   const pair=views[0].family==='F2L',pll=views[0].family==='PLL',coll=views[0].family==='COLL';
   const $=selector=>dialog.querySelector(selector);
   $('.lab-choices').insertAdjacentHTML('beforebegin',`<button type="button" class="lab-edit" aria-expanded="false" aria-controls="personal-form">
@@ -11,7 +12,7 @@ export function personalEditor(dialog,{views,signal,getPersonal,commit,example})
     <strong>Свой алгоритм</strong><span></span></button>`);
   dialog.insertAdjacentHTML('beforeend',`<form id="personal-form" hidden>
     <fieldset><legend>Как держишь куб перед первым ходом?</legend>
-      <p>После общей подготовки оставь жёлтый сверху и поверни весь куб к себе нужным центром. ${pair?'Ищи бело-сине-красный угол и сине-красное ребро.':'Нижний край схемы смотрит на тебя.'}</p>
+      <p>После общей подготовки оставь жёлтый сверху и поверни весь куб к себе нужным центром. ${exercise?'Сравните три видимые грани со схемой.':pair?'Ищи бело-сине-красный угол и сине-красное ребро.':'Нижний край схемы смотрит на тебя.'}</p>
       <div class="personal-grips">${views.map((view,i)=>`<label>
         <input type="radio" name="grip" value="${i}">
         ${diagram(view.pattern)}
@@ -37,7 +38,7 @@ export function personalEditor(dialog,{views,signal,getPersonal,commit,example})
   let pending=0,confirmRemoval=false;
   const selectedView=()=>views[Number(choices.find(r=>r.checked).value)];
   function updateExample(){
-    if(pair||pll||coll){
+    if(pair||pll||coll||exercise){
       field.placeholder='Например, '+regripExample(example,selectedView().rotation).join(' ');
       return;
     }
@@ -74,7 +75,7 @@ export function personalEditor(dialog,{views,signal,getPersonal,commit,example})
       }
       return;
     }
-    message(coll?'Углы на месте, жёлтая грань и первые два слоя собраны. Перестановка рёбер допускается.':
+    message(exercise?'Цель упражнения достигнута. Алгоритм подходит для этой подготовки и хвата.':coll?'Углы на месте, жёлтая грань и первые два слоя собраны. Перестановка рёбер допускается.':
       pll?'Куб полностью собран. Все боковые цвета совпадают с центрами.':
       pair?'Пара на месте. Белый крест и три другие пары сохранены при любом последнем слое.':'Подходит для всех 288 перестановок. Жёлтая сторона собрана, первые два слоя сохранены.','ok');
     return plan;

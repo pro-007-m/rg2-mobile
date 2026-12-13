@@ -1,10 +1,11 @@
 (() => {
   'use strict';
-  const {stages, intro, videos, cross}=window.TwistForgeCFOP;
+  const {stages, intro}=window.TwistForgeCFOP;
   const ids=['MAIN3X3-3','MAIN3X3-4'];
   const name='КФОП (CFOP)';
   const destinations=['CROSS','F2L_CASES','OLL','PLL','COLL_CASES','ROUX'];
   const practice=['Cross · Уроки креста','41 случай F2L','57 случаев OLL','21 случай PLL','40 случаев COLL','Уроки Roux'];
+  const captions=['Вид снизу','Два слоя','Верхняя грань','Готовый куб','Углы на месте','Два блока'];
   const sections=[...stages,{
     id:'G2F-6',code:'COLL',title:'Углы последнего слоя',
     goal:'После F2L проверьте верхнюю грань. Если уже виден жёлтый крест, можно за один алгоритм развернуть и расставить все четыре угла.',
@@ -63,34 +64,30 @@
       target.title=label;
       Object.assign(guide.items[i],{title:label,target_phase:target.id,html:[goal,...steps,check].join(' '),kind:'submenu'});
     });
-    cross.forEach((article,i)=>Object.assign(byId(phases.get('CROSS'),'CROSS-'+i),article,{cfopText:true}));
-    window.TwistForgeRoux.forEach((article,i)=>Object.assign(byId(phases.get('ROUX'),'ROUX-'+i),article,{cfopText:true}));
     for(const category of catalog.categories)for(const id of reachable(category.target_phase))before.delete(id);
     for(const id of before)for(const item of phases.get(id)?.items||[])hidden.add(item.id);
     return {archived,hidden};
   }
 
-  function render({esc,icon,normalizeInternalLink,favorites}){
+  function render({esc,icon,favorites}){
     const cards=sections.map(({id,code,title,goal,steps,check,tip},i)=>{
       const saved=favorites.has(id);
       return `<section class="cfop-stage" aria-labelledby="cfop-${code}">
         <header><span class="cfop-number">${i<4?'0'+(i+1):icon('cube')}</span><h2 id="cfop-${code}">${code} <span>${esc(title)}</span></h2>
           <button type="button" class="icon-button" data-favorite="${id}" aria-label="${saved?'Убрать из избранного':'В избранное'} · ${code}" aria-pressed="${saved}">${icon(saved?'check':'star')}</button></header>
-        <p><strong>Цель.</strong> ${esc(goal)}</p>
+        <div class="tf-objective"><figure><img alt="${esc(title)}" width="92" height="92" src="${window.TwistForgeArt.target(code)}">
+          <figcaption>${captions[i]}</figcaption></figure>
+          <p><strong>Цель.</strong> ${esc(goal)}</p></div>
         <details><summary>Как выполнить ${code}</summary><ol>${steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>
         <p>${esc(tip)}</p></details>
         <p class="cfop-check"><strong>Проверка</strong>${esc(check)}</p>
         <button type="button" class="action-button" data-open-item="${id}">${practice[i]} ${icon('arrow')}</button>
       </section>`;
     });
-    const links=videos.map(({href,title})=>{
-      const url=normalizeInternalLink(href)?.external;
-      return url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ${icon('arrow')}</a>`:'';
-    });
     return `<div class="cfop-course"><header><div class="eyebrow">Кубик 3×3 · 4 этапа</div><h1 class="page-title">${name}</h1>
-      <p>${esc(intro)}</p></header><div class="cfop-steps">${cards.slice(0,4).join('')}</div>
+      <p>${esc(intro)}</p><span class="cfop-author">Автор гайда · Павел</span></header><div class="cfop-steps">${cards.slice(0,4).join('')}</div>
       <h2>Дополнительно</h2><div class="cfop-steps">${cards.slice(4).join('')}</div>
-      <footer><span>Видео к уроку</span>${links.join('')}</footer></div>`;
+      </div>`;
   }
   function navigation(id,esc,icon){
     const i=destinations.indexOf(id);

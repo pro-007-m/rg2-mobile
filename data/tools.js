@@ -150,7 +150,7 @@
       if (node.tagName === 'A' && /^https?:/i.test(node.getAttribute('href') || '')) { node.target = '_blank'; node.rel = 'noopener noreferrer'; }
     });
     body.append(template.content);
-    root.append(el('details', { class: 'rg2t-help' }, el('summary', {}, 'Справка из RG2'), body));
+    root.append(el('details', { class: 'rg2t-help' }, el('summary', {}, 'Справка'), body));
   }
   function addStyles() {
     if (document.getElementById('rg2-tools-style')) return;
@@ -381,7 +381,7 @@
     const next = button('Следующий случай →', () => nextCase(), 'rg2t-primary rg2t-next', { 'data-action': 'next-case' });
     const rotateCheck = el('input', { type: 'checkbox', checked: true, onchange: event => { rotate = event.target.checked; image.style.transform = `rotate(${rotate ? rotation : 0}deg)`; } });
     const label = item => naming === 'russian' ? item.russianName : item.name;
-    root.append(el('h1', { class: 'rg2t-heading' }, 'Тренажёр PLL'), el('p', { class: 'rg2t-intro' }, 'Узнавайте все 21 случай по исходным схемам RG2. Выберите название показанной ситуации.'));
+    root.append(el('h1', { class: 'rg2t-heading' }, 'Тренажёр PLL'), el('p', { class: 'rg2t-intro' }, 'Распознайте один из 21 случаев PLL по цветам боковых наклеек.'));
     root.append(el('div', { class: 'rg2t-bar' }, field('НАЗВАНИЯ', select([{ value: 'international', label: 'Международные' }, { value: 'russian', label: 'Максима Чечнева' }], naming, value => { naming = value; renderChoices(); })), el('label', { class: 'rg2t-check' }, rotateCheck, 'Случайный поворот схемы'), button('Новая сессия', () => { right = total = streak = 0; deck = []; nextCase(); })));
     root.append(score, el('div', { class: 'rg2t-quiz-layout' }, el('div', { class: 'rg2t-figure' }, image), el('div', { class: 'rg2t-quiz-panel' }, el('h2', { class: 'rg2t-question' }, 'Какой это PLL?'), choices, feedback, next)));
     addSourceHelp(root, options.trainerData, 'pll', options);
@@ -400,7 +400,7 @@
       if (!deck.length) { deck = shuffled(cases); if (current && deck[deck.length - 1].name === current.name) [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]]; }
       current = deck.pop(); answered = false; startedAt = performance.now(); rotation = randomInt(4) * 90;
       choiceItems = shuffled([current, ...shuffled(cases.filter(item => item.name !== current.name)).slice(0, 3)]);
-      image.src = assetUrl(current.image, options); image.style.transform = `rotate(${rotate ? rotation : 0}deg)`;
+      image.src = options.trainerDiagram?.(current) || assetUrl(current.image, options); image.style.transform = `rotate(${rotate ? rotation : 0}deg)`;
       feedback.textContent = 'Клавиши 1–4 выбирают ответ.'; next.hidden = true; renderChoices(); updateScore();
     }
     function answer(item) {
@@ -441,8 +441,8 @@
     const progress = el('div', { class: 'rg2t-progress', role: 'progressbar', 'aria-label': 'Оставшееся время', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '100' }, progressFill);
     const next = button('Следующий элемент →', () => nextQuestion(), 'rg2t-primary rg2t-next', { 'data-action': 'next-case' });
     const editor = el('div', { class: 'rg2t-alpha-editor', hidden: true });
-    const schemeSelect = select([{ value: 'maxim', label: 'Максима Чечнева' }, { value: 'anton', label: 'Азбука Антона (RG2)' }, { value: 'custom', label: 'Моя азбука' }], scheme, value => { scheme = value; persist(); nextQuestion(); }, { 'aria-label': 'Азбука' });
-    root.append(el('h1', { class: 'rg2t-heading' }, 'Тренажёр азбуки'), el('p', { class: 'rg2t-intro' }, 'Определите букву выделенного стикера по цветам элемента. Азбуки, повороты и схема куба сохранены из RG2.'));
+    const schemeSelect = select([{ value: 'maxim', label: 'Максима Чечнева' }, { value: 'anton', label: 'Азбука Антона' }, { value: 'custom', label: 'Моя азбука' }], scheme, value => { scheme = value; persist(); nextQuestion(); }, { 'aria-label': 'Азбука' });
+    root.append(el('h1', { class: 'rg2t-heading' }, 'Тренажёр азбуки'), el('p', { class: 'rg2t-intro' }, 'Определите букву выделенного стикера по цветам элемента. Проверьте выбранную азбуку перед началом тренировки.'));
     root.append(el('div', { class: 'rg2t-bar' }, field('АЗБУКА', schemeSelect), field('ЭЛЕМЕНТЫ', select([{ value: 'both', label: 'Рёбра и углы' }, { value: 'edges', label: 'Только рёбра' }, { value: 'corners', label: 'Только углы' }], type, value => { type = value; persist(); nextQuestion(); })), field('ВРЕМЯ НА ОТВЕТ', select([0, 5, 10, 15, 30].map(value => ({ value, label: value ? value + ' секунд' : 'Без ограничения' })), limit, value => { limit = Number(value); persist(); nextQuestion(); })), button('Моя азбука', () => { editor.hidden = !editor.hidden; if (!editor.hidden) renderEditor(); })));
     root.append(editor, score, el('div', { class: 'rg2t-quiz-layout' }, el('div', { class: 'rg2t-figure' }, canvas, figureCaption), el('div', { class: 'rg2t-quiz-panel' }, el('h2', { class: 'rg2t-question' }, 'Какой букве соответствует стикер?'), progress, choices, feedback, next)));
     addSourceHelp(root, options.trainerData, 'azbuka', options);
@@ -459,7 +459,7 @@
         }
         faces.append(faceGrid);
       }
-      editor.replaceChildren(el('p', { class: 'rg2t-note' }, 'Буквы расположены по той же нумерации граней, что и в исходной азбуке RG2. Центры не участвуют.'), faces,
+      editor.replaceChildren(el('p', { class: 'rg2t-note' }, 'Буквы расположены по нумерации граней на схеме. Центры не участвуют.'), faces,
         el('div', { class: 'rg2t-bar' }, button('Сохранить и использовать', () => {
           const values = [...editor.querySelectorAll('[data-sticker]')].map(input => input.disabled ? '-' : input.value.trim().toUpperCase());
           if (values.some((value, index) => index % 9 !== 4 && !value)) { feedback.textContent = 'Укажите букву для каждого стикера.'; return; }

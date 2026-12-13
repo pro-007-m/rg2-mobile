@@ -1,3 +1,5 @@
+import { lessonViewState } from './focus.mjs';
+import { workshopPanel } from './workshop.mjs';
 import { createRenderer, PALETTE } from '../solver/renderer.mjs';
 import { invertAlg, isSolved } from '../solver/core.mjs';
 import { lessonPlans, diagram, recognition, preparation } from './oll.mjs';
@@ -105,7 +107,7 @@ function flatView(viewport) {
       `<i data-index="${offset+i}"></i>`).join('')}</div></div>`).join('')}</div>`;
   const cells = viewport.querySelectorAll('[data-index]');
   return {
-    setState(state) { cells.forEach(cell => cell.style.backgroundColor = PALETTE[state[cell.dataset.index]]); },
+    setState(state) { cells.forEach(cell => cell.style.backgroundColor = PALETTE[state[cell.dataset.index]]??'#747e8a'); },
     animateMove(move,{duration,signal}) {
       return new Promise((resolve,reject) => {
         const abort = () => { clearTimeout(timer); reject(new DOMException('Cancelled','AbortError')); };
@@ -126,6 +128,10 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
   host.innerHTML = lessonView(plans,setup,icon);
   const title = host.closest('.snowflake-preview').querySelector('.article-heading > div');
   title.insertAdjacentHTML('beforeend','<div class="sf-recognition"></div><div class="oll-grip"></div>');
+  const workshop=lesson.goal?workshopPanel(host,lesson,at=>{
+    seek(at);
+    $('.sf-viewport').scrollIntoView?.({block:'nearest'});
+  },signal):null;
   let renderer;
   try {
     renderer = renderCube($('.sf-viewport'));
@@ -140,6 +146,7 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
   let plan, selected, position, animation, continuous = false;
 
   function display(turn = null) {
+    workshop?.show(position);
     const size = plan.moves.length, done = position === size && !turn;
     const target = turn?.number ?? (done ? size : position + 1);
     const move = turn?.move ?? plan.moves[target - 1];
@@ -148,6 +155,7 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     $('.sf-cue strong').textContent = done ? '✓' : marks(move);
     $('.sf-cue span').textContent = done
       ? (plan===setup ? (selected.view?.rotation ? 'Перед личным вариантом поверни куб '+marks(selected.view.rotation) : 'Можно начинать любой вариант') :
+        workshop ? (plan.restore?.length?'Цель достигнута. Верните хват '+plan.restore.map(marks).join(' '):lesson.goal==='solved'?'Куб собран':'Цель упражнения достигнута') :
         plan.restore?.length ? (coll?'Углы на месте. Верни хват ':pll?'Куб собран. Верни хват ':pair?'Пара на месте. Верни хват ':'OLL готов. Верни хват ')+plan.restore.map(marks).join(' ') :
         coll ? (isSolved(plan.frames[position])?'Углы на месте. Куб собран':'Углы на месте. Осталось переставить рёбра (EPLL)') :
         pll ? 'Куб собран. Все шесть граней готовы' :
@@ -177,10 +185,11 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     animation = null;
   }
 
+  const drawFrame=()=>renderer.setState(lessonViewState(plan.frames[position],lesson));
   function seek(index) {
     cancel();
     position = index;
-    renderer.setState(plan.frames[position]);
+    drawFrame();
     display();
   }
 
@@ -189,6 +198,7 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     plan = next;
     if(plan!==setup)selected=next;
     const preparing=plan===setup;
+    workshop?.select(plan);
     title.querySelector('.oll-grip').innerHTML=diagram(plan.view?.pattern??lesson.pattern);
     title.querySelector('.sf-recognition').textContent=plan.view ?
       'Жёлтый сверху. '+plan.view.instruction+(coll?' '+plan.view.pattern.description:'') : recognition(lesson);
@@ -198,7 +208,7 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     $('.oll-setup').classList.toggle('is-playing',preparing);
     for (const card of host.querySelectorAll('[data-plan]')) card.setAttribute('aria-pressed',String(card.dataset.plan===selected.key));
     $('.sf-note p').textContent = preparing ?
-      (coll?'Жёлтый сверху, синий спереди. Начни с собранного куба. При повторе можно оставить рёбра верхнего слоя на других местах.':
+      (workshop?'Начните с собранного куба. Жёлтый сверху, синий спереди. Сравните результат со схемой начала упражнения.':coll?'Жёлтый сверху, синий спереди. Начни с собранного куба. При повторе можно оставить рёбра верхнего слоя на других местах.':
       pll?'Начни с полностью собранного куба. Жёлтый сверху, синий спереди. Повтори ходы и сверь боковые наклейки со схемой.':
       pair?'Жёлтый сверху, синий спереди. Начни с собранных первых двух слоёв. Верхний слой можно не собирать.':
       'Начни с собранного куба. Для повторов достаточно жёлтого верха и двух собранных слоёв. PLL можно пропустить.') : plan.grip;
@@ -227,11 +237,11 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
         });
         if (job.signal.aborted) return;
         position = next;
-        renderer.setState(plan.frames[position]);
+        drawFrame();
       } while (continuous && position < plan.moves.length);
     } catch (error) {
       if (!job.signal.aborted) {
-        renderer.setState(plan.frames[position]);
+        drawFrame();
         toast('Не удалось показать ход');
         console.error(error);
       }

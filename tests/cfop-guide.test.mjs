@@ -27,12 +27,19 @@ test('3×3 course navigates from the real category, keeps bookmarks, articles an
   home();
   assert.deepEqual(ids(),['MAIN3X3-3','MAIN3X3-4']);
   assert.deepEqual(phase('BLIND'),original.find(p=>p.id==='BLIND'));
+  assert.doesNotMatch($('#content').textContent,/RG2/);
+  assert.ok(all('#content img').length>=3);
+  assert.ok(all('#content img').every(i=>i.src.startsWith('data:image/svg+xml')));
   click('MAIN3X3-4');assert.equal(ids().length,39);
   const order=['G2F-2','G2F-3','G2F-5','G2F-4','G2F-6','G2F-7'];
   const expected=['CROSS','F2L_CASES','OLL','PLL','COLL_CASES','ROUX'];
   for(const [index,id] of order.entries()){
     home();click('MAIN3X3-3');
     assert.deepEqual(ids(),order);
+    const art=all('.tf-objective img').map(i=>i.src);
+    assert.equal(new Set(art).size,6);
+    assert.ok(art.every(url=>url.startsWith('data:image/svg+xml')));
+    assert.match($('.cfop-author').textContent,/Павел/);
     const card=all('.cfop-stage')[index];
     assert.ok(card.querySelectorAll('li').length>=3);
     assert.ok(card.querySelector('.cfop-check').textContent.length>50);
@@ -41,19 +48,12 @@ test('3×3 course navigates from the real category, keeps bookmarks, articles an
     click(id);assert.equal(app.state.route.id,expected[index]);
     assert.equal(ids().length,[3,41,57,21,40,5][index]);
   }
-  for(const id of ['OLL','PLL']){
-    for(const entry of original.find(p=>p.id===id).items){
+  for(const id of expected){
+    for(const entry of phase(id).items){
+      assert.ok(entry.lesson||entry.oll,entry.id);
       app.openItem(entry.id);
-      assert.equal(all('.lesson-links a').length,(entry.html.match(/<a\s+href=/gi)||[]).length+(entry.videoId?1:0));
-    }
-  }
-  for(const id of ['CROSS','ROUX']){
-    for(const entry of original.find(p=>p.id===id).items){
-      const updated=app.items.get(entry.id);
-      assert.notEqual(updated.html,entry.html);
-      assert.equal(entry.videoId,updated.videoId);
-      const urls=s=>[...s.matchAll(/href="([^"]+)"/g)].map(m=>m[1]).sort();
-      assert.deepEqual(urls(updated.html),urls(entry.html));
+      assert.equal(all('.lesson-links a, .article-video').length,0);
+      assert.doesNotMatch($('#content').textContent,/RG2/);
     }
   }
   for(const id of ['PLL','COLL_CASES']){
@@ -66,4 +66,80 @@ test('3×3 course navigates from the real category, keeps bookmarks, articles an
   app.handleRG2Link('rg2://pager?phase=MAIN3X3&item=0');assert.equal(app.state.route.id,'MAIN3X3-0');
   app.navigate({type:'tools'});$('#content [data-route*="COLL_CASES"]').click();
   assert.equal(app.state.route.source,'tools');assert.equal(ids().length,40);
+});
+
+import {startingViews,checkPersonal} from '../data/lessons/personal.mjs';
+import {regripExample} from '../data/lessons/f2l.mjs';
+import {reaches} from '../data/lessons/workshop.mjs';
+
+test('Cross and Roux use verified stages, with every algorithm accepted in four grips',()=>{
+  const catalog=JSON.parse(read('catalog.json'));
+  lessons.indexWorkshop(catalog);
+  for(const [family,count] of [['CROSS',3],['ROUX',5]]){
+    const rows=catalog.phases.find(p=>p.id===family).items;
+    assert.equal(rows.length,count);
+    for(const {lesson,id} of rows){
+      const setup=lessons.preparation(lesson), views=startingViews(setup);
+      const plans=lessons.lessonPlans(lesson,setup);
+      assert.equal(new Set(plans.map(p=>p.explanation)).size,3);
+      assert.equal(new Set(plans.map(p=>p.moves.join(' '))).size,3);
+      assert.equal(reaches(setup.frames.at(-1),lesson.goal),false,id);
+      assert.ok(!checkPersonal(views,'U U U U','').plan);
+      for(const plan of plans){
+        assert.ok(reaches(plan.frames.at(-1),lesson.goal),id);
+        if(id==='ROUX-4'){
+          for(const [at,goal] of [[3,'left'],[6,'blocks'],[13,'corners']])
+            assert.ok(reaches(plan.frames[at],goal),id+' / '+goal);
+        }
+        for(const view of views){
+          const moves=regripExample(plan.moves,view.rotation).join(' ');
+          const checked=checkPersonal(views,moves,view.rotation);
+          assert.ok(checked.plan,id+' / '+moves+' / '+checked.error);
+        }
+      }
+    }
+  }
+});
+
+import {lessonViewState, NEUTRAL} from '../data/lessons/focus.mjs';
+import {applyMove, CENTER_INDICES, CORNER_FACELETS, EDGE_FACELETS} from '../data/solver/core.mjs';
+
+test('Cross and F2L illustrations track pieces through every setup, solution and regrip',()=>{
+  const catalog=JSON.parse(read('catalog.json'));
+  lessons.indexWorkshop(catalog);
+  lessons.indexPairs(catalog,JSON.parse(read('lessons/f2l.json')));
+  const rows=catalog.phases.filter(p=>['CROSS','F2L_CASES'].includes(p.id)).flatMap(p=>p.items);
+  assert.equal(rows.length,44);
+  for(const {lesson,id} of rows){
+    const setup=lessons.preparation(lesson);
+    const enabled=lesson.family==='F2L'?[CORNER_FACELETS[4],EDGE_FACELETS[8]]:
+      lesson.goal==='cross'?EDGE_FACELETS.slice(4,8):lesson.goal==='edge'?[EDGE_FACELETS[5]]:[EDGE_FACELETS[5],EDGE_FACELETS[4]];
+    const selected=new Set([...CENTER_INDICES,...enabled.flat()]);
+    const expected=setup.frames[0].map((c,i)=>selected.has(i)?c:NEUTRAL);
+    function check(plan,mask){
+      for(const [i,state] of plan.frames.entries()){
+        if(i)mask=applyMove(mask,plan.moves[i-1]);
+        assert.deepEqual(lessonViewState(state,lesson),mask,id+' frame '+i);
+        assert.ok(state.every(c=>c<6),'mask leaked into the solver');
+      }
+      return mask;
+    }
+    const start=check(setup,expected);
+    const plans=lessons.lessonPlans(lesson,setup);
+    for(const plan of plans)check(plan,start);
+    const views=startingViews(setup);
+    for(const view of views){
+      const rotated=view.rotation?applyMove(start,view.rotation):start;
+      if(lesson.family==='CROSS'){
+        assert.deepEqual(view.pattern.state,Array.from(rotated));
+        if(!view.rotation)assert.deepEqual(lesson.pattern.state,view.pattern.state);
+      }else{
+        assert.deepEqual(view.pattern.tiles,Array.from(rotated,(v,i)=>v===NEUTRAL||CENTER_INDICES.includes(i)?-1:v));
+        assert.match(lessons.diagram(view.pattern),/#747e8a/);
+      }
+      const raw=regripExample(plans[0].moves,view.rotation).join(' ');
+      check(checkPersonal(views,raw,view.rotation).plan,rotated);
+    }
+    assert.equal(lessonViewState(setup.frames[0],{family:'ROUX'}),setup.frames[0]);
+  }
 });

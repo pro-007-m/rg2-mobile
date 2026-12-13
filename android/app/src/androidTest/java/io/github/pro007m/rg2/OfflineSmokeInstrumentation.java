@@ -37,7 +37,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * This drives the packaged WebView through its actual public app/UI actions.
  */
 public final class OfflineSmokeInstrumentation extends Instrumentation {
-    private static final String PACKAGE = "io.github.pro007m.rg2";
+    private static final String PACKAGE = BuildConfig.APPLICATION_ID;
     private final JSONArray checks = new JSONArray();
     private final JSONArray screenshots = new JSONArray();
     private Activity activity;
@@ -113,7 +113,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             require(internet == expectGithubUpdater && installer == expectGithubUpdater,
                 "Target permissions do not match the requested release channel");
             if (targetVersionCode >= 7) require(camera, "Missing camera scanner permission");
-            Intent launch = new Intent().setClassName(PACKAGE, PACKAGE + ".MainActivity")
+            Intent launch = new Intent().setClassName(PACKAGE, MainActivity.class.getName())
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             activity = startActivitySync(launch);
             require(activity != null, "Target activity did not start");
@@ -208,9 +208,9 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
                 if(c.phases.length!==(coll?62:pairs?61:60)||a.items.size!==(coll?642:pairs?602:560))throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const manifest=await fetch('original-assets-manifest.json').then(r=>{if(!r.ok)throw Error('manifest HTTP '+r.status);return r.json()});
-                if(manifest.length!==2063)throw Error('asset manifest count '+manifest.length);
+                if(manifest.length!==(c.course?1651:2063))throw Error('asset manifest count '+manifest.length);
                 const checked=[];
-                for(const i of [0,1,517,1031,1547,2062]){
+                for(const i of [0,1,517,1031,1547,manifest.length-1]){
                   const asset=manifest[i],url=new URL('assets/'+asset.path,location.href),r=await fetch(url);
                   if(!r.ok||url.origin!==location.origin)throw Error('local image '+asset.path+' HTTP '+r.status);
                   const bytes=await r.arrayBuffer();if(bytes.byteLength!==asset.bytes)throw Error('image length '+asset.path);
@@ -478,6 +478,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             check(entries.every((b,i)=>b.querySelector('.menu-title').textContent===blind.items[i].title),'BLIND titles');
             await back('MAIN3X3');
             click(cards(home)[0]);phase('G2F');clean('G2F');
+            if(app.catalog.course){check(q('.cfop-author')?.innerText.includes('Павел'),'Guide author');await wait(()=>all('.tf-objective img').length===6&&all('.tf-objective img').every(i=>i.complete&&i.naturalWidth&&i.src.startsWith('data:image/svg+xml')),'Guide diagrams')}
             const stages=['G2F-2','G2F-3','G2F-5','G2F-4'],extras=['G2F-6','G2F-7'],counts={},lessons={};
             const guide=[...stages,...extras];
             const sections=[['CROSS',3],['F2L_CASES',41],['OLL',57],['PLL',21],['COLL_CASES',40],['ROUX',5]];
@@ -492,12 +493,25 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
               check(items.length===size&&new Set(items).size===size&&nodes.every(visible)&&
                 items.every(i=>i?.phaseId===id&&i.kind==='article'&&(articles||i.lesson)),id+' cards '+items.length);
               counts[id]=items.length;clean(id);
-              if(id==='CROSS'){
+              if(id==='CROSS'||id==='ROUX'){
                 for(const item of items){
                   click(q('[data-open-item="'+item.id+'"]'));
                   check(route('item',item.id)&&q('#article-body')?.innerText.trim(),'Missing '+item.id);
+                  if(app.catalog.course){
+                    await wait(()=>q('.tf-workshop')&&q('.sf-choice')&&q('.sf-viewport canvas,.sf-flat'),item.id+' model');
+                    check(all('.sf-choice').length>=3&&q('.oll-setup-formula')?.innerText.trim(),item.id+' plans');
+                    check(q('.oll-grip img')?.src.startsWith('data:image/svg+xml'),'diagram '+item.id);
+                    click(q('.tf-workshop summary'));
+                    const frames=all('.tf-checkpoints button');check(frames.length>=2,item.id+' frames');
+                    click(frames.at(-1));check(frames.at(-1).getAttribute('aria-current')==='step',item.id+' last frame');
+                    click(frames[0]);
+                  }
                   clean(item.id);await back(id);
                 }
+              }
+              if(app.catalog.course&&id==='F2L_CASES'){
+                check(all('.f2l-diagram').length>=41,'Missing F2L diagrams');
+                lessons.F2L=await lesson('F2L');await back(id);
               }
               if(id==='PLL'){lessons.PLL=await lesson('PLL');await back(id)}
               await back('G2F');
@@ -507,6 +521,11 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             check(/COLL/.test(card.textContent)&&!/тест/i.test(card.textContent+q('.oll-collection header').innerText),'COLL trainer card');
             const coll=all('.oll-grid .oll-open');
             check(coll.length===40&&coll.every((b,i)=>visible(b)&&b.dataset.openItem==='COLL-CASE-'+(i+1)),'COLL catalog');
+            if(app.catalog.course)check(coll.every(button=>{
+              const svg=button.querySelector('.coll-diagram');
+              return svg && [1,3,4,5,7].every(i=>svg.children[i+1]?.getAttribute('fill')==='#ffe600') &&
+                svg.querySelectorAll('g > [fill="#9099a5"]').length===4;
+            }),'Yellow COLL cross and neutral edge sides');
             layout('COLL_CASES');
             lessons.COLL=await lesson('COLL');
             await back('COLL_CASES');
@@ -564,7 +583,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
 
     private void runReviewChecks() throws Exception {
         String appLabel = getTargetContext().getPackageManager().getApplicationLabel(getTargetContext().getApplicationInfo()).toString();
-        require("TwistForge".equals(appLabel), "Visible Android application name was not renamed");
+        require((PACKAGE.endsWith(".preview") ? "TwistForge · Preview" : "TwistForge").equals(appLabel), "Visible Android application name was not renamed");
         waitFor("review controller", "Boolean(window.TwistForgeReview)", 10000);
         runJs("await TwistForgeReview.ready;return {ready:true};", 10000);
         reviewDatabaseBackup = runJs("const db=await new Promise((ok,bad)=>{const r=indexedDB.open('twistforge-review',1);r.onupgradeneeded=()=>r.result.createObjectStore('workspace');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});const entries=await new Promise((ok,bad)=>{const entries=[],r=db.transaction('workspace').objectStore('workspace').openCursor();r.onsuccess=()=>{const c=r.result;if(c){entries.push({key:c.key,value:c.value});c.continue()}else ok(entries)};r.onerror=()=>bad(r.error)});db.close();return {entries};", 10000);

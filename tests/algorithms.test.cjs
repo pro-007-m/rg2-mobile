@@ -156,21 +156,21 @@ test('formulas adjacent to Russian text and inside video links remain copyable',
   checkControls(container, 'linked formulas');
 });
 
-test('OLL-0 creates all five independently copyable formulas with no label in the clipboard text', () => {
-  const snowflake = records.find(item => item.id === 'OLL-0');
-  assert.ok(snowflake);
-  const container = article(snowflake.html);
+test('PATTERNS-8 creates all five independently copyable formulas with no label in the clipboard text', () => {
+  const patternPage = records.find(item => item.id === 'PATTERNS-8');
+  assert.ok(patternPage);
+  const container = article(patternPage.html);
   const before = sourceText(container);
   algorithms.prepare(container);
   assert.deepEqual(formulas(container), [
-    "S (R' U') (R U R U R) U' R' S'",
-    "(M' U' M' U' M' U' M' U') (M U' M U' M U' M U')",
-    "M U (R U R' U') M2' (U R U' Rw')",
-    "Rw' R U (R U R' U') Rw2 R2' (U R U' Rw')",
-    "(Rw U R' U') M'2 U (R U' R' U') M'",
-  ]);
+  "R2 F2 M2 B2 L2",
+  "(R2 F D R2 D' R B2 R' D R2 D' F') (R2 B2) y2 (R2 F D R2 D' R B2 R' D R2 D' F') (L2 F2) M2 S2",
+  "U' B2 L2 U M2 U' R2 F2 D F B R E R' B' R' E R2 E' R' F' B2 R2 B2 F2 S",
+  "M D' F L2 F' L",
+  "U' D L2 U B2 D2 B2 D2 L F' U D' R U' F2 L F' B'"
+]);
   assert.equal(sourceText(container), before);
-  checkControls(container, snowflake.id);
+  checkControls(container, patternPage.id);
 });
 
 test('the source Square Star page exposes all three listed numeric algorithms', () => {
@@ -185,8 +185,8 @@ test('the source Square Star page exposes all three listed numeric algorithms', 
   checkControls(container, star.id);
 });
 
-test('catalog-wide preparation preserves all 507 article texts, images and prior copyable sequences', t => {
-  assert.equal(records.length, 507, 'Unexpected article corpus: review source migration before changing this count');
+test('catalog-wide preparation preserves all 358 article texts, images and prior copyable sequences', t => {
+  assert.equal(records.length, 358, 'Unexpected article corpus: review source migration before changing this count');
   const oldCandidate = text => {
     const value = text.trim();
     return value.length >= 7 && value.length <= 500 &&
@@ -232,10 +232,10 @@ test('catalog-wide preparation preserves all 507 article texts, images and prior
     algorithms.prepare(container);
     assert.equal(container.innerHTML, once, `${item.id}: preparation is not idempotent`);
   }
-  assert.ok(priorSequences >= 600, `Legacy copy coverage unexpectedly shrank: ${priorSequences}`);
-  assert.ok(squareSequences >= 10, `Numeric notation coverage unexpectedly shrank: ${squareSequences}`);
-  assert.ok(formulaCount >= 1000, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
-  assert.ok(pagesWithFormulas >= 250, `Too few article pages expose formulas: ${pagesWithFormulas}`);
+  assert.ok(priorSequences >= 420, `Legacy copy coverage unexpectedly shrank: ${priorSequences}`);
+  assert.ok(squareSequences >= 26, `Numeric notation coverage unexpectedly shrank: ${squareSequences}`);
+  assert.ok(formulaCount >= 692, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
+  assert.ok(pagesWithFormulas >= 260, `Too few article pages expose formulas: ${pagesWithFormulas}`);
   assert.equal(digest(read('catalog.json')), digest(catalogSource), 'Tests or preparation modified the source catalog');
   assert.equal(digest(read('trainer-data.json')), digest(trainerSource), 'Tests or preparation modified trainer source data');
   t.diagnostic(`${records.length} articles; ${pagesWithFormulas} pages with formulas; ${formulaCount} copy blocks; ${priorSequences} legacy, ${squareSequences} numeric and ${linkedSequences} linked sequences retained.`);
@@ -266,7 +266,7 @@ async function application(storage = {}) {
 test('real article integration copies exact selected formula and supplies focus controls', async () => {
   const { dom, window, copied } = await application();
   try {
-    window.RG2App.openItem('OLL-0');
+    window.RG2App.openItem('PATTERNS-8');
     const container = window.document.querySelector('#article-body');
     assert.equal(blocks(container).length, 5);
     const expected = formulas(container)[2];
@@ -304,7 +304,7 @@ function assertFocused(container, index) {
 test('focus selects exactly one formula, switches and clears while all other formulas stay on the page', async () => {
   const { dom, window, copied } = await application();
   try {
-    window.RG2App.openItem('OLL-0');
+    window.RG2App.openItem('PATTERNS-8');
     const container = window.document.querySelector('#article-body');
     const originalFormulas = formulas(container);
     const originalText = sourceText(container);
@@ -322,30 +322,30 @@ test('focus selects exactly one formula, switches and clears while all other for
     container.querySelectorAll('.focus-algorithm')[4].click();
     assertFocused(container, null);
     const stored = JSON.parse(window.localStorage.getItem('rg2.focusedAlgorithms'));
-    assert.equal(stored['item:OLL-0'], undefined, 'Toggling off must remove the saved focus');
+    assert.equal(stored['item:PATTERNS-8'], undefined, 'Toggling off must remove the saved focus');
   } finally { dom.window.close(); }
 });
 
 test('the first formula focus persists per article, survives reader size changes and an app reload', async () => {
   const first = await application();
   let storage;
-  const expected = "S (R' U') (R U R U R) U' R' S'";
+  const expected = "R2 F2 M2 B2 L2";
   try {
     const { window } = first;
-    window.RG2App.openItem('OLL-0');
+    window.RG2App.openItem('PATTERNS-8');
     let container = window.document.querySelector('#article-body');
     container.querySelector('.focus-algorithm').click(); // The stable index is the string "0".
     assertFocused(container, 0);
     const stored = JSON.parse(window.localStorage.getItem('rg2.focusedAlgorithms'));
-    assert.equal(stored['item:OLL-0'].id, '0');
-    assert.equal(stored['item:OLL-0'].formula, expected);
+    assert.equal(stored['item:PATTERNS-8'].id, '0');
+    assert.equal(stored['item:PATTERNS-8'].formula, expected);
     window.document.querySelector('[data-reader="large"]').click();
     assert.ok(container.classList.contains('reader-large'));
     assertFocused(container, 0);
-    window.RG2App.navigate({ type: 'phase', id: 'OLL' });
-    window.RG2App.openItem('OLL-1');
+    window.RG2App.navigate({ type: 'phase', id: 'PATTERNS' });
+    window.RG2App.openItem('PATTERNS-7');
     assertFocused(window.document.querySelector('#article-body'), null);
-    window.RG2App.openItem('OLL-0');
+    window.RG2App.openItem('PATTERNS-8');
     container = window.document.querySelector('#article-body');
     assertFocused(container, 0);
     assert.equal(container.querySelector('.is-focused .algorithm-code').textContent, expected);
@@ -356,7 +356,7 @@ test('the first formula focus persists per article, survives reader size changes
   } finally { first.dom.window.close(); }
   const reloaded = await application(storage);
   try {
-    reloaded.window.RG2App.openItem('OLL-0');
+    reloaded.window.RG2App.openItem('PATTERNS-8');
     const container = reloaded.window.document.querySelector('#article-body');
     assertFocused(container, 0);
     assert.equal(container.querySelector('.is-focused .algorithm-code').textContent, expected);
@@ -365,19 +365,19 @@ test('the first formula focus persists per article, survives reader size changes
 });
 
 test('saved focus follows an exact formula when its index changes and ignores stale move text', async () => {
-  const expected = "(Rw U R' U') M'2 U (R U' R' U') M'";
+  const expected = "U' D L2 U B2 D2 B2 D2 L F' U D' R U' F2 L F' B'";
   const moved = await application({
-    'rg2.focusedAlgorithms': JSON.stringify({ 'item:OLL-0': { id: '99', formula: expected } }),
+    'rg2.focusedAlgorithms': JSON.stringify({ 'item:PATTERNS-8': { id: '99', formula: expected } }),
   });
   try {
-    moved.window.RG2App.openItem('OLL-0');
+    moved.window.RG2App.openItem('PATTERNS-8');
     assertFocused(moved.window.document.querySelector('#article-body'), 4);
   } finally { moved.dom.window.close(); }
   const stale = await application({
-    'rg2.focusedAlgorithms': JSON.stringify({ 'item:OLL-0': { id: '0', formula: 'R U changed source' } }),
+    'rg2.focusedAlgorithms': JSON.stringify({ 'item:PATTERNS-8': { id: '0', formula: 'R U changed source' } }),
   });
   try {
-    stale.window.RG2App.openItem('OLL-0');
+    stale.window.RG2App.openItem('PATTERNS-8');
     assertFocused(stale.window.document.querySelector('#article-body'), null);
   } finally { stale.dom.window.close(); }
 });
