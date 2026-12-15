@@ -13,6 +13,10 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowInsets;
@@ -49,6 +53,7 @@ import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -72,6 +77,8 @@ public final class MainActivity extends Activity {
     private FrameLayout content;
     private boolean keepAwakeRequested;
     private boolean destroyed;
+    private boolean resumed;
+    private LocalSpeech speech;
     private boolean documentPickerOpen;
     private int pendingDocumentRequest;
     private String pendingExport;
@@ -248,6 +255,7 @@ public final class MainActivity extends Activity {
             case "update-download": updater.download(); break;
             case "update-cancel": updater.cancel(); break;
             case "update-install": updater.install(); break;
+            case "blind-speak": speakBlind(data.getString("text").trim()); break;
             case "clipboard": {
                 String text = data.getString("text");
                 if (text.length() > 1024 * 1024) throw new IllegalArgumentException();
@@ -303,6 +311,113 @@ public final class MainActivity extends Activity {
                 beginImport(DocumentKind.REVIEW);
                 break;
             default: throw new IllegalArgumentException();
+        }
+    }
+
+    // Only the trusted main frame reaches this entry point. Empty text cancels
+    // pending initialization as well as an utterance already being spoken.
+    private void speakBlind(String text) {
+        if (text.isEmpty()) {
+            if (speech != null) speech.stop();
+            return;
+        }
+        if (!resumed || destroyed) return;
+        if (text.length() > TextToSpeech.getMaxSpeechInputLength()) {
+            dispatch("rg2:voice-unavailable", null);
+            return;
+        }
+        if (speech == null) speech = new LocalSpeech();
+        speech.read(text);
+    }
+
+    private final class LocalSpeech {
+        private final Handler main = new Handler(getMainLooper());
+        private final Runnable timeout = this::unavailable;
+        private TextToSpeech engine;
+        private boolean ready;
+        private String pending;
+        private int request;
+
+        void read(String text) {
+            pending = text;
+            request++;
+            if (ready) {
+                play();
+            } else if (engine == null) {
+                try {
+                    // The initial callback can precede the constructor return.
+                    main.postDelayed(timeout, 10000);
+                    engine = new TextToSpeech(getApplicationContext(),
+                        status -> main.post(() -> initialized(status)));
+                } catch (RuntimeException error) { unavailable(); }
+            }
+        }
+
+        private void initialized(int status) {
+            if (speech != this || destroyed) return;
+            main.removeCallbacks(timeout);
+            if (status != TextToSpeech.SUCCESS) { unavailable(); return; }
+            try {
+                Voice best = null;
+                Set<Voice> voices = engine.getVoices();
+                if (voices != null) {
+                    for (Voice voice : voices) {
+                        if (voice == null || voice.getLocale() == null ||
+                            !"ru".equals(voice.getLocale().getLanguage()) ||
+                            voice.isNetworkConnectionRequired() ||
+                            (voice.getFeatures() != null &&
+                             voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))) continue;
+                        if (best == null || voice.getQuality() > best.getQuality()) best = voice;
+                    }
+                }
+                // Do not call setLanguage(), which can select a network voice.
+                if (best == null || engine.setVoice(best) != TextToSpeech.SUCCESS ||
+                    !best.equals(engine.getVoice())) { unavailable(); return; }
+                engine.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String id) { }
+                    @Override public void onDone(String id) { }
+                    @Override public void onError(String id) {
+                        main.post(() -> {
+                            if (String.valueOf(request).equals(id)) unavailable();
+                        });
+                    }
+                });
+                ready = true;
+                play();
+            } catch (RuntimeException error) { unavailable(); }
+        }
+
+        private void play() {
+            if (pending == null || !resumed || !isTrustedPage()) return;
+            try {
+                if (engine.speak(pending, TextToSpeech.QUEUE_FLUSH, null,
+                        String.valueOf(request)) != TextToSpeech.SUCCESS) unavailable();
+            } catch (RuntimeException error) { unavailable(); }
+        }
+
+        private void unavailable() {
+            if (speech != this) return;
+            boolean notify = pending != null && resumed && !destroyed;
+            close();
+            if (notify) dispatch("rg2:voice-unavailable", null);
+        }
+
+        void stop() {
+            request++;
+            pending = null;
+            if (engine != null && ready) {
+                try { engine.stop(); } catch (RuntimeException ignored) { }
+            }
+        }
+
+        void close() {
+            stop();
+            speech = null;
+            main.removeCallbacks(timeout);
+            if (engine != null) {
+                try { engine.shutdown(); } catch (RuntimeException ignored) { }
+                engine = null;
+            }
         }
     }
 
@@ -455,6 +570,8 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onPause() {
+        resumed = false;
+        if (speech != null) speech.stop();
         dispatch("rg2:pause", null);
         if (webView != null) webView.onPause();
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -463,6 +580,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        resumed = true;
         if (webView != null) { webView.onResume(); applyKeepAwake(); dispatch("rg2:resume", null); }
     }
 
@@ -535,6 +653,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         destroyed = true;
+        if (speech != null) speech.close();
         if (pendingCamera != null) {
             pendingCamera.deny();
             pendingCamera = null;

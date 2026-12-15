@@ -16,7 +16,8 @@ test('3×3 course navigates from the real category, keeps bookmarks, articles an
   w.ui=lessons;
   w.eval(read('algorithms.js'));
   for(const s of all('script[src^="lessons/"]'))w.eval(read(s.getAttribute('src')).replace("import('./oll.mjs')","Promise.resolve(window.ui)"));
-  w.eval(read('app.js').replace("import('./lessons/snowflake.mjs')","Promise.resolve({mount(){}})"));
+  w.blindUI=await import('../data/blind/course.mjs');
+  w.eval(read('app.js').replace("import('./blind/course.mjs')","Promise.resolve(window.blindUI)").replace("import('./lessons/snowflake.mjs')","Promise.resolve({mount(){}})"));
   const app=w.RG2App;
   assert.equal(await app.ready,true,String(app.state.bootError));
   const ids=()=>all('#content [data-open-item]').map(b=>b.dataset.openItem);
@@ -30,7 +31,7 @@ test('3×3 course navigates from the real category, keeps bookmarks, articles an
   assert.doesNotMatch($('#content').textContent,/RG2/);
   assert.ok(all('#content img').length>=3);
   assert.ok(all('#content img').every(i=>i.src.startsWith('data:image/svg+xml')));
-  click('MAIN3X3-4');assert.equal(ids().length,39);
+  click('MAIN3X3-4');await new Promise(r=>setTimeout(r,25));assert.equal(ids().length,39);assert.equal(all('.bc-chapter').length,10);
   const order=['G2F-2','G2F-3','G2F-5','G2F-4','G2F-6','G2F-7'];
   const expected=['CROSS','F2L_CASES','OLL','PLL','COLL_CASES','ROUX'];
   for(const [index,id] of order.entries()){

@@ -71,17 +71,16 @@ function swapExpected(permutation, groupA, groupB, firstA, firstB) {
   }
 }
 
-function makeRecipe(setupText, algorithmKey) {
+function makeRecipe(setupText, algorithmKey, algorithms = BLIND_ALGORITHMS) {
   const setup = frozen(parseAlg(setupText));
-  const algorithm = BLIND_ALGORITHMS[algorithmKey];
+  const algorithm = algorithms[algorithmKey];
   const undo = frozen(invertAlg(setup));
   return {
-    name: algorithmNames[algorithmKey], lessonId: algorithmLessons[algorithmKey],
+    key: algorithmKey, name: algorithmNames[algorithmKey], lessonId: algorithmLessons[algorithmKey],
     setup, algorithm, undo, moves: frozen([...setup, ...algorithm, ...undo]),
   };
 }
 
-const equatorRecipe = makeRecipe('', 'equator');
 const westEffect = applyAlg(IDENTITY, BLIND_ALGORITHMS.west);
 const australiaEffect = applyAlg(IDENTITY, BLIND_ALGORITHMS.australia);
 const equatorEffect = applyAlg(IDENTITY, BLIND_ALGORITHMS.equator);
@@ -143,7 +142,11 @@ function mapAlphabet(azbuka, kind) {
       breakTargets.some(index => !recipes.has(index))) {
     throw new Error('Порядок переплавки не покрывает все детали.');
   }
-  return { recipes, breakTargets, groupBySticker, bufferSticker, bufferGroup, indices: groups.flat() };
+  const labels = Array.from(originalToModel, ([original, target]) => ({
+    letter: stickers[original], target, group: groupBySticker.get(target),
+    buffer: bufferGroup.includes(target), primary: target === bufferSticker,
+  }));
+  return { recipes, breakTargets, groupBySticker, bufferSticker, bufferGroup, indices: groups.flat(), labels };
 }
 
 function getAlphabet(azbuka) {
@@ -154,7 +157,82 @@ function getAlphabet(azbuka) {
   return alphabetCache.get(azbuka);
 }
 
-function followBuffer(initial, kind, alphabet) {
+export function listStickers(azbuka, kind) {
+  if (kind !== 'edge' && kind !== 'corner') throw new Error('Выберите рёбра или углы.');
+  return getAlphabet(azbuka)[kind].labels.map(label => ({ ...label, group: [...label.group] }));
+}
+
+function checkedMoves(raw, expected, setup = false) {
+  if (typeof raw !== 'string' || raw.length > 1500) throw new Error('Допустимо до 1500 символов.');
+  const moves = parseAlg(raw);
+  if (!setup && !moves.length) throw new Error('Введите алгоритм.');
+  if (moves.length > 150) throw new Error('Допустимо до 150 ходов после раскрытия скобок.');
+  // Compare permutations, not colours. This includes the other piece type,
+  // the centres and sticker orientation, even on a fully solved input.
+  const full = setup ? [...moves, ...setup, ...invertAlg(moves)] : moves;
+  const actual = applyAlg(IDENTITY, full);
+  if (!actual.every((id, i) => id === expected[i])) {
+    throw new Error(setup ? 'Эта установка меняет другую наклейку или нарушает побочную перестановку.'
+      : 'Перестановка не совпадает с исходной. Проверьте все детали, ориентацию и хват.');
+  }
+  return frozen(moves);
+}
+
+function customized(azbuka, overrides) {
+  const original = getAlphabet(azbuka);
+  if (!overrides || !Object.keys(overrides).length) return { ...original, algorithms: BLIND_ALGORITHMS };
+  const algorithms = { ...BLIND_ALGORITHMS };
+  for (const [key, moves] of Object.entries(BLIND_ALGORITHMS)) {
+    if (Object.hasOwn(overrides, key)) algorithms[key] = checkedMoves(overrides[key], applyAlg(IDENTITY, moves));
+  }
+  const alphabet = { algorithms: algorithms };
+  for (const kind of ['edge', 'corner']) {
+    const recipes = new Map();
+    for (const [target, recipe] of original[kind].recipes) {
+      const id = kind + ':' + recipe.letter;
+      const algorithm = algorithms[recipe.key];
+      const setup = Object.hasOwn(overrides, id)
+        ? checkedMoves(overrides[id], recipe.permutation, algorithm) : recipe.setup;
+      const undo = frozen(invertAlg(setup));
+      recipes.set(target, { ...recipe, setup, algorithm, undo, moves: frozen([...setup, ...algorithm, ...undo]) });
+    }
+    alphabet[kind] = { ...original[kind], recipes };
+  }
+  return alphabet;
+}
+
+export function listRecipes(azbuka, overrides = {}) {
+  const alphabet = customized(azbuka, overrides);
+  return ['edge', 'corner'].flatMap(kind => {
+    const { recipes, bufferSticker } = alphabet[kind];
+    return Array.from(recipes, ([target, recipe]) => {
+      const { letter, key, name, lessonId, setup, algorithm, undo, moves } = recipe;
+      return { id: kind + ':' + letter, kind, letter, target, buffer: bufferSticker, key, name, lessonId,
+        setup, algorithm, undo, moves };
+    }).sort((a,b) => a.letter.localeCompare(b.letter, 'ru'));
+  });
+}
+
+export function validateOverride(azbuka, id, raw, overrides = {}) {
+  try {
+    if (Object.hasOwn(BLIND_ALGORITHMS, id)) {
+      return { valid: true, moves: checkedMoves(raw, applyAlg(IDENTITY, BLIND_ALGORITHMS[id])) };
+    }
+    const [kind, letter] = String(id).split(':');
+    if (!letter || !['edge','corner'].includes(kind) || id !== kind + ':' + letter)
+      throw new Error('Выберите нужную букву.');
+    const { recipes } = getAlphabet(azbuka)[kind];
+    const recipe = Array.from(recipes.values()).find(entry => entry.letter === letter);
+    if (!recipe) throw new Error('Для этой буквы нет установки.');
+    const algorithm = Object.hasOwn(overrides, recipe.key)
+      ? checkedMoves(overrides[recipe.key], applyAlg(IDENTITY, recipe.algorithm)) : recipe.algorithm;
+    return { valid: true, moves: checkedMoves(raw, recipe.permutation, algorithm) };
+  } catch (error) {
+    return { valid: false, error: error.message };
+  }
+}
+
+function followBuffer(initial, kind, alphabet, breaks, offset) {
   const { recipes, breakTargets, groupBySticker, bufferSticker, bufferGroup, indices } = alphabet;
   let state = initial;
   let cycle = 1;
@@ -162,9 +240,17 @@ function followBuffer(initial, kind, alphabet) {
   while (!isIdentity(state, indices)) {
     const inBuffer = state[bufferSticker];
     const breakCycle = bufferGroup.includes(inBuffer);
-    const target = breakCycle
-      ? breakTargets.find(index => !isIdentity(state, groupBySticker.get(index)))
-      : inBuffer;
+    // Keep the customary choice first, but allow a break at any unsolved
+    // non-buffer sticker. No arbitrary target may override an ordinary shot.
+    const options = breakCycle ? breakTargets.flatMap(first => {
+      const group = groupBySticker.get(first);
+      if (isIdentity(state, group)) return [];
+      return [first, ...group.filter(i => i !== first)].map(target => ({ target, letter: recipes.get(target).letter }));
+    }) : [];
+    const requested = breaks?.[offset + steps.length];
+    const selected = requested == null ? options[0] : options.find(option => option.letter === requested);
+    if (requested != null && !selected) throw new Error('Выбранная буква не подходит для переплавки на этом шаге.');
+    const target = breakCycle ? selected?.target : inBuffer;
     const recipe = recipes.get(target);
     if (!recipe || steps.length >= 30) {
       throw new Error(`Не удалось замкнуть цепочку ${kind === 'edge' ? 'рёбер' : 'углов'}.`);
@@ -176,7 +262,7 @@ function followBuffer(initial, kind, alphabet) {
     state = Uint8Array.from(recipe.permutation, index => state[index]);
     steps.push({
       kind, action: breakCycle ? 'break' : 'shot', letter: recipe.letter,
-      buffer: bufferSticker, target, cycle,
+      buffer: bufferSticker, target, cycle, options, key: recipe.key,
       closesCycle: bufferGroup.includes(state[bufferSticker]), inPlaceOrientation,
       before, after: colorState(state),
       moves: recipe.moves, setup: recipe.setup, algorithm: recipe.algorithm,
@@ -187,7 +273,7 @@ function followBuffer(initial, kind, alphabet) {
   return { state, steps };
 }
 
-export function solveBlind(raw, azbuka) {
+export function solveBlind(raw, azbuka, { breaks, overrides } = {}) {
   if (typeof raw !== 'string' || raw.length > 2000) throw new Error('Вставьте скрамбл длиной до 2000 символов.');
   if (!raw.trim()) throw new Error('Вставьте скрамбл или сгенерируйте новый.');
   const scramble = parseAlg(raw);
@@ -199,9 +285,9 @@ export function solveBlind(raw, azbuka) {
   const initial = colorState(state);
   const validation = validate(initial);
   if (!validation.valid) throw new Error(validation.errors.map(error => error.message).join(' '));
-  const alphabet = getAlphabet(azbuka);
+  const alphabet = customized(azbuka, overrides);
 
-  const edges = followBuffer(state, 'edge', alphabet.edge);
+  const edges = followBuffer(state, 'edge', alphabet.edge, breaks, 0);
   state = edges.state;
   let parity = null;
   if (edges.steps.length % 2 === 1) {
@@ -209,10 +295,10 @@ export function solveBlind(raw, azbuka) {
     state = Uint8Array.from(equatorEffect, index => state[index]);
     parity = {
       kind: 'parity', action: 'parity', letter: null, buffer: null, target: null,
-      before, after: colorState(state), ...equatorRecipe,
+      before, after: colorState(state), ...makeRecipe('', 'equator', alphabet.algorithms),
     };
   }
-  const corners = followBuffer(state, 'corner', alphabet.corner);
+  const corners = followBuffer(state, 'corner', alphabet.corner, breaks, edges.steps.length + Number(!!parity));
   if (edges.steps.length % 2 !== corners.steps.length % 2 || !isIdentity(corners.state, IDENTITY)) {
     throw new Error('Цепочка не прошла проверку полной сборки.');
   }

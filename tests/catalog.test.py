@@ -74,7 +74,16 @@ def main():
         assert alias and target in phases, "Invalid phase alias: " + alias
 
     assert len(records) == 560
-    assert sum(item.get("module") == "TwistForge" for item in records) == 160
+    assert sum(item.get("module") == "TwistForge" for item in records) == 200
+    blind_entry = phases["MAIN3X3"]["items"][4]
+    assert blind_entry["id"] == "MAIN3X3-4" and blind_entry["target_phase"] == "BLIND"
+    assert blind_entry["module"] == "TwistForge"
+    lessons = phases["BLIND"]["items"]
+    assert [item["id"] for item in lessons] == [f"BLIND-{i}" for i in range(39)]
+    assert all(item["kind"] == "article" and item["module"] == "TwistForge" and item["summary"].strip() for item in lessons)
+    evidence = read_json("snapshot-array-evidence.json")["data_groups"]
+    assert "BLIND" not in evidence
+    assert all(group[key][4] is None for group in evidence["MAIN3X3"].values() for key in ("refs", "items", "source_offsets"))
     pages = []
     image_count = 0
     for item in records:
@@ -120,14 +129,15 @@ def main():
         if ("<p" in row["text"] or "<img" in row["text"]) and row["text"].strip() not in fragments
     }
     covered = {page["source_offset"] for page in pages}
-    assert len(original_html) == 337, "Unexpected original HTML corpus size"
+    assert len(original_html) == 317, "Unexpected original HTML corpus size"
     assert original_html <= covered, "Original HTML pages missing: " + repr(sorted(original_html - covered))
     plain = {page["source_offset"] for page in pages if "<p" not in source_by_offset[page["source_offset"]] and "<img" not in source_by_offset[page["source_offset"]]}
-    assert len(plain) == 19, "Plain teaching pages missing"
-    assert len(covered) == 356, "Unexpected distinct content count"
+    assert not plain, "Unexpected plain-text teaching pages"
+    assert len(covered) == 317, "Unexpected distinct content count"
 
-    assert len(manifest) == 1651, "Original asset manifest count changed"
+    assert len(manifest) == 1581, "Original asset manifest count changed"
     asset_paths = [item["path"] for item in manifest]
+    assert not any(path.startswith("images/main3x3/blind/") or path == "images/main3x3/main_5.png" for path in asset_paths)
     assert len(asset_paths) == len(set(asset_paths)), "Duplicate asset manifest paths"
     for item in manifest:
         resource = local_file("assets/" + item["path"])
@@ -154,7 +164,7 @@ def main():
             local_file(item["icon"])
             moves += 1
     assert moves == 212
-    print(f"Catalog tests passed: {len(phases)} phases, {len(records)} records, 337 HTML + 19 plain pages, {len(manifest)} asset hashes, {image_count} image references, {moves} notation moves.")
+    print(f"Catalog tests passed: {len(phases)} phases, {len(records)} records, 317 HTML pages and 39 original blind lessons, {len(manifest)} asset hashes, {image_count} image references, {moves} notation moves.")
 
 
 if __name__ == "__main__":

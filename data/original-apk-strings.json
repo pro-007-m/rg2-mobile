@@ -272,14 +272,6 @@
   "text": "forcePress"
  },
  {
-  "offset": 183588,
-  "data_offset": 183590,
-  "end": 184118,
-  "length": 264,
-  "encoding": "utf16le",
-  "text": "        Пробуем создать цепочку по азбуке.<br/>\n        <b>Скармбл в видео: <a href=\"rg2://scrmbl?scram=U2_F2_L'_D2_R_U_F'_L2_B2_R_L2_B2_U_R\">U2 F2 L' D2 R U F' L2 B2 R L2 B2 U R</a></b><br/>\n        Должно получиться: КЁрлинг ПО МоВе ЛИ Желтые Яблоки Э <br/>\n    "
- },
- {
   "offset": 184118,
   "data_offset": 184119,
   "end": 184125,
@@ -1160,14 +1152,6 @@
   "text": "readSync failed"
  },
  {
-  "offset": 198495,
-  "data_offset": 198496,
-  "end": 198507,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "_WAUfH3GAFs"
- },
- {
   "offset": 198507,
   "data_offset": 198508,
   "end": 198518,
@@ -1584,14 +1568,6 @@
   "text": "package:flutter/src/widgets/widget_span.dart"
  },
  {
-  "offset": 204247,
-  "data_offset": 204248,
-  "end": 204257,
-  "length": 9,
-  "encoding": "latin1",
-  "text": "blaccel_2"
- },
- {
   "offset": 204257,
   "data_offset": 204258,
   "end": 204261,
@@ -1710,14 +1686,6 @@
   "length": 11,
   "encoding": "latin1",
   "text": "1KZvwTK-PHg"
- },
- {
-  "offset": 204549,
-  "data_offset": 204550,
-  "end": 204557,
-  "length": 7,
-  "encoding": "latin1",
-  "text": "blind_8"
  },
  {
   "offset": 204557,
@@ -3182,14 +3150,6 @@
   "length": 1336,
   "encoding": "utf16le",
   "text": "    <p>Теперь наша задача <a href=\"rg2://ytplay?time=7:55&link=ftiJapUDgms\">правильно расставить белые ребра,</a>\n    т.е. поставить их так, чтобы все ребра \"дружили\" с боковыми центрами. Для этого сначала крутим\n    крышу так, чтобы как минимум <a href=\"rg2://ytplay?time=8:08&link=ftiJapUDgms\">два ребра совпали</a>\n    по цвету с центрами второго слоя, как сказал бы Максим Чечнев, ищем двух дядей. Если совпадает\n    только одно ребро, значит просто крутим крышу еще раз.</p>\n\n    <p>И тут могут быть только <a href=\"rg2://ytplay?time=8:42&link=ftiJapUDgms\">две ситуации:</a></p>\n\n    <p>1. Совпадающие <a href=\"rg2://ytplay?time=8:53&link=ftiJapUDgms\">ребра стоят рядом.</a> В этом\n    случае берем головоломку так, чтобы одно совпадающее ребро смотрело на нас, а второе налево и делаем\n    пиф-паф <b>(R U R’ U’)</b> и доворачиваем правую грань <b>(R)</b>, т.е. включаем свет. Ребра должны\n    совпасть с центрами со всех сторон.</p>\n\n    <p>2. Совпадающие ребра стоят <a href=\"rg2://ytplay?time=9:40&link=ftiJapUDgms\">друг напротив друга,</a>\n    значит из любого положения делаем пиф-паф и доворот. Должна получиться первая ситуация с рядом стоящими\n    ребрами с какой-то стороны, а что делать в этом случае уже знаем. Либо дважды крутим средний слой,\n    два раза крышу и снова два раза средний слой <b>M2 U2 M2</b>.</p>\n\n    "
- },
- {
-  "offset": 219693,
-  "data_offset": 219695,
-  "end": 220147,
-  "length": 226,
-  "encoding": "utf16le",
-  "text": "        <b>Скрамбл: R D2 U F2 R' F' U2 R D R2 B D </b><br/>\n        Отличается всего одним ходом от предыдущего скрамбла, но фраза уже совсем другая получается.<br/>\n        Фраза: ХЦ (Хватит Царапать) ЯСно ИЗ ЛЁвы ВаГон.\n    "
  },
  {
   "offset": 220147,
@@ -4680,14 +4640,6 @@
   "text": "package:csslib/src/token_kind.dart"
  },
  {
-  "offset": 238195,
-  "data_offset": 238196,
-  "end": 238207,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "rhV9ZA_mJ9I"
- },
- {
   "offset": 238207,
   "data_offset": 238208,
   "end": 238227,
@@ -4918,14 +4870,6 @@
   "length": 24,
   "encoding": "latin1",
   "text": "set:_dragDelta@988267973"
- },
- {
-  "offset": 238764,
-  "data_offset": 238766,
-  "end": 242780,
-  "length": 2007,
-  "encoding": "utf16le",
-  "text": "    В данном ускорении рассмотрим группы, в которых основная наклейка находится не на боковой, а на передней или\n    задней  <a href=\"rg2://ytplay?time=0:58&link=D6_k4MT6Rpk\">грани.</a> И начнем со случаев,\n    когда первая наклейка (буква) на задней грани, а вторая на передней.<br/>\n    Для начала без установочных ходов, т.е.  <a href=\"rg2://ytplay?time=2:08&link=D6_k4MT6Rpk\">ИЕ</a><br/>\n    Перехват <b>y</b>, белый центр на место красного (M), буфер в сторону первой наклейки, т.е.\n    направо (U'), возвращаем на место центры (M'), крыша 2 раза, повторить первые 3 хода, отменить\n    перехват <b>y'</b>.\n    <p style=\"text-align:center\"><img src=\"blaccel_10.xml\" ></p>\n    <b> <a href=\"rg2://ytplay?time=3:52&link=D6_k4MT6Rpk&alg=y_(M_U'_M')_U2_(M_U'_M')_y'\">Алгоритм:</a> y (M U' M') U2 (M U' M') y'</b><br/><br/>\n    <p>А если использовать простые установочные ходы, то данным алгоритмом решаются следующие\n     <a href=\"rg2://ytplay?time=6:01&link=D6_k4MT6Rpk\">ситуации:</a> ИЕ ИЁ ИЖ ИЗ, КЕ КЁ КЖ КЗ, ЛЕ ЛЁ ЛЖ ЛЗ, МЕ МЁ МЖ МЗ.\n    Например  <a href=\"rg2://ytplay?time=5:13&link=D6_k4MT6Rpk\">МЁд.</a></p>\n\n    <p>Теперь о случаях, когда первая  <a href=\"rg2://ytplay?time=7:20&link=D6_k4MT6Rpk\">наклейка</a>\n    (буква) находится на передней грани, а вторая на задней.</p>\n    Случай без установочных ходов, т.е.  <a href=\"rg2://ytplay?time=7:35&link=D6_k4MT6Rpk\">ЕИ</a><br/>\n    Все аналогично предыдущему случаю, только буфер теперь едет в другую сторону.\n    Перехват <b>y</b>, белый центр на место красного (M), буфер в сторону первой наклейки, т.е.\n    теперь влево (U), возвращаем на место центры (M'), крыша 2 раза, повторить первые 3 хода, отменить\n    перехват <b>y'</b>.\n    <b>Алгоритм: y (M U M') U2 (M U M') y'</b><br/><br/>\n    Соответственно при использовании установочных ходов (вращения передней и/или задней грани) этим\n    алгоритмом решаются: ЕИ ЕК ЕЛ ЕМ, ЁИ ЁК ЁЛ ЁМ, ЖИ ЖК ЖЛ ЖМ, ЗИ ЗК ЗЛ ЗМ.\n    Например  <a href=\"rg2://ytplay?time=8:29&link=D6_k4MT6Rpk\">ЗЛой.</a></p>\n\n    "
  },
  {
   "offset": 242780,
@@ -8144,28 +8088,12 @@
   "text": "_WidgetsAppState@652236006"
  },
  {
-  "offset": 281543,
-  "data_offset": 281544,
-  "end": 281555,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "fxvR33pCHN0"
- },
- {
   "offset": 281555,
   "data_offset": 281556,
   "end": 281567,
   "length": 11,
   "encoding": "latin1",
   "text": "passthrough"
- },
- {
-  "offset": 281567,
-  "data_offset": 281569,
-  "end": 283575,
-  "length": 1003,
-  "encoding": "utf16le",
-  "text": "        Самая сложная часть сборки. Что делать, если буфер встает на место преждевременно и как\n        понять преждевременно он туда встал или нет.<br/>\n        <b>Скрамбл: D2 F' R L U R' D' B2 R' F2 R2 U2 R2 U' </b><br/>\n        Фраза: ЕИ ХЁ ГЯ ПоМыл КЮ ЛоСось<br/><br/>\n        Если вы понимаете, что еще недостаточно выучили азбуку, а при случайном перемешивании\n        кубика очень часто выпадает переплавка буфера и она вам дается очень тяжело, то можете\n        воспользоваться <a href=\"rg2://scrmbl?scram=D2_F'_R_L_U_R'_D'_B2_R'_F2_R2_U2_R2_U'\">генератором скрамблов</a>,\n        который придумает вам скрамбл без переплавки буфера.\n        А заодно сможете сравнить придуманную цепочку и понять где вы ошиблись, в составлении\n        цепочки или при выполнении установочных ходов/алгоритмов, если в результате ребра не собрались.\n        Но как вы наверно уже и сами понимаете, при переплавке буфера фразы могут отличаться, в\n        зависимости от того куда будет происходить переплавка.\n    "
  },
  {
   "offset": 283575,
@@ -8694,14 +8622,6 @@
   "length": 39,
   "encoding": "latin1",
   "text": "ExpandSelectionToDocumentBoundaryIntent"
- },
- {
-  "offset": 287304,
-  "data_offset": 287305,
-  "end": 287331,
-  "length": 13,
-  "encoding": "utf16le",
-  "text": "Ускорение №12"
  },
  {
   "offset": 287331,
@@ -10296,14 +10216,6 @@
   "text": "get:_cursorColor@668183791"
  },
  {
-  "offset": 335142,
-  "data_offset": 335144,
-  "end": 335860,
-  "length": 358,
-  "encoding": "utf16le",
-  "text": "        Цепочку (фразу) создали, пробуем собрать ребра по запомненной фразе с закрытыми глазами.<br/>\n        <b>Скрамбл в видео: U2 F2 L' D2 R U F' L2 B2 R L2 B2 U R </b><br/>\n        Фраза: КЁрлинг ПО МоВе ЛИ Желтые Яблоки Э<br/><br/>\n        Показать кубик в <a href=\"rg2://scrmbl?scram=U2_F2_L'_D2_R_U_F'_L2_B2_R_L2_B2_U_R\">генераторе скрамблов.</a>\n    "
- },
- {
   "offset": 335868,
   "data_offset": 335869,
   "end": 335884,
@@ -10342,14 +10254,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "KeyEventResult"
- },
- {
-  "offset": 335945,
-  "data_offset": 335946,
-  "end": 336028,
-  "length": 41,
-  "encoding": "utf16le",
-  "text": "N10 Установочные ходы для ребер (часть 2)"
  },
  {
   "offset": 336028,
@@ -13352,14 +13256,6 @@
   "text": "flushSemantics"
  },
  {
-  "offset": 379761,
-  "data_offset": 379762,
-  "end": 379773,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "qYp4tGUkXLk"
- },
- {
   "offset": 379773,
   "data_offset": 379774,
   "end": 379787,
@@ -15224,14 +15120,6 @@
   "text": "get:value"
  },
  {
-  "offset": 386015,
-  "data_offset": 386017,
-  "end": 386239,
-  "length": 111,
-  "encoding": "utf16le",
-  "text": "        Ограничения для установочных ходов. Установочные ходы для всех возможных вариантов ребер (часть 2)\n    "
- },
- {
   "offset": 386239,
   "data_offset": 386240,
   "end": 386246,
@@ -15352,14 +15240,6 @@
   "text": "get:dirty"
  },
  {
-  "offset": 386497,
-  "data_offset": 386499,
-  "end": 386811,
-  "length": 156,
-  "encoding": "utf16le",
-  "text": "        Составляем цепочку для запоминания углов.<br/>\n        <b>Скрамбл: U' L2 B2 R F' B2 L' R U2 D2 </b> <br/>\n        Фраза: УШастик ЛаПает ЗоВет Ю\n    "
- },
- {
   "offset": 386811,
   "data_offset": 386812,
   "end": 386822,
@@ -15406,14 +15286,6 @@
   "length": 27,
   "encoding": "latin1",
   "text": "init:_inBodyPhase@943117003"
- },
- {
-  "offset": 386898,
-  "data_offset": 386899,
-  "end": 386907,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_23"
  },
  {
   "offset": 386907,
@@ -15854,14 +15726,6 @@
   "length": 20,
   "encoding": "latin1",
   "text": "AudioBassBoostToggle"
- },
- {
-  "offset": 397449,
-  "data_offset": 397450,
-  "end": 397466,
-  "length": 8,
-  "encoding": "utf16le",
-  "text": "N3 Запад"
  },
  {
   "offset": 397466,
@@ -18608,14 +18472,6 @@
   "text": "ѕ"
  },
  {
-  "offset": 417595,
-  "data_offset": 417597,
-  "end": 417747,
-  "length": 75,
-  "encoding": "utf16le",
-  "text": "        Что такое установочные ходы (setup move) и для чего они нужны.\n    "
- },
- {
   "offset": 417747,
   "data_offset": 417749,
   "end": 417823,
@@ -18894,14 +18750,6 @@
   "length": 25,
   "encoding": "latin1",
   "text": "get:toggleableActiveColor"
- },
- {
-  "offset": 418570,
-  "data_offset": 418571,
-  "end": 418593,
-  "length": 11,
-  "encoding": "utf16le",
-  "text": "N11 Цепочки"
  },
  {
   "offset": 418593,
@@ -20760,14 +20608,6 @@
   "text": "ControlLeft"
  },
  {
-  "offset": 434290,
-  "data_offset": 434292,
-  "end": 434426,
-  "length": 67,
-  "encoding": "utf16le",
-  "text": "        Что такое буфер, где он находится и что такое корзина.\n    "
- },
- {
   "offset": 434426,
   "data_offset": 434427,
   "end": 434455,
@@ -21246,14 +21086,6 @@
   "length": 13,
   "encoding": "latin1",
   "text": "drawImageRect"
- },
- {
-  "offset": 435703,
-  "data_offset": 435704,
-  "end": 435711,
-  "length": 7,
-  "encoding": "latin1",
-  "text": "blind_3"
  },
  {
   "offset": 435711,
@@ -22502,14 +22334,6 @@
   "length": 7,
   "encoding": "latin1",
   "text": "article"
- },
- {
-  "offset": 438881,
-  "data_offset": 438882,
-  "end": 438932,
-  "length": 25,
-  "encoding": "utf16le",
-  "text": "N14 Пробуем закрыть глаза"
  },
  {
   "offset": 438932,
@@ -28056,14 +27880,6 @@
   "text": "_onError@13463476"
  },
  {
-  "offset": 492516,
-  "data_offset": 492517,
-  "end": 492522,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "BLIND"
- },
- {
   "offset": 492522,
   "data_offset": 492523,
   "end": 492537,
@@ -29454,14 +29270,6 @@
   "length": 25,
   "encoding": "latin1",
   "text": "_computeFrequency@0150898"
- },
- {
-  "offset": 518028,
-  "data_offset": 518029,
-  "end": 518040,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "rzGqTZKG74o"
  },
  {
   "offset": 518040,
@@ -32784,14 +32592,6 @@
   "text": "init:_sync@938368182"
  },
  {
-  "offset": 552678,
-  "data_offset": 552679,
-  "end": 552690,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "COfAsfx5pAA"
- },
- {
   "offset": 552690,
   "data_offset": 552691,
   "end": 552715,
@@ -33528,14 +33328,6 @@
   "text": "beginObject"
  },
  {
-  "offset": 558414,
-  "data_offset": 558415,
-  "end": 558439,
-  "length": 12,
-  "encoding": "utf16le",
-  "text": "Ускорение №5"
- },
- {
   "offset": 558439,
   "data_offset": 558440,
   "end": 558502,
@@ -33710,14 +33502,6 @@
   "length": 11,
   "encoding": "latin1",
   "text": ", topLeft: "
- },
- {
-  "offset": 560523,
-  "data_offset": 560524,
-  "end": 560535,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "BFY3Q3tB3hU"
  },
  {
   "offset": 560535,
@@ -37864,14 +37648,6 @@
   "text": "_RenderSliverPrototypeExtentList@726197657"
  },
  {
-  "offset": 604602,
-  "data_offset": 604603,
-  "end": 604614,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "Q9LVVnfyZPw"
- },
- {
   "offset": 604614,
   "data_offset": 604615,
   "end": 604632,
@@ -40464,14 +40240,6 @@
   "text": "π"
  },
  {
-  "offset": 635294,
-  "data_offset": 635295,
-  "end": 635306,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "pkikOC_SgPs"
- },
- {
   "offset": 635306,
   "data_offset": 635307,
   "end": 635315,
@@ -40630,14 +40398,6 @@
   "length": 15,
   "encoding": "latin1",
   "text": "nshortparallel;"
- },
- {
-  "offset": 635762,
-  "data_offset": 635763,
-  "end": 635770,
-  "length": 7,
-  "encoding": "latin1",
-  "text": "blind_7"
  },
  {
   "offset": 635770,
@@ -42120,14 +41880,6 @@
   "text": "_FrameTimingInfo."
  },
  {
-  "offset": 647649,
-  "data_offset": 647650,
-  "end": 647694,
-  "length": 22,
-  "encoding": "utf16le",
-  "text": "N16 Двойная переплавка"
- },
- {
   "offset": 647694,
   "data_offset": 647695,
   "end": 647707,
@@ -42246,14 +41998,6 @@
   "length": 5,
   "encoding": "latin1",
   "text": "ms936"
- },
- {
-  "offset": 647920,
-  "data_offset": 647922,
-  "end": 650366,
-  "length": 1222,
-  "encoding": "utf16le",
-  "text": "    <p>Практическое применение ускорений на случайных скрамблах:</p>\n    <b>1.  <a href=\"rg2://ytplay?time=3:00&link=Q9LVVnfyZPw\">Скрамбл:</a>\n    L' D R2 B F' L B R B U' D B2 U' B2 F2 D' B' U' B2 D2 F' D B' F2 U </b><br/>\n    <p style=\"text-align:center\"><img src=\"blaccel_12.xml\" ></p>\n    В  <a href=\"rg2://ytplay?time=5:20&link=Q9LVVnfyZPw\">сборке</a>\n    данного скрамбла к сожалению не попалось ни одного из изученных трициклов, зато два ребра\n    стоят на своем месте, но перевернуты.<br/>\n     <a href=\"rg2://ytplay?time=3:31&link=Q9LVVnfyZPw\">Фраза:</a> СоЖитель ЗА ЭГейское море ЦеЛый ЁО <br/><br/>\n\n    <b>2.  <a href=\"rg2://ytplay?time=7:48&link=Q9LVVnfyZPw\">Скрамбл:</a>\n    B U' B2 F R' D2 U F2 L2 D2 B2 F2 L2 F' L2 B2 R' L2 F L' F' L' U' F2 B2 </b><br/>\n    <p style=\"text-align:center\"><img src=\"blaccel_12_2.xml\" ></p>\n    В  <a href=\"rg2://ytplay?time=10:52&link=Q9LVVnfyZPw\">сборке</a>\n    этого скрамбла попался один из трициклов\n     <a href=\"rg2://ytplay?time=11:09&link=Q9LVVnfyZPw\">ЖЕ</a>\n    и один\n     <a href=\"rg2://ytplay?time=12:1&link=Q9LVVnfyZPw\">переворот ребра,</a>\n    но уже из Ускорения №2<br/>\n     <a href=\"rg2://ytplay?time=9:00&link=Q9LVVnfyZPw\">Фраза:</a> ШьЁт ЖЕ ОК ЭЗ СаЗан\n    "
  },
  {
   "offset": 650366,
@@ -45080,14 +44824,6 @@
   "text": "get:inSeconds"
  },
  {
-  "offset": 660317,
-  "data_offset": 660318,
-  "end": 660342,
-  "length": 12,
-  "encoding": "utf16le",
-  "text": "Ускорение №2"
- },
- {
   "offset": 660342,
   "data_offset": 660343,
   "end": 660360,
@@ -45414,14 +45150,6 @@
   "length": 25,
   "encoding": "utf16le",
   "text": "Нажали сортировка по дате"
- },
- {
-  "offset": 661196,
-  "data_offset": 661197,
-  "end": 661208,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "FSaNohWHGvs"
  },
  {
   "offset": 661208,
@@ -46486,14 +46214,6 @@
   "length": 8,
   "encoding": "latin1",
   "text": "init:url"
- },
- {
-  "offset": 668618,
-  "data_offset": 668619,
-  "end": 668630,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "e-00ucfI8DE"
  },
  {
   "offset": 668630,
@@ -48216,14 +47936,6 @@
   "text": "get:_registerUnaryCallback@4048458"
  },
  {
-  "offset": 687757,
-  "data_offset": 687758,
-  "end": 687794,
-  "length": 18,
-  "encoding": "utf16le",
-  "text": "N6 Первая практика"
- },
- {
   "offset": 687794,
   "data_offset": 687795,
   "end": 687827,
@@ -49014,14 +48726,6 @@
   "length": 2058,
   "encoding": "utf16le",
   "text": "    <p>Уголки расставили, <a href=\"rg2://ytplay?time=29:32&link=Oh7HESee4wY\">теперь их развернем</a>\n    и для этого воспользуемся пиф-пафами. И поскольку это не простой мод трешки, а развивающий, то\n    давайте выполним пиф-пафы несколько необычно, а именно, будем вращать не верхнюю, а нижнюю грань.\n    Плюс такого выполнения в том, что нам не придется переворачивать или наклонять головоломку, т.к.\n    при развороте желательно видеть не только текущий уголок, но соседние уголки, которые уже развернуты\n    правильно. Назовем такой пиф-паф перевернутым, выглядит он\n    <a href=\"rg2://ytplay?time=30:20&link=Oh7HESee4wY&alg=R'_D'_R_D\">вот так:</a>\n    <b>R’ D’ R D</b>. Чтобы его было удобно выполнять, возьмите кубик левой рукой стандартно, а правой\n    – большим пальцем сверху.</p>\n\n    <p style=\"text-align:center\"><img src=\"penrose_7_1.xml\" width=\"100\"></p>\n\n    <p>Итак, разворачивать мы будем <a href=\"rg2://ytplay?time=30:44&link=Oh7HESee4wY\">правый передний верхний угол,</a>\n    а после того, как его повернем как надо, будем крутить крышу, чтобы поставить на это место другой\n    неверно развернутый угол. Т.е. берем кубик так, чтобы в правом верхнем углу был неверно стоящий\n    уголок и делаем два перевернутых пиф-пафа, смотрим на угол, если он не развернулся как нам надо,\n    делаем еще два пиф-пафа, а если развернулся, то крутим крышу до тех пор, пока на месте правого верхнего\n    уголка не окажется другой неверно стоящий угол и снова делаем пиф-пафы. Повторяем эти действия,\n    пока все углы не развернутся как нам надо. Как вы должны понимать, всего на этом этапе для разворота\n    всех уголков нам надо сделать или 6 или 12 пиф-пафов.</p>\n\n    <p>Самое сложное на этом этапе, как и на прошлом, научиться НЕ смотреть на ребра. Особенно при\n    установке двух уголков, скошенные грани которых такого же цвета, как и крыша. Поэтому, я рекомендую\n    вам <a href=\"rg2://ytplay?time=31:35&link=Oh7HESee4wY\">начинать разворот</a> с трехцветного уголка\n    или двухцветного у которого скошенная грань не такого цвета как крыша.</p>\n    "
- },
- {
-  "offset": 695170,
-  "data_offset": 695171,
-  "end": 695197,
-  "length": 13,
-  "encoding": "utf16le",
-  "text": "N1 Вступление"
  },
  {
   "offset": 695197,
@@ -50118,14 +49822,6 @@
   "length": 6,
   "encoding": "latin1",
   "text": "xutri;"
- },
- {
-  "offset": 700490,
-  "data_offset": 700491,
-  "end": 700569,
-  "length": 39,
-  "encoding": "utf16le",
-  "text": "N24 Установочные ходы для углов часть 2"
  },
  {
   "offset": 700569,
@@ -51326,14 +51022,6 @@
   "length": 6,
   "encoding": "latin1",
   "text": "cll_24"
- },
- {
-  "offset": 713800,
-  "data_offset": 713802,
-  "end": 714002,
-  "length": 100,
-  "encoding": "utf16le",
-  "text": "        <p>Установочные ходы для углов зеленой и синей стороны + бело-зелено-красного угла.</p>\n    "
  },
  {
   "offset": 714002,
@@ -55664,14 +55352,6 @@
   "text": "MediaStepBackward"
  },
  {
-  "offset": 772202,
-  "data_offset": 772204,
-  "end": 772788,
-  "length": 292,
-  "encoding": "utf16le",
-  "text": "        <p><b>Скрамбл: B2 D U2 R' L2 U2 R2 D F2 U' L2 R' B' D R </b></p>\n        \n        <p>Что делать если попалось ребро которое стоит на своем месте, но перевернуто. <br/>\n        Фраза: ГЭФЕСА ЖаЛко ЦО ЯРик.</p>\n        \n        <p>Или можно воспользоваться ускорениями №1 и №2.</p>\n    "
- },
- {
   "offset": 772788,
   "data_offset": 772789,
   "end": 772819,
@@ -58584,14 +58264,6 @@
   "text": "updateTimeNoteItems"
  },
  {
-  "offset": 836135,
-  "data_offset": 836136,
-  "end": 836180,
-  "length": 22,
-  "encoding": "utf16le",
-  "text": "N18 Перевернутое ребро"
- },
- {
   "offset": 836180,
   "data_offset": 836181,
   "end": 836209,
@@ -59406,14 +59078,6 @@
   "length": 50,
   "encoding": "latin1",
   "text": "assets/images/trainers/pll_trainer/pll_test_13.svg"
- },
- {
-  "offset": 846848,
-  "data_offset": 846850,
-  "end": 847646,
-  "length": 398,
-  "encoding": "utf16le",
-  "text": "        Первый из алгоритмов, который применяется при сборке вслепую - <b>Запад</b>.<br/>\n         <p style=\"text-align:center\"><img src=\"blind_3_1.xml\" ></p>\n        Фингертрикс: <a href=\"rg2://ytplay?time=3:35&link=_yWZMTIM-fA\">на видео 3:35</a>\n        (<a href=\"rg2://ytplay?time=7:22&link=_yWZMTIM-fA\">или 7:22</a>) <br/>\n        <b>Алгоритм: (R U R' U') R' F R2 U' R' U' (R U R' F') </b>\n    "
  },
  {
   "offset": 847646,
@@ -60800,14 +60464,6 @@
   "text": "megaminx_1_1"
  },
  {
-  "offset": 862285,
-  "data_offset": 862286,
-  "end": 862297,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "YDxXfKXWDmI"
- },
- {
   "offset": 862297,
   "data_offset": 862298,
   "end": 862300,
@@ -61792,14 +61448,6 @@
   "text": "addTags"
  },
  {
-  "offset": 874011,
-  "data_offset": 874012,
-  "end": 874019,
-  "length": 7,
-  "encoding": "latin1",
-  "text": "blind_6"
- },
- {
   "offset": 874019,
   "data_offset": 874020,
   "end": 874061,
@@ -62198,14 +61846,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "File_WriteFrom"
- },
- {
-  "offset": 875272,
-  "data_offset": 875273,
-  "end": 875281,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_18"
  },
  {
   "offset": 875281,
@@ -62662,14 +62302,6 @@
   "length": 16,
   "encoding": "latin1",
   "text": "get:digitMatcher"
- },
- {
-  "offset": 877614,
-  "data_offset": 877616,
-  "end": 878722,
-  "length": 553,
-  "encoding": "utf16le",
-  "text": "        Из этой серии видео вы узнаете, как собрать кубик с закрытыми глазами. Словами очень сложно\n        передать, что необходимо делать, поэтому в комментариях к данному циклу видео, лишь краткое\n        описание, того о чем видео. Плюс алгоритмы, скрамблы и несколько картинок для упрощения\n        понимания/запоминания. В остальном, рекомендую посмотреть видео.<br/>\n        Если у вас есть идеи, что можно/нужно дописать к какому-нибудь из этапов, присылайте на почту\n        <a href=\"mailto:rubicsguide@yandex.ru\">rubicsguide@yandex.ru</a>\n    "
  },
  {
   "offset": 878722,
@@ -66990,14 +66622,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "⨯"
- },
- {
-  "offset": 934925,
-  "data_offset": 934927,
-  "end": 936817,
-  "length": 945,
-  "encoding": "utf16le",
-  "text": "        <p>Ускорение для ситуации, когда одно из ребер на своем месте, но перевернуто. Или не для\n        слепой сборки - как перевернуть два ребра находящиеся друг напротив друга. </p>\n        \n        <p>1. Вариант когда одно ребро на ближней грани, а другое на дальней.</p>\n        \n        <p style=\"text-align:center\"><img src=\"blaccel_1_1.xml\"></p>\n        Фингертрикс:  <a href=\"rg2://ytplay?time=7:49&link=sWlREfNebUI\">на видео 7:49</a> </p>\n        \n        <p><b>Алгоритм: (M' U' M' U' M' U2) (M U' M U' M U2)</b></p>\n        \n        <p>2. Вариант для классического расположения буфера и корзины, т.е. можно выполнять без\n        перехвата кубика. К тому же без неудобного кручения среднего слоя, но с чередованием\n        вращения верхней грани.</p>\n        <p style=\"text-align:center\"><img src=\"blaccel_1_2.xml\"></p>\n        \n        <b>Алгоритм: (M' U M' U M' U M' U) (M' U' M' U' M' U' M' U')</b> или <b>4(M' U) 4(M' U')</b>\n    "
  },
  {
   "offset": 936817,
@@ -71592,14 +71216,6 @@
   "text": "setDefaultColors"
  },
  {
-  "offset": 972577,
-  "data_offset": 972578,
-  "end": 972622,
-  "length": 22,
-  "encoding": "utf16le",
-  "text": "Сборка вслепую (Blind)"
- },
- {
   "offset": 972622,
   "data_offset": 972623,
   "end": 972649,
@@ -76072,14 +75688,6 @@
   "text": "bodySmall"
  },
  {
-  "offset": 1025710,
-  "data_offset": 1025711,
-  "end": 1025719,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_12"
- },
- {
   "offset": 1025719,
   "data_offset": 1025721,
   "end": 1025811,
@@ -76094,14 +75702,6 @@
   "length": 17,
   "encoding": "latin1",
   "text": "_moveR@1388162165"
- },
- {
-  "offset": 1025829,
-  "data_offset": 1025830,
-  "end": 1025841,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "0_8jiiJX8jU"
  },
  {
   "offset": 1025841,
@@ -76750,14 +76350,6 @@
   "length": 22,
   "encoding": "latin1",
   "text": "NavigationBarThemeData"
- },
- {
-  "offset": 1030961,
-  "data_offset": 1030963,
-  "end": 1037435,
-  "length": 3236,
-  "encoding": "utf16le",
-  "text": "        <p>Рассмотрим перевернутые углы на своем месте. Но для начала надо выучить один очень\n        простой алгоритм, который вам наверняка уже попадался -\n         <a href=\"rg2://ytplay?time=1:50&link=YoMKHwOr48E\"><b>Антипиф-паф</b></a>, в котором\n        все ходы противоположны пиф-пафу.<br/>\n        <b>Алгоритм: (U R U' R')</b></p>\n        <p>Переходим к ускорению: данное ускорение связано с одним\n         <a href=\"rg2://ytplay?time=2:29&link=YoMKHwOr48E\">левым</a> углом, находящимся на своем\n        месте, но перевернутым. Т.к. углы могут быть перевернуты только парой и один из пары это\n        буфер, то получается 3 угла. С учетом того, что вариантов одного перевернутого угла два,\n        получается шесть ситуаций перевернутого левого угла на своем месте.</p>\n        1.  <a href=\"rg2://ytplay?time=2:59&link=YoMKHwOr48E\"><b>Г</b>о<b>П</b>ник</a><br/>\n         (т.к. для переворота классическим методом использовались бы буквы Г и П)<br/>\n         В этом случае делаем два антипиф-пафа, ставим второй угол в глаз (на место буфера), делаем\n         два пиф-пафа и возвращаем угол на место.\n         <p style=\"text-align:center\"><img src=\"blaccel_4.xml\" ></p>\n         <b>Алгоритм: (U R U' R')(U R U' R') L' (R U R' U')(R U R' U') L</b><br/><br/>\n        2.  <a href=\"rg2://ytplay?time=8:11&link=YoMKHwOr48E\"><b>ГЕ</b>й</a><br/>\n         Обратный Гопнику, сначала два пиф-пафа, устанавливаем в глаз второй угол (установочный ход),\n          два антипиф-пафа, возвращаем угол на место (отменяем установочный ход).\n         <p style=\"text-align:center\"><img src=\"blaccel_4_2.xml\" ></p>\n         <b>Алгоритм: (R U R' U')(R U R' U') L' (U R U' R')(U R U' R') L</b><br/><br/>\n        3.  <a href=\"rg2://ytplay?time=10:06&link=YoMKHwOr48E\"><b>ЯР</b>ик</a><br/>\n          Все аналогично ГЕю, два пиф-пафа, установочный ход, два антипиф-пафа, отмена установочного хода.\n         <p style=\"text-align:center\"><img src=\"blaccel_4_4.xml\" ></p>\n         <b>Алгоритм: (R U R' U')(R U R' U') L2 (U R U' R')(U R U' R') L2</b><br/><br/>\n        4.  <a href=\"rg2://ytplay?time=10:57&link=YoMKHwOr48E\"><b>ЯЗ</b>ь</a><br/>\n          ЯЗь противоположность ЯРику и похож на ГоПника. Начинается с двух антипиф-пафов.\n         <p style=\"text-align:center\"><img src=\"blaccel_4_3.xml\" ></p>\n         <b>Алгоритм: (U R U' R')(U R U' R') L2 (R U R' U')(R U R' U') L2</b><br/><br/>\n        5.  <a href=\"rg2://ytplay?time=12:05&link=YoMKHwOr48E\"><b>Ш</b>о<b>C</b>се</a><br/>\n          Гопник с Язем идет по Шоссе.. Соответственно начинаем с антипиф-пафа.\n         <p style=\"text-align:center\"><img src=\"blaccel_4_5.xml\" ></p>\n         <b>Алгоритм: (U R U' R')(U R U' R') L (R U R' U')(R U R' U') L'</b><br/><br/>\n        6.  <a href=\"rg2://ytplay?time=12:51&link=YoMKHwOr48E\"><b>ШМ</b>ель</a><br/>\n          Гея Ярика укусил Шмель. Ну или ГЕна, ЯРик и ШаМиль - нормальные парни, у них все правильно,\n          поэтому начинаем с пиф-пафа.\n         <p style=\"text-align:center\"><img src=\"blaccel_4_6.xml\" ></p>\n         <b>Алгоритм: (R U R' U')(R U R' U') L (U R U' R')(U R U' R') L'</b><br/><br/>\n         <p>Чтобы не путаться, что делать сначала, в следующем ускорении будет описана система\n         определения какой алгоритм делать первым</p>\n    "
  },
  {
   "offset": 1037435,
@@ -77672,14 +77264,6 @@
   "text": "backepsilon;"
  },
  {
-  "offset": 1047542,
-  "data_offset": 1047543,
-  "end": 1047575,
-  "length": 16,
-  "encoding": "utf16le",
-  "text": "N22 Азбука углов"
- },
- {
   "offset": 1047575,
   "data_offset": 1047576,
   "end": 1047596,
@@ -77710,14 +77294,6 @@
   "length": 9,
   "encoding": "latin1",
   "text": "get:phase"
- },
- {
-  "offset": 1047636,
-  "data_offset": 1047638,
-  "end": 1047780,
-  "length": 71,
-  "encoding": "utf16le",
-  "text": "        Разбираемся на примерах, когда экватор нужен, а когда нет.\n    "
  },
  {
   "offset": 1047780,
@@ -78302,14 +77878,6 @@
   "length": 4,
   "encoding": "latin1",
   "text": "AXIS"
- },
- {
-  "offset": 1067068,
-  "data_offset": 1067069,
-  "end": 1067093,
-  "length": 12,
-  "encoding": "utf16le",
-  "text": "Ускорение №8"
  },
  {
   "offset": 1067093,
@@ -80030,14 +79598,6 @@
   "length": 22,
   "encoding": "latin1",
   "text": "azbukaBadAnswerWaiting"
- },
- {
-  "offset": 1084745,
-  "data_offset": 1084746,
-  "end": 1084755,
-  "length": 9,
-  "encoding": "latin1",
-  "text": "blaccel_5"
  },
  {
   "offset": 1084755,
@@ -82088,14 +81648,6 @@
   "text": "        <p>Продолжим серию обучалок по головоломкам на базе обычной трешки, которые\n        <a href=\"rg2://ytplay?time=0:03&link=pMiD39HVDYo\">меняют свою форму.</a>\n        На этот раз это будет <b>Windmill</b> или по-русски\n        <a href=\"rg2://ytplay?time=0:19&link=pMiD39HVDYo\">Мельница.</a> Почему она так\n        называется, легко понять, сделав на этой головоломке узор \"Шахматы\". Данная обучалка\n        рассчитана на тех, кто уже умеет собирать обычный кубик 3х3, и очень желательно, чтобы\n        вы это умели делать по методике Максима Чечнева.</p>\n\n        Для начала давайте все таки рассмотрим особенности строения данной головоломки, чтобы\n        было легче проводить аналогии с обычным кубиком. Начнем как всегда\n        <a href=\"rg2://ytplay?time=1:16&link=pMiD39HVDYo\">с центров:</a>\n        <p style=\"text-align:center\"><img src=\"windmill_1_1.xml\"></p>\n\n        <p>На первый взгляд все очень легко, одноцветные квадратные элементы - это центры. Но при ближайшем\n        рассмотрении оказывается, что квадратных центров всего два (белый и желтый), а еще\n        четрые центра, это все-таки прямоугольнички, да еще которые расположены не перпендикулярно\n        оси вращения, т.е. их ориентация имеет значение для сборки куба, впрочем, как и во многих\n        других головоломках меняющих свою форму.</p>\n\n        <a href=\"rg2://ytplay?time=2:26&link=pMiD39HVDYo\">Ребра:</a>\n        <p style=\"text-align:center\"><img src=\"windmill_1_2.xml\"></p>\n        <p>И снова все не просто, ребра тут бывают двух видов:<br/>\n        1. Двухцветные элементы, одна наклейка которых трапецевидная, а вторая прямоугольная.<br/>\n        2. Длинные прямоугольные элементы с одной наклейкой.</p>\n\n        <a href=\"rg2://ytplay?time=3:06&link=pMiD39HVDYo\">Углы:</a>\n        <p style=\"text-align:center\"><img src=\"windmill_1_3.xml\"></p>\n        <p>Вот тут все просто. Это элементы с двумя наклейками, одна из которых треугольная (белая или желтая),\n        а вторая длинная прямоугольная. Эти элементы очень похожи на ребра второго типа, но у ребер только\n        одна наклейка, а у углов две.</p>\n\n        <p><a href=\"rg2://ytplay?time=3:41&link=pMiD39HVDYo\">Переходим к сборке.</a>\n        Первым делом соберем крест вокруг <a href=\"rg2://ytplay?time=4:45&link=pMiD39HVDYo\">белого центра,</a>\n        причем в этой головоломке\n        можно собрать сначала и неправильный крест, на следующем этапе мы его поправим.\n        Все абсолютно аналогично сборке креста в обычном кубике, нас интересуют только ребра\n        с двумя наклейками, одна из которых белая.</p>\n\n        <p>Как обычно, ищем их сначала <a href=\"rg2://ytplay?time=5:02&link=pMiD39HVDYo\">на втором этаже,</a> если\n        там нет, то на третьем, если там нет, то на первом этаже, ну а если и там нет, то в подвале.\n        Ставим эти ребра на крышу <a href=\"rg2://ytplay?time=5:20&link=pMiD39HVDYo\">к белому центру.</a></p>\n\n        В итоге у вас должно получится что-то типа <a href=\"rg2://ytplay?time=6:00&link=pMiD39HVDYo\">вот этого.</a>\n        <p style=\"text-align:center\"><img src=\"windmill_1.xml\"></p>\n\n        Элементы показанные на рисунке серым цветом могут\n        быть любыми, как по цвету, так и по расположению. Если что-то непонятно, посмотрите\n        <a href=\"rg2://ytplay?time=5:02&link=pMiD39HVDYo\">в видео.</a>\n\n    "
  },
  {
-  "offset": 1109410,
-  "data_offset": 1109412,
-  "end": 1110002,
-  "length": 295,
-  "encoding": "utf16le",
-  "text": "        Для чего нужен еще один алгоритм - Экватор.<br/>\n        <p style=\"text-align:center\"><img src=\"blind_19_1.xml\"></p>\n        Фингертрикс: <a href=\"rg2://ytplay?time=4:35&link=pT72Wh8VZT4\">на видео 4:35</a><br/>\n        <b>Алгоритм: (R U R' F') (R U2 R' U2) (R' F R U R) U2 R' U'</b>\n    "
- },
- {
   "offset": 1110002,
   "data_offset": 1110003,
   "end": 1110015,
@@ -82158,14 +81710,6 @@
   "length": 21,
   "encoding": "latin1",
   "text": "xyz.luan/audioplayers"
- },
- {
-  "offset": 1110202,
-  "data_offset": 1110203,
-  "end": 1110212,
-  "length": 9,
-  "encoding": "latin1",
-  "text": "blaccel_3"
  },
  {
   "offset": 1110212,
@@ -83272,14 +82816,6 @@
   "text": "invertedStylus"
  },
  {
-  "offset": 1122714,
-  "data_offset": 1122716,
-  "end": 1124426,
-  "length": 855,
-  "encoding": "utf16le",
-  "text": "        <p>В данном ускорении рассмотрим другие случаи применения алгоритма из Ускорения №6. Как уже\n        многие догадались сами, другое ребро можно подставлять не только вместо В, но и вместо А.\n        Например рассмотрим  <a href=\"rg2://ytplay?time=2:45&link=KdswbE8YIC8\"><b>ШВ</b>ею</a><br/>\n        Ставим Ш на место А, делаем Окошки, возвращаем Ш на свое место.<p>\n        <p style=\"text-align:center\"><img src=\"blaccel_7_1.xml\" ></p>\n        <b>Алгоритм: B2 (R2 U' S' U2 S U' R2) B2</b><br/><br/>\n        <p>Итого, данным алгоритмом легко решаются\n         <a href=\"rg2://ytplay?time=3:57&link=KdswbE8YIC8\">16 случаев:</a><br/>\n        АВ АП АЮ АФ, СВ СП СЮ СФ, ЦВ ЦП ЦЮ ЦФ, ШВ ШП ШЮ ШФ</p>\n\n        Кстати, алгоритмы, которые меняют местами 3 ребра называются\n         <a href=\"rg2://ytplay?time=6:28&link=KdswbE8YIC8\">Трициклами.</a><br/>\n    "
- },
- {
   "offset": 1124426,
   "data_offset": 1124427,
   "end": 1124438,
@@ -84328,14 +83864,6 @@
   "text": "tryExitAppOnAndroid"
  },
  {
-  "offset": 1129209,
-  "data_offset": 1129210,
-  "end": 1129218,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_24"
- },
- {
   "offset": 1129218,
   "data_offset": 1129219,
   "end": 1129237,
@@ -85168,14 +84696,6 @@
   "text": "maximumSize"
  },
  {
-  "offset": 1149148,
-  "data_offset": 1149149,
-  "end": 1149157,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_15"
- },
- {
   "offset": 1149157,
   "data_offset": 1149158,
   "end": 1149183,
@@ -85910,14 +85430,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "⦬"
- },
- {
-  "offset": 1151997,
-  "data_offset": 1151999,
-  "end": 1152139,
-  "length": 70,
-  "encoding": "utf16le",
-  "text": "        Продолжаем собирать ребра, уже используя второй алгоритм.\n    "
  },
  {
   "offset": 1152139,
@@ -88392,14 +87904,6 @@
   "text": "subset;"
  },
  {
-  "offset": 1176999,
-  "data_offset": 1177000,
-  "end": 1177010,
-  "length": 10,
-  "encoding": "latin1",
-  "text": "blaccel_10"
- },
- {
   "offset": 1177010,
   "data_offset": 1177011,
   "end": 1177035,
@@ -88502,14 +88006,6 @@
   "length": 2,
   "encoding": "utf16le",
   "text": "𝔴"
- },
- {
-  "offset": 1188020,
-  "data_offset": 1188021,
-  "end": 1188057,
-  "length": 18,
-  "encoding": "utf16le",
-  "text": "N4 Буфер и корзина"
  },
  {
   "offset": 1188057,
@@ -89302,14 +88798,6 @@
   "length": 12,
   "encoding": "latin1",
   "text": "ChoiceParser"
- },
- {
-  "offset": 1199085,
-  "data_offset": 1199086,
-  "end": 1199097,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "8h4JDbvXPMg"
  },
  {
   "offset": 1199097,
@@ -90318,14 +89806,6 @@
   "length": 21,
   "encoding": "utf16le",
   "text": "Средний слой неудобно"
- },
- {
-  "offset": 1212151,
-  "data_offset": 1212152,
-  "end": 1212196,
-  "length": 22,
-  "encoding": "utf16le",
-  "text": "N8 Продолжаем практику"
  },
  {
   "offset": 1212196,
@@ -92102,14 +91582,6 @@
   "length": 51,
   "encoding": "latin1",
   "text": "sqlite3_flutter_libs_plugin_register_with_registrar"
- },
- {
-  "offset": 1232748,
-  "data_offset": 1232749,
-  "end": 1232867,
-  "length": 59,
-  "encoding": "utf16le",
-  "text": "        Как правильно держать кубик при слепой сборке.\n    "
  },
  {
   "offset": 1232867,
@@ -95008,14 +94480,6 @@
   "text": "get:_effectiveController@452181401"
  },
  {
-  "offset": 1252925,
-  "data_offset": 1252926,
-  "end": 1252935,
-  "length": 9,
-  "encoding": "latin1",
-  "text": "blaccel_8"
- },
- {
   "offset": 1252935,
   "data_offset": 1252936,
   "end": 1252972,
@@ -95862,14 +95326,6 @@
   "length": 2,
   "encoding": "utf16le",
   "text": "∾̳"
- },
- {
-  "offset": 1258425,
-  "data_offset": 1258426,
-  "end": 1258437,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "KdswbE8YIC8"
  },
  {
   "offset": 1258437,
@@ -100344,14 +99800,6 @@
   "text": "InvisibleComma;"
  },
  {
-  "offset": 1305473,
-  "data_offset": 1305474,
-  "end": 1305482,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_10"
- },
- {
   "offset": 1305482,
   "data_offset": 1305483,
   "end": 1305501,
@@ -102160,14 +101608,6 @@
   "text": "getRealIndex"
  },
  {
-  "offset": 1319089,
-  "data_offset": 1319090,
-  "end": 1319101,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "aEA5PdC2xhg"
- },
- {
   "offset": 1319101,
   "data_offset": 1319102,
   "end": 1319110,
@@ -103406,22 +102846,6 @@
   "length": 4,
   "encoding": "latin1",
   "text": "icy;"
- },
- {
-  "offset": 1324259,
-  "data_offset": 1324261,
-  "end": 1324495,
-  "length": 117,
-  "encoding": "utf16le",
-  "text": "        <p>Азбука для углов.</p>\n        <p style=\"text-align:center\"><img src=\"blind_22_1.xml\" width=\"80%\"></p>\n    "
- },
- {
-  "offset": 1324495,
-  "data_offset": 1324496,
-  "end": 1324507,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "79IOb-vLHHE"
  },
  {
   "offset": 1324507,
@@ -104912,14 +104336,6 @@
   "text": "dz"
  },
  {
-  "offset": 1351856,
-  "data_offset": 1351857,
-  "end": 1351868,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "92dy3OyXCjM"
- },
- {
   "offset": 1351868,
   "data_offset": 1351869,
   "end": 1351875,
@@ -105198,14 +104614,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "statusBarColor"
- },
- {
-  "offset": 1353409,
-  "data_offset": 1353410,
-  "end": 1353436,
-  "length": 13,
-  "encoding": "utf16le",
-  "text": "Ускорение №10"
  },
  {
   "offset": 1353436,
@@ -108936,14 +108344,6 @@
   "text": "dev.flutter.pigeon.WKWebViewConfigurationHostApi.createFromWebView"
  },
  {
-  "offset": 1418928,
-  "data_offset": 1418929,
-  "end": 1418936,
-  "length": 7,
-  "encoding": "latin1",
-  "text": "blind_4"
- },
- {
   "offset": 1418936,
   "data_offset": 1418937,
   "end": 1418953,
@@ -109302,14 +108702,6 @@
   "length": 16,
   "encoding": "latin1",
   "text": "Numeric overflow"
- },
- {
-  "offset": 1419800,
-  "data_offset": 1419801,
-  "end": 1419812,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "_yWZMTIM-fA"
  },
  {
   "offset": 1419812,
@@ -111200,14 +110592,6 @@
   "text": "SCROLLBARS_INSIDE_INSET"
  },
  {
-  "offset": 1458313,
-  "data_offset": 1458314,
-  "end": 1458325,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "oglge8NIQqI"
- },
- {
   "offset": 1458325,
   "data_offset": 1458327,
   "end": 1460145,
@@ -111560,14 +110944,6 @@
   "text": "String.fromCharCodes"
  },
  {
-  "offset": 1462890,
-  "data_offset": 1462891,
-  "end": 1462945,
-  "length": 27,
-  "encoding": "utf16le",
-  "text": "N5 Первые установочные ходы"
- },
- {
   "offset": 1462945,
   "data_offset": 1462946,
   "end": 1462948,
@@ -111750,14 +111126,6 @@
   "length": 11,
   "encoding": "latin1",
   "text": "RawKeyEvent"
- },
- {
-  "offset": 1463295,
-  "data_offset": 1463296,
-  "end": 1463304,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_20"
  },
  {
   "offset": 1463304,
@@ -112182,14 +111550,6 @@
   "length": 5,
   "encoding": "latin1",
   "text": "part;"
- },
- {
-  "offset": 1465337,
-  "data_offset": 1465338,
-  "end": 1465348,
-  "length": 10,
-  "encoding": "latin1",
-  "text": "blaccel_11"
  },
  {
   "offset": 1465348,
@@ -113654,14 +113014,6 @@
   "length": 11,
   "encoding": "latin1",
   "text": "get:enabled"
- },
- {
-  "offset": 1481346,
-  "data_offset": 1481347,
-  "end": 1481371,
-  "length": 12,
-  "encoding": "utf16le",
-  "text": "Ускорение №6"
  },
  {
   "offset": 1481371,
@@ -120280,14 +119632,6 @@
   "text": "initSurfaceAndroidView"
  },
  {
-  "offset": 1571898,
-  "data_offset": 1571899,
-  "end": 1571910,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "k-kMFNKf3TU"
- },
- {
   "offset": 1571910,
   "data_offset": 1571911,
   "end": 1571929,
@@ -120894,14 +120238,6 @@
   "length": 27,
   "encoding": "latin1",
   "text": "_DismissibleState@682238936"
- },
- {
-  "offset": 1579540,
-  "data_offset": 1579541,
-  "end": 1579567,
-  "length": 13,
-  "encoding": "utf16le",
-  "text": "Ускорение №11"
  },
  {
   "offset": 1579567,
@@ -122392,14 +121728,6 @@
   "text": "Kfr;"
  },
  {
-  "offset": 1596104,
-  "data_offset": 1596106,
-  "end": 1598758,
-  "length": 1326,
-  "encoding": "utf16le",
-  "text": "        <p>Вернемся к ребрам. И для начала рассмотрим ситуацию, когда в буфере буква А, а на месте\n        буквы А, буква В, т.е. слово для запоминания АВатар. В этом случае можно оба ребра поставить\n        на свои места одним, уже знакомым по\n         <a href=\"rg2://ytplay?time=7:18&link=dUGv4WJfJGU\">Ускорению для начинающих №17</a>\n        и PLL Окошки алгоритмом.\n        И казалось бы, что\n         <a href=\"rg2://ytplay?time=2:05&link=79IOb-vLHHE\">Аватар</a>\n        попадается очень редко, НО… данное ускорение можно использовать\n        и когда после А идет П, Ф, Ю. Надо только установить соответствующее ребро\n         <a href=\"rg2://ytplay?time=4:05&link=79IOb-vLHHE\">на место В</a>.\n        Причем в данных установочных ходах можно крутить все грани кроме правой и верхней, т.к.\n        алгоритм все углы оставляет на своих местах.</p>\n\n        <p style=\"text-align:center\"><img src=\"blaccel_6_1.xml\" ></p>\n        <b>Алгоритм ускорения: R2 U' (F B') R2 (F' B) U' R2 </b><br/><br/>\n        Пример применения для  <a href=\"rg2://ytplay?time=5:46&link=79IOb-vLHHE\">комбинации АП.</a><br/><br/>\n\n        Другой, мне кажется более удобный вариант исполнения этого же алгоритма из\n         <a href=\"rg2://ytplay?time=11:44&link=P69UVywfz04\">PLL Окошки</a> <br/>\n        <b>Алгоритм: R2 U' S' U2 S U' R2 </b><br/>\n    "
- },
- {
   "offset": 1598758,
   "data_offset": 1598759,
   "end": 1598805,
@@ -122982,14 +122310,6 @@
   "length": 41,
   "encoding": "latin1",
   "text": "package:flutter/src/scheduler/ticker.dart"
- },
- {
-  "offset": 1603843,
-  "data_offset": 1603844,
-  "end": 1603853,
-  "length": 9,
-  "encoding": "latin1",
-  "text": "blaccel_7"
  },
  {
   "offset": 1603853,
@@ -124070,14 +123390,6 @@
   "length": 23,
   "encoding": "latin1",
   "text": "_lastPosition@311518508"
- },
- {
-  "offset": 1619195,
-  "data_offset": 1619197,
-  "end": 1619347,
-  "length": 75,
-  "encoding": "utf16le",
-  "text": "        Установочные ходы для всех возможных вариантов ребер (часть 1)\n    "
  },
  {
   "offset": 1619347,
@@ -127288,14 +126600,6 @@
   "text": "overscroll"
  },
  {
-  "offset": 1651411,
-  "data_offset": 1651412,
-  "end": 1651436,
-  "length": 12,
-  "encoding": "utf16le",
-  "text": "Ускорение №3"
- },
- {
   "offset": 1651436,
   "data_offset": 1651437,
   "end": 1651478,
@@ -127448,14 +126752,6 @@
   "text": "addInkFeature"
  },
  {
-  "offset": 1651826,
-  "data_offset": 1651827,
-  "end": 1651835,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_26"
- },
- {
   "offset": 1665995,
   "data_offset": 1665996,
   "end": 1666015,
@@ -127542,14 +126838,6 @@
   "length": 26,
   "encoding": "latin1",
   "text": "whiteRedwoodCity bodyLarge"
- },
- {
-  "offset": 1666217,
-  "data_offset": 1666218,
-  "end": 1666256,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "N7 Добрались до Юга"
  },
  {
   "offset": 1666256,
@@ -130104,14 +129392,6 @@
   "text": "limitingconeangle"
  },
  {
-  "offset": 1684658,
-  "data_offset": 1684660,
-  "end": 1685850,
-  "length": 595,
-  "encoding": "utf16le",
-  "text": "        Ускорение для ситуации, когда четное количество ребер находятся на своем месте, но перевернуты.\n        В этом случае, буфер не трогаем, а просто подводим одно ребро на ближнюю грань, а другое на\n        дальнюю или левую. И делаем алгоритм из ускорения №1 или №2 в зависимости, от того куда\n        поставили ребро.\n        <p style=\"text-align:center\"><img src=\"blaccel_3_1.xml\"></p>\n        Вариант  <a href=\"rg2://ytplay?time=3:28&link=e-00ucfI8DE\">для дальнего</a> ребра <br/>\n        Тот же случай,  <a href=\"rg2://ytplay?time=4:04&link=e-00ucfI8DE\">для левого</a> ребра <br/>\n    "
- },
- {
   "offset": 1685850,
   "data_offset": 1685851,
   "end": 1685861,
@@ -131262,14 +130542,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "get:highlights"
- },
- {
-  "offset": 1706139,
-  "data_offset": 1706140,
-  "end": 1706218,
-  "length": 39,
-  "encoding": "utf16le",
-  "text": "N23 Установочные ходы для углов часть 1"
  },
  {
   "offset": 1706218,
@@ -134320,14 +133592,6 @@
   "text": "_reactionController@466519154"
  },
  {
-  "offset": 1774850,
-  "data_offset": 1774852,
-  "end": 1776990,
-  "length": 1069,
-  "encoding": "utf16le",
-  "text": "        <p>Рассмотрим другой алгоритм -\n         <a href=\"rg2://ytplay?time=1:08&link=YDxXfKXWDmI\">противоположные окошки,</a>\n        который так же применяется в\n         <a href=\"rg2://ytplay?time=9:12&link=P69UVywfz04\">PLL.</a> Для ускорения\n        сборки с закрытыми глазами, этот алгоритм можно применять в случаях, противоположных\n        случаям из Ускорения №7. Т.е. когда сначала идет буква передней грани, а потом задней.\n        Таким образом, это ускорение для еще 16 ситуаций: ВА ВС ВЦ ВШ, ПА ПС ПЦ ПШ, ЮА ЮС ЮЦ Юш, ФА ФС ФЦ ФШ.</p>\n        <b>Алгоритм: R2' U (F B') R2 (F' B) U R2' </b><br/><br/>\n\n        Например ситуация  <a href=\"rg2://ytplay?time=4:56&link=YDxXfKXWDmI\">ФэйС:</a><br/>\n        Сначала делаем два установочных хода (F' B'), затем Противоположные окошки и отменяем\n        установочные ходы (F B).\n        <p style=\"text-align:center\"><img src=\"blaccel_8_1.xml\"></p>\n        <b>Алгоритм для ситуации: (F' B') (R2' U (F B') R2 (F' B) U R2') (F B)</b><br/>\n        или с фингертриксом из PLL: (F' B') (R2 U S' U2 S U R2) (F B)<br/>\n    "
- },
- {
   "offset": 1776990,
   "data_offset": 1776991,
   "end": 1776995,
@@ -134462,14 +133726,6 @@
   "length": 40,
   "encoding": "latin1",
   "text": "package:webview_flutter/src/webview.dart"
- },
- {
-  "offset": 1777346,
-  "data_offset": 1777347,
-  "end": 1777383,
-  "length": 18,
-  "encoding": "utf16le",
-  "text": "N17 Ребро на месте"
  },
  {
   "offset": 1777383,
@@ -135576,14 +134832,6 @@
   "text": "get:isChecked"
  },
  {
-  "offset": 1790161,
-  "data_offset": 1790162,
-  "end": 1790173,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "2Jz4yGBzWzM"
- },
- {
   "offset": 1790173,
   "data_offset": 1790174,
   "end": 1790194,
@@ -135790,14 +135038,6 @@
   "length": 56,
   "encoding": "latin1",
   "text": "assets/images/trainers/pll_cube_3side/pll_3s_right_3.png"
- },
- {
-  "offset": 1797013,
-  "data_offset": 1797015,
-  "end": 1799143,
-  "length": 1064,
-  "encoding": "utf16le",
-  "text": "        А теперь ускорение для переворота двух соседних ребер. Как написал в комментариях к\n        данному видео <b>A lex</b>:<br/>\n        Формулу удобно запомнить так: Первая часть - это начало из \"убийства в Лондоне\", потом\n        пиф-паф, третья часть - снова начало \"убийства\", но заканчивается двумя слоями. И последняя\n        часть - обратный \"пиф-паф\", заканчивающийся двумя слоями.<br/>\n        <p style=\"text-align:center\"><img src=\"blaccel_2_1.xml\"></p>\n        Фингертрикс:  <a href=\"rg2://ytplay?time=4:10&link=COfAsfx5pAA\">на видео 4:10</a> <br/>\n        <b>Алгоритм: (R' U2 R) (R U R' U') (R' U2 Rw) (U R U' Rw')</b><br/><br/>\n        P.S. Поскольку данный алгоритм не затрагивает угловые элементы и не перемещает ребра с места\n        на место, а только переворачивает их, то его можно использовать\n        не только для пары буфера и места белозеленого ребра, но и для пары буфер - белосинее место.\n        Для этого надо использовать дополнительный установочный ход U. И конечно же после выполнения\n        алгоритма не забыть про ход U'.\n    "
  },
  {
   "offset": 1799143,
@@ -137360,28 +136600,12 @@
   "text": "zhcy;"
  },
  {
-  "offset": 1807427,
-  "data_offset": 1807428,
-  "end": 1807439,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "y1K8QkrvG2A"
- },
- {
   "offset": 1807439,
   "data_offset": 1807440,
   "end": 1807456,
   "length": 16,
   "encoding": "latin1",
   "text": "IndexedSemantics"
- },
- {
-  "offset": 1807456,
-  "data_offset": 1807457,
-  "end": 1807521,
-  "length": 32,
-  "encoding": "utf16le",
-  "text": "N25 Цепочка и практика с углами."
  },
  {
   "offset": 1807521,
@@ -137792,14 +137016,6 @@
   "text": "GetBuilderState"
  },
  {
-  "offset": 1818618,
-  "data_offset": 1818619,
-  "end": 1818627,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_16"
- },
- {
   "offset": 1818627,
   "data_offset": 1818628,
   "end": 1818635,
@@ -138134,14 +137350,6 @@
   "length": 17,
   "encoding": "latin1",
   "text": "selectLetterReset"
- },
- {
-  "offset": 1819346,
-  "data_offset": 1819348,
-  "end": 1821816,
-  "length": 1234,
-  "encoding": "utf16le",
-  "text": "    <p>Еще несколько ситуаций в которых можно применить трицикл Окошки.</p>\n    1.  <a href=\"rg2://ytplay?time=0:40&link=oe__ZpaAqSo\">ЕЖ</a><br/>\n    Делаем установочный ход <b>M'</b>, смежные окошки, отменяем установочный ход <b>M</b>.\n    <p style=\"text-align:center\"><img src=\"blaccel_9.xml\" ></p>\n    <b>Алгоритм: M' (R2 U' S' U2 S U' R2) M</b><br/><br/>\n\n    2.  <a href=\"rg2://ytplay?time=1:34&link=oe__ZpaAqSo\">ЖЕ</a><br/>\n    Делаем установочный ход <b>M'</b>, противоположные окошки, отменяем установочный ход <b>M</b>.\n    <p style=\"text-align:center\"><img src=\"blaccel_9_2.xml\" ></p>\n    <b>Алгоритм: M' (R2 U S' U2 S U R2) M</b><br/><br/>\n\n    3.  <a href=\"rg2://ytplay?time=3:25&link=oe__ZpaAqSo\">ЛИ</a><br/>\n    Делаем установочный ход <b>M</b>, смежные окошки, отменяем установочный ход <b>M'</b>.\n    <p style=\"text-align:center\"><img src=\"blaccel_9_3.xml\" ></p>\n    <b>Алгоритм: M (R2 U' S' U2 S U' R2) M'</b><br/><br/>\n\n    4.  <a href=\"rg2://ytplay?time=3:49&link=oe__ZpaAqSo\">ИЛ</a><br/>\n    Делаем установочный ход <b>M</b>, противоположные окошки, отменяем установочный ход <b>M'</b>.\n    <p style=\"text-align:center\"><img src=\"blaccel_9_4.xml\" ></p>\n    <b>Алгоритм: M (R2 U S' U2 S U R2) M'</b><br/><br/>\n\n    "
  },
  {
   "offset": 1821816,
@@ -140398,14 +139606,6 @@
   "length": 37,
   "encoding": "latin1",
   "text": "ext.dart.io.httpEnableTimelineLogging"
- },
- {
-  "offset": 1853242,
-  "data_offset": 1853243,
-  "end": 1853263,
-  "length": 10,
-  "encoding": "utf16le",
-  "text": "N12 Азбука"
  },
  {
   "offset": 1853263,
@@ -143408,14 +142608,6 @@
   "text": "get:silent"
  },
  {
-  "offset": 1891267,
-  "data_offset": 1891268,
-  "end": 1891312,
-  "length": 22,
-  "encoding": "utf16le",
-  "text": "N2 Начальное положение"
- },
- {
   "offset": 1891312,
   "data_offset": 1891313,
   "end": 1891324,
@@ -144550,14 +143742,6 @@
   "length": 4,
   "encoding": "latin1",
   "text": "More"
- },
- {
-  "offset": 1895293,
-  "data_offset": 1895294,
-  "end": 1895303,
-  "length": 9,
-  "encoding": "latin1",
-  "text": "blaccel_1"
  },
  {
   "offset": 1895303,
@@ -146656,14 +145840,6 @@
   "text": "an address without a wildcard must contain exactly 8 parts"
  },
  {
-  "offset": 1919216,
-  "data_offset": 1919218,
-  "end": 1919862,
-  "length": 322,
-  "encoding": "utf16le",
-  "text": "        Пробуем собрать кубик, пока с открытыми глазами.<br/>\n        <b>Скрамбл в видео: F2 U2 R L2 B2 D F D2 R2 U R2 L2 R' U R B D'</b><br/>\n        Посмотреть как должен выглядеть куб после скрамбла, можно в\n        <a href=\"rg2://scrmbl?scram=F2_U2_R_L2_B2_D_F_D2_R2_U_R2_L2_R'_U_R_B_D'\">генераторе скрамблов.</a>\n    "
- },
- {
   "offset": 1919862,
   "data_offset": 1919863,
   "end": 1919926,
@@ -146886,14 +146062,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": ", foreground: "
- },
- {
-  "offset": 1943754,
-  "data_offset": 1943755,
-  "end": 1943765,
-  "length": 10,
-  "encoding": "latin1",
-  "text": "blaccel_12"
  },
  {
   "offset": 1943765,
@@ -149456,14 +148624,6 @@
   "text": "init:_stderr@14069316"
  },
  {
-  "offset": 1973311,
-  "data_offset": 1973312,
-  "end": 1973323,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "2kiRWJdcMkU"
- },
- {
   "offset": 1973323,
   "data_offset": 1973325,
   "end": 1973410,
@@ -149856,14 +149016,6 @@
   "text": "__InternalLinkedHashMap&_HashVMBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin@3220832."
  },
  {
-  "offset": 1974586,
-  "data_offset": 1974587,
-  "end": 1974595,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_19"
- },
- {
   "offset": 1974595,
   "data_offset": 1974596,
   "end": 1974607,
@@ -150014,14 +149166,6 @@
   "length": 33,
   "encoding": "latin1",
   "text": "expected-closing-tag-but-got-char"
- },
- {
-  "offset": 1974981,
-  "data_offset": 1974983,
-  "end": 1975567,
-  "length": 292,
-  "encoding": "utf16le",
-  "text": "        <p>Где находится буфер и корзина для углов. Основной алгоритм для постановки на место углов - Австралия.</p>\n        Фингертрикс: <a href=\"rg2://ytplay?time=4:07&link=artmFaxjaC0\">на видео 4:07</a> <br/>\n        <b>Алгоритм: (F R) (U' R' U' R U R' F') (R U R' U') (R' F R F')</b>\n    "
  },
  {
   "offset": 1975567,
@@ -151208,14 +150352,6 @@
   "text": "get:physicalX"
  },
  {
-  "offset": 2001075,
-  "data_offset": 2001077,
-  "end": 2001617,
-  "length": 270,
-  "encoding": "utf16le",
-  "text": "        Еще более сложная ситуация, когда буфер не встает на свое место и после первой переплавки. <br/>\n        <b>Скрамбл: <a href=\"rg2://scrmbl?scram=R_D2_U_F2_R'_F'_U2_R_D_R2_B\">R D2 U F2 R' F' U2 R D R2 B</a></b><br/>\n        Фраза: ХЁ ВаГон МАма ПыШка СЯ ЮК Р\n    "
- },
- {
   "offset": 2001690,
   "data_offset": 2001691,
   "end": 2001703,
@@ -152320,14 +151456,6 @@
   "text": "RenderUiKitView"
  },
  {
-  "offset": 2026793,
-  "data_offset": 2026795,
-  "end": 2034755,
-  "length": 3980,
-  "encoding": "utf16le",
-  "text": "            <p>Левые углы не на своем месте рассмотрели, переходим к  <a href=\"rg2://ytplay?time=2:29&link=YoMKHwOr48E\">правым.</a>\n            И поскольку буфер у нас слева, то перевернутых правых углов может быть четыре, умножаем на два\n            варианта каждого угла, получается 8 ситуаций.</p>\n\n         1.  <a href=\"rg2://ytplay?time=1:29&link=rhV9ZA_mJ9I\"><b>В</b>ь<b>Ё</b>т</a><br/>\n            Все очень просто, сначала возвращением из Лондона переводим угол налево, делаем\n            Гопника (сначала антипиф-пафы) и уезжаем в Лондон.\n         <p style=\"text-align:center\"><img src=\"blaccel_5.xml\" ></p>\n         <b>Алгоритм: F' (U R U' R')(U R U' R') L' (R U R' U')(R U R' U') L F</b><br/><br/>\n\n         2.  <a href=\"rg2://ytplay?time=3:02&link=rhV9ZA_mJ9I\"><b>В</b>а<b>Ф</b>ля</a><br/>\n            И снова переводим угол в левую часть (из Лондона), делаем ГЕя (сначала пиф-пафы), уезжаем в Лондон.\n         <p style=\"text-align:center\"><img src=\"blaccel_5_2.xml\" ></p>\n         <b>Алгоритм: F' (R U R' U')(R U R' U') L' (U R U' R')(U R U' R') L F</b><br/><br/>\n\n         3.  <a href=\"rg2://ytplay?time=5:08&link=rhV9ZA_mJ9I\"><b>ЮХ</b></a><br/>\n            Первым ходом конечно же переносим угол в левый слой, удобнее всего это сделать через D'.\n            Делаем ЯЗя (сначала антипиф-пафы) и возвращаем угол на место ходом D.\n         <p style=\"text-align:center\"><img src=\"blaccel_5_3.xml\" ></p>\n         <b>Алгоритм: D' (U R U' R')(U R U' R') L2 (R U R' U')(R U R' U') L2 D</b><br/><br/>\n\n         4. <b>ЮЖный</b><br/>\n            И снова первым ходом переносим угол в левый слой (через D'). Делаем ЯРика (сначала пиф-пафы) и возвращаем\n            угол на место ходом D.\n         <p style=\"text-align:center\"><img src=\"blaccel_5_4.xml\" ></p>\n         <b>Алгоритм: D' (R U R' U')(R U R' U') L2 (U R U' R')(U R U' R') L2 D</b><br/><br/>\n\n         5.  <a href=\"rg2://ytplay?time=6:48&link=rhV9ZA_mJ9I\"><b>ЭЦ</b></a><br/>\n           Данный угол переводим на левую сторону через кручение нижней грани, ход D. В данном случае\n           сначала делаем два пиф-пафа, ставим в буфер угол, два антипиф-пафа, возвращаем угол на место.\n         <p style=\"text-align:center\"><img src=\"blaccel_5_5.xml\" ></p>\n         <b>Алгоритм: D (R U R' U')(R U R' U') L (U R U' R')(U R U' R') L' D'</b><br/><br/>\n\n         6. <b>ЭЛ</b><br/>\n           Опять же начинаем с D. Два антипиф-пафа. Угол в буфер. Два пиф-пафа. Левую грань назад и на\n           правую сторону.\n         <p style=\"text-align:center\"><img src=\"blaccel_5_6.xml\" ></p>\n         <b>Алгоритм: D (U R U' R')(U R U' R') L (R U R' U')(R U R' U') L' D'</b><br/><br/>\n\n         <p>Чтобы не путаться какой алгоритм пиф-паф или антипиф-паф делать первым, можно воспользоваться\n         Максимкиной  <a href=\"rg2://ytplay?time=7:55&link=rhV9ZA_mJ9I\">системой запоминания.</a>\n         И применение данной системы  <a href=\"rg2://ytplay?time=10:20&link=rhV9ZA_mJ9I\">на примере.</a></p>\n\n         А теперь вернемся к бело-сине-красному углу. Который можно загонять налево двумя установочными\n         ходами (R' F' или R D) и тогда система распознавания пиф-паф/антипиф-паф работает. Или поступить\n         проще - выполнить перехват y'. И тогда все наоборот (т.к. мы поменяли буфер и угол). Т.е.<br/><br/>\n\n         7.  <a href=\"rg2://ytplay?time=12:55&link=rhV9ZA_mJ9I\"><b>БУ</b>ква</a><br/>\n         Делаем перехват <b>y'</b>. Теперь 2 пиф-пафа, установочный ход, 2 антипиф-пафа, отмена установочного\n         хода и обратный перехват <b>y</b>.\n         <p style=\"text-align:center\"><img src=\"blaccel_5_7.xml\" ></p>\n         <b>Алгоритм: y' (R U R' U')(R U R' U') L' (U R U' R')(U R U' R') L y</b><br/><br/>\n\n         8. <b>Б</b>ы<b>К</b><br/>\n         Перехват y'. 2 антипиф-пафа, установочный ход, 2 пиф-пафа, отмена установочного хода и обратный перехват.\n         <p style=\"text-align:center\"><img src=\"blaccel_5_8.xml\" ></p>\n         <b>Алгоритм: y' (U R U' R')(U R U' R') L' (R U R' U')(R U R' U') L y</b><br/>\n    "
- },
- {
   "offset": 2034755,
   "data_offset": 2034756,
   "end": 2034778,
@@ -152606,14 +151734,6 @@
   "length": 36,
   "encoding": "latin1",
   "text": "init:_thresholdCenterTween@387063916"
- },
- {
-  "offset": 2035611,
-  "data_offset": 2035613,
-  "end": 2036073,
-  "length": 230,
-  "encoding": "utf16le",
-  "text": "        Как создаются последовательности элементов, которые оказываются в буфере.<br/>\n        <b>Скармбл в видео: <a href=\"rg2://scrmbl?scram=U2_F2_L'_D2_R_U_F'_L2_B2_R_L2_B2_U_R\">U2 F2 L' D2 R U F' L2 B2 R L2 B2 U R</a></b>\n    "
  },
  {
   "offset": 2036073,
@@ -153086,14 +152206,6 @@
   "length": 13,
   "encoding": "latin1",
   "text": "insertComment"
- },
- {
-  "offset": 2045936,
-  "data_offset": 2045938,
-  "end": 2046106,
-  "length": 84,
-  "encoding": "utf16le",
-  "text": "        Установочные ходы для углов оранжевой, красной, желтой и белой стороны.\n    "
  },
  {
   "offset": 2046106,
@@ -155496,14 +154608,6 @@
   "text": "lharu;"
  },
  {
-  "offset": 2062019,
-  "data_offset": 2062021,
-  "end": 2062281,
-  "length": 130,
-  "encoding": "utf16le",
-  "text": "        Азбука - система запоминания цепочек.\n        <p style=\"text-align:center\"><img src=\"blind_12_1.xml\" width=\"80%\"></p>\n    "
- },
- {
   "offset": 2062281,
   "data_offset": 2062282,
   "end": 2062336,
@@ -156254,14 +155358,6 @@
   "length": 22,
   "encoding": "latin1",
   "text": "set:defaultOpaqueRoute"
- },
- {
-  "offset": 2064342,
-  "data_offset": 2064343,
-  "end": 2064354,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "qVIFq15A6DE"
  },
  {
   "offset": 2064354,
@@ -157102,14 +156198,6 @@
   "length": 23,
   "encoding": "latin1",
   "text": "TimerController onReady"
- },
- {
-  "offset": 2069025,
-  "data_offset": 2069026,
-  "end": 2069033,
-  "length": 7,
-  "encoding": "latin1",
-  "text": "blind_2"
  },
  {
   "offset": 2069033,
@@ -159136,14 +158224,6 @@
   "text": "set:currentPageNumber"
  },
  {
-  "offset": 2102490,
-  "data_offset": 2102491,
-  "end": 2102515,
-  "length": 12,
-  "encoding": "utf16le",
-  "text": "Ускорение №9"
- },
- {
   "offset": 2102515,
   "data_offset": 2102516,
   "end": 2102534,
@@ -161064,14 +160144,6 @@
   "text": "get:resetMainSettings"
  },
  {
-  "offset": 2128356,
-  "data_offset": 2128357,
-  "end": 2128365,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_22"
- },
- {
   "offset": 2128365,
   "data_offset": 2128366,
   "end": 2128371,
@@ -162166,14 +161238,6 @@
   "length": 20,
   "encoding": "latin1",
   "text": "set:_count@284329750"
- },
- {
-  "offset": 2142885,
-  "data_offset": 2142886,
-  "end": 2142895,
-  "length": 9,
-  "encoding": "latin1",
-  "text": "blaccel_6"
  },
  {
   "offset": 2142895,
@@ -164320,14 +163384,6 @@
   "text": "Laplacetrf;"
  },
  {
-  "offset": 2187397,
-  "data_offset": 2187398,
-  "end": 2187409,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "D6_k4MT6Rpk"
- },
- {
   "offset": 2187409,
   "data_offset": 2187410,
   "end": 2187450,
@@ -165368,14 +164424,6 @@
   "text": "ResultVariants."
  },
  {
-  "offset": 2202022,
-  "data_offset": 2202023,
-  "end": 2202031,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_13"
- },
- {
   "offset": 2202031,
   "data_offset": 2202032,
   "end": 2202034,
@@ -165672,14 +164720,6 @@
   "text": "Exists;"
  },
  {
-  "offset": 2202701,
-  "data_offset": 2202702,
-  "end": 2202713,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "F42YJAq2cmA"
- },
- {
   "offset": 2202713,
   "data_offset": 2202714,
   "end": 2202728,
@@ -165894,14 +164934,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "processStopped"
- },
- {
-  "offset": 2203214,
-  "data_offset": 2203215,
-  "end": 2203226,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "CiDALMqmlxo"
  },
  {
   "offset": 2203226,
@@ -166238,14 +165270,6 @@
   "length": 23,
   "encoding": "latin1",
   "text": "SemanticsUpdateBuilder."
- },
- {
-  "offset": 2204209,
-  "data_offset": 2204210,
-  "end": 2204218,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_25"
  },
  {
   "offset": 2204218,
@@ -168206,14 +167230,6 @@
   "length": 9,
   "encoding": "latin1",
   "text": "Tolerance"
- },
- {
-  "offset": 2232443,
-  "data_offset": 2232444,
-  "end": 2232486,
-  "length": 21,
-  "encoding": "utf16le",
-  "text": "N15 Переплавка буфера"
  },
  {
   "offset": 2232486,
@@ -170190,14 +169206,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "Њ"
- },
- {
-  "offset": 2238831,
-  "data_offset": 2238833,
-  "end": 2239109,
-  "length": 138,
-  "encoding": "utf16le",
-  "text": "        Что делать с перевернутыми углами, которые стоят на своем месте. <br/>\n        <b>Скрамбл: R2 U2 D' B2 F L2 U' R F2 B2 D2</b>\n    "
  },
  {
   "offset": 2239109,
@@ -172744,14 +171752,6 @@
   "text": "_moveBw@1388162165"
  },
  {
-  "offset": 2279757,
-  "data_offset": 2279758,
-  "end": 2279780,
-  "length": 11,
-  "encoding": "utf16le",
-  "text": "N19 Экватор"
- },
- {
   "offset": 2279780,
   "data_offset": 2279781,
   "end": 2279813,
@@ -174070,14 +173070,6 @@
   "length": 31,
   "encoding": "latin1",
   "text": "init:_sqlite3_errstr@1504451396"
- },
- {
-  "offset": 2295003,
-  "data_offset": 2295004,
-  "end": 2295044,
-  "length": 20,
-  "encoding": "utf16le",
-  "text": "N20 Примеры Экватора"
  },
  {
   "offset": 2295044,
@@ -175438,14 +174430,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "stroke-opacity"
- },
- {
-  "offset": 2312231,
-  "data_offset": 2312232,
-  "end": 2312243,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "pT72Wh8VZT4"
  },
  {
   "offset": 2312243,
@@ -177200,14 +176184,6 @@
   "text": "__WidgetsAppState&State&WidgetsBindingObserver@652236006"
  },
  {
-  "offset": 2348185,
-  "data_offset": 2348186,
-  "end": 2348195,
-  "length": 9,
-  "encoding": "latin1",
-  "text": "blaccel_9"
- },
- {
   "offset": 2348195,
   "data_offset": 2348196,
   "end": 2348233,
@@ -177862,14 +176838,6 @@
   "length": 32,
   "encoding": "latin1",
   "text": "get:_initialPageOffset@722030489"
- },
- {
-  "offset": 2353956,
-  "data_offset": 2353957,
-  "end": 2353997,
-  "length": 20,
-  "encoding": "utf16le",
-  "text": "N13 Тренируем азбуку"
  },
  {
   "offset": 2353997,
@@ -178806,14 +177774,6 @@
   "length": 10,
   "encoding": "latin1",
   "text": "resolveUri"
- },
- {
-  "offset": 2363725,
-  "data_offset": 2363726,
-  "end": 2363750,
-  "length": 12,
-  "encoding": "utf16le",
-  "text": "Ускорение №4"
  },
  {
   "offset": 2363750,
@@ -181704,14 +180664,6 @@
   "text": "_children@102042623"
  },
  {
-  "offset": 2413395,
-  "data_offset": 2413396,
-  "end": 2413476,
-  "length": 40,
-  "encoding": "utf16le",
-  "text": "N9 Установочные ходы для ребер (часть 1)"
- },
- {
   "offset": 2413476,
   "data_offset": 2413477,
   "end": 2413488,
@@ -182656,14 +181608,6 @@
   "text": "_checkDown@104099969"
  },
  {
-  "offset": 2416528,
-  "data_offset": 2416530,
-  "end": 2417134,
-  "length": 302,
-  "encoding": "utf16le",
-  "text": "        Еще один очень нужный алгоритм для сборки ребер - <b>Юг</b>.\n        <p style=\"text-align:center\"><img src=\"blind_7_1.xml\" ></p>\n        Фингертрикс: <a href=\"rg2://ytplay?time=2:36&link=rzGqTZKG74o\">на видео 2:36</a> <br/>\n        <b>Алгоритм: (R U R' F') (R U R' U' R' F R2 U' R' U')</b>\n    "
- },
- {
   "offset": 2417134,
   "data_offset": 2417135,
   "end": 2417153,
@@ -182982,14 +181926,6 @@
   "length": 28,
   "encoding": "latin1",
   "text": "get:_handleDragEnd@659019050"
- },
- {
-  "offset": 2426613,
-  "data_offset": 2426615,
-  "end": 2429247,
-  "length": 1316,
-  "encoding": "utf16le",
-  "text": "    <p>Еще 4 случая, которые решаются алгоритмами из Ускорения 10.</p>\n    1.  <a href=\"rg2://ytplay?time=1:21&link=qVIFq15A6DE\">ЮВ</a><br/>\n    Делаем установочный ход <b>M'</b>, второй алгоритм из Ускорения 10, отменяем установочный ход <b>M</b>.\n    <p style=\"text-align:center\"><img src=\"blaccel_11.xml\" ></p>\n    <b>Алгоритм: M' (y (M U M') U2 (M U M') y') M</b><br/><br/>\n    2.  <a href=\"rg2://ytplay?time=2:22&link=qVIFq15A6DE\">ВьЮга</a><br/>\n    Делаем установочный ход <b>M'</b>, первый алгоритм из Ускорения 10, отменяем установочный ход <b>M</b>.\n    <p style=\"text-align:center\"><img src=\"blaccel_11_2.xml\" ></p>\n    <b>Алгоритм: M' (y (M U' M') U2 (M U' M') y') M</b><br/><br/>\n    3.  <a href=\"rg2://ytplay?time=3:36&link=qVIFq15A6DE\">ША</a><br/>\n    Делаем установочный ход <b>M</b>, первый алгоритм из Ускорения 10, отменяем установочный ход <b>M'</b>.\n    <p style=\"text-align:center\"><img src=\"blaccel_11_3.xml\" ></p>\n    <b>Алгоритм: M (y (M U' M') U2 (M U' M') y') M'</b><br/><br/>\n    4.  <a href=\"rg2://ytplay?time=4:55&link=qVIFq15A6DE\">АШ</a><br/>\n    Делаем установочный ход <b>M</b>, второй алгоритм из Ускорения 10, отменяем установочный ход <b>M'</b>.\n    <p style=\"text-align:center\"><img src=\"blaccel_11_4.xml\" ></p>\n    <b>Алгоритм: M (y (M U M') U2 (M U M') y') M'</b><br/><br/>\n    "
  },
  {
   "offset": 2429247,
@@ -185432,14 +184368,6 @@
   "text": "removeObserver"
  },
  {
-  "offset": 2460286,
-  "data_offset": 2460287,
-  "end": 2460298,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "YhwiRpWWyYQ"
- },
- {
   "offset": 2460298,
   "data_offset": 2460299,
   "end": 2460345,
@@ -187616,14 +186544,6 @@
   "text": "(baseOffset: "
  },
  {
-  "offset": 2484862,
-  "data_offset": 2484863,
-  "end": 2484874,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "artmFaxjaC0"
- },
- {
   "offset": 2484911,
   "data_offset": 2484912,
   "end": 2484922,
@@ -189440,14 +188360,6 @@
   "text": "Uacute"
  },
  {
-  "offset": 2498102,
-  "data_offset": 2498103,
-  "end": 2498114,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "TJKqLhg9Q7c"
- },
- {
   "offset": 2498114,
   "data_offset": 2498115,
   "end": 2498121,
@@ -190128,14 +189040,6 @@
   "text": "HangulMode"
  },
  {
-  "offset": 2499832,
-  "data_offset": 2499833,
-  "end": 2499841,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_11"
- },
- {
   "offset": 2499841,
   "data_offset": 2499842,
   "end": 2499883,
@@ -190368,14 +189272,6 @@
   "text": "_debugPrintBuffer@297110992"
  },
  {
-  "offset": 2500469,
-  "data_offset": 2500470,
-  "end": 2500524,
-  "length": 27,
-  "encoding": "utf16le",
-  "text": "N26 Переплавка буфера углов"
- },
- {
   "offset": 2500524,
   "data_offset": 2500525,
   "end": 2500541,
@@ -190430,14 +189326,6 @@
   "length": 6,
   "encoding": "latin1",
   "text": "Iogon;"
- },
- {
-  "offset": 2500606,
-  "data_offset": 2500607,
-  "end": 2500633,
-  "length": 13,
-  "encoding": "utf16le",
-  "text": "N21 Австралия"
  },
  {
   "offset": 2500633,
@@ -192112,14 +191000,6 @@
   "text": "A more efficient solution is to split your build function into several widgets. This introduces a new context from which you can obtain the Scaffold. In this solution, you would have an outer widget that creates the Scaffold populated by instances of your new inner widgets, and then in these inner widgets you would use Scaffold.of().\nA less elegant but more expedient solution is assign a GlobalKey to the Scaffold, then use the key.currentState property to obtain the ScaffoldState rather than using the Scaffold.of() function."
  },
  {
-  "offset": 2528707,
-  "data_offset": 2528708,
-  "end": 2528719,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "oe__ZpaAqSo"
- },
- {
   "offset": 2528719,
   "data_offset": 2528720,
   "end": 2528727,
@@ -192734,14 +191614,6 @@
   "length": 17,
   "encoding": "latin1",
   "text": "set:textSelection"
- },
- {
-  "offset": 2530574,
-  "data_offset": 2530575,
-  "end": 2530599,
-  "length": 12,
-  "encoding": "utf16le",
-  "text": "Ускорение №1"
  },
  {
   "offset": 2530599,
@@ -193998,14 +192870,6 @@
   "length": 20,
   "encoding": "latin1",
   "text": "ignoreEndTagColgroup"
- },
- {
-  "offset": 2543249,
-  "data_offset": 2543250,
-  "end": 2543258,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_21"
  },
  {
   "offset": 2543258,
@@ -196096,14 +194960,6 @@
   "text": "BorderRadius.circular"
  },
  {
-  "offset": 2558696,
-  "data_offset": 2558697,
-  "end": 2558708,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "sWlREfNebUI"
- },
- {
   "offset": 2558708,
   "data_offset": 2558709,
   "end": 2558731,
@@ -197376,14 +196232,6 @@
   "text": "ansix341986"
  },
  {
-  "offset": 2587873,
-  "data_offset": 2587874,
-  "end": 2587885,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "EpVBcLyj0WQ"
- },
- {
   "offset": 2587885,
   "data_offset": 2587886,
   "end": 2587909,
@@ -198006,14 +196854,6 @@
   "length": 19,
   "encoding": "latin1",
   "text": "floatingCursorPaint"
- },
- {
-  "offset": 2591227,
-  "data_offset": 2591228,
-  "end": 2591260,
-  "length": 32,
-  "encoding": "latin1",
-  "text": "assets/images/main3x3/main_5.png"
  },
  {
   "offset": 2591260,
@@ -201144,14 +199984,6 @@
   "text": "_addRRect@16065589"
  },
  {
-  "offset": 2638029,
-  "data_offset": 2638030,
-  "end": 2638038,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_17"
- },
- {
   "offset": 2638038,
   "data_offset": 2638039,
   "end": 2638061,
@@ -201190,14 +200022,6 @@
   "length": 47,
   "encoding": "latin1",
   "text": "package:flutter/src/dart_plugin_registrant.dart"
- },
- {
-  "offset": 2638186,
-  "data_offset": 2638187,
-  "end": 2638194,
-  "length": 7,
-  "encoding": "latin1",
-  "text": "blind_5"
  },
  {
   "offset": 2638194,
@@ -205528,14 +204352,6 @@
   "text": "_ExpandedTextBoundary@668183791"
  },
  {
-  "offset": 2686672,
-  "data_offset": 2686673,
-  "end": 2686678,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "blind"
- },
- {
   "offset": 2686678,
   "data_offset": 2686679,
   "end": 2686726,
@@ -208640,14 +207456,6 @@
   "text": "NoSuchMethodError_existingMethodSignature"
  },
  {
-  "offset": 2719809,
-  "data_offset": 2719811,
-  "end": 2720387,
-  "length": 288,
-  "encoding": "utf16le",
-  "text": "        Что делать, если буфер встал на свое место раньше времени. <br/>\n        <b>Скрамбл: R2 U' F D2 L B2 F2 R' U F D2 R2</b><br/><br/>\n        З.Ы. Надеюсь вы помните, что есть <a href=\"rg2://scrmbl?scram=R2_U'_F_D2_L_B2_F2_R'_U_F_D2_R2\">генератор скрамблов</a> (см.Часть N15) :)\n    "
- },
- {
   "offset": 2720387,
   "data_offset": 2720388,
   "end": 2720432,
@@ -208998,14 +207806,6 @@
   "length": 53,
   "encoding": "latin1",
   "text": "package:petitparser/src/matcher/matches_skipping.dart"
- },
- {
-  "offset": 2737080,
-  "data_offset": 2737081,
-  "end": 2737092,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "t8dHDN06q-s"
  },
  {
   "offset": 2737092,
@@ -212398,14 +211198,6 @@
   "length": 7,
   "encoding": "latin1",
   "text": "Message"
- },
- {
-  "offset": 2757218,
-  "data_offset": 2757219,
-  "end": 2757226,
-  "length": 7,
-  "encoding": "latin1",
-  "text": "blind_9"
  },
  {
   "offset": 2757226,
@@ -216608,14 +215400,6 @@
   "text": "_toWindowsFilePath@0150898"
  },
  {
-  "offset": 2795066,
-  "data_offset": 2795067,
-  "end": 2795075,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "blind_27"
- },
- {
   "offset": 2795075,
   "data_offset": 2795076,
   "end": 2795089,
@@ -218230,14 +217014,6 @@
   "length": 6,
   "encoding": "latin1",
   "text": "nsubE;"
- },
- {
-  "offset": 2809440,
-  "data_offset": 2809441,
-  "end": 2809515,
-  "length": 37,
-  "encoding": "utf16le",
-  "text": "N27 Перевернутый угол и угол на месте"
  },
  {
   "offset": 2809515,
@@ -219894,14 +218670,6 @@
   "length": 7,
   "encoding": "latin1",
   "text": "cubicTo"
- },
- {
-  "offset": 2835346,
-  "data_offset": 2835347,
-  "end": 2835358,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "UyovfS_8kT0"
  },
  {
   "offset": 2835358,
@@ -223720,14 +222488,6 @@
   "text": "get:userScrollDirection"
  },
  {
-  "offset": 2873193,
-  "data_offset": 2873194,
-  "end": 2873205,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "HBJ5LLUHW5A"
- },
- {
   "offset": 2873205,
   "data_offset": 2873206,
   "end": 2873247,
@@ -224448,14 +223208,6 @@
   "text": "The element being rebuilt at the time was index "
  },
  {
-  "offset": 2879507,
-  "data_offset": 2879508,
-  "end": 2879532,
-  "length": 12,
-  "encoding": "utf16le",
-  "text": "Ускорение №7"
- },
- {
   "offset": 2879532,
   "data_offset": 2879533,
   "end": 2879553,
@@ -224984,14 +223736,6 @@
   "text": "plugins.flutter.io/connectivity_status"
  },
  {
-  "offset": 2886158,
-  "data_offset": 2886159,
-  "end": 2886170,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "YoMKHwOr48E"
- },
- {
   "offset": 2886170,
   "data_offset": 2886171,
   "end": 2886181,
@@ -225206,14 +223950,6 @@
   "length": 12,
   "encoding": "latin1",
   "text": "v5x5_begin_1"
- },
- {
-  "offset": 2886654,
-  "data_offset": 2886655,
-  "end": 2886664,
-  "length": 9,
-  "encoding": "latin1",
-  "text": "blaccel_4"
  },
  {
   "offset": 2886664,

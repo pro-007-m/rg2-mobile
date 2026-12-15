@@ -8,7 +8,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.8.0';
+  const APP_VERSION='1.9.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -159,7 +159,7 @@
       const item={...entry,id:String(entry.id ?? `extra-${index}`),index:entry.index ?? index,kind:entry.kind || 'article',phaseId:entry.phaseId || '__EXTRAS__',title:entry.title || `Материал ${index+1}`};
       extraItems.push(item);if(!items.has(item.id))items.set(item.id,item);
     });
-    searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)).map(item=>({item,title:norm(item.title),text:plain(item.html),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О программе и авторах'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
+    searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)).map(item=>({item,title:norm(item.title),text:plain(item.summary||item.html),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О программе и авторах'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
     searchIndex.forEach(entry=>{entry.normalizedText=norm(entry.text);});
   }
   function phaseTrail(phaseId) {
@@ -272,9 +272,21 @@
   }
   function collectionFooter() {return `<div class="collection-footer"><span class="footer-text">${icon('book')} TwistForge · Библиотека алгоритмов</span><span class="footer-mark">learn. solve. repeat.</span></div>`;}
   function phaseName(phase) {return phases.get(phase.id)?.title || phaseTrail(phase.id).slice(-1)[0]?.title || phase.id;}
+  function renderBlindCourse(item){
+    const host=document.createElement('section'),controller=new AbortController();
+    const {signal}=controller;
+    toolDisposer=()=>controller.abort();
+    $('#content').replaceChildren(host);
+    host.textContent='Открываю курс…';
+    import('./blind/course.mjs').then(module=>{
+      if(!signal.aborted&&host.isConnected)
+        return module.mountCourse(host,{signal,azbuka:trainerData?.azbuka,icon,esc,toast,copy:copyText,openItem,navigate,favorites,id:item?.index});
+    }).catch(error=>{if(!signal.aborted)host.textContent='Не удалось открыть курс. '+error.message;});
+  }
   function renderPhase() {
     const phase=phases.get(route.id);if(!phase){renderMissing();return;}
     const title=phaseName(phase);setBreadcrumbs(phaseTrail(phase.id));
+    if(phase.id==='BLIND')return renderBlindCourse();
     if(phase.id==='G2F' && window.TwistForgeCourse){
       $('#content').innerHTML=window.TwistForgeCourse.render({esc,icon,favorites});
       return;
@@ -440,6 +452,7 @@
   function renderArticle() {
     const item=items.get(route.id);if(!item){renderMissing();return;}
     const trail=isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.title}]);
+    if(item.phaseId==='BLIND')return renderBlindCourse(item);
     const backRoute=isAboutItem(item)?{type:'settings'}:item.phaseId==='__EXTRAS__'?{type:'extras'}:{type:'phase',id:item.phaseId};
     const saved=favorites.has(item.id),video=videoLink(item);
     $('#content').innerHTML=`<div class="article-layout"><button class="back-link" data-route="${esc(JSON.stringify(backRoute))}">${icon('back')} ${esc(trail.slice(-1)[0]?.title || 'К разделу')}</button><header class="page-heading article-heading"><div><div class="eyebrow">${esc(trail.slice(-1)[0]?.title || 'Обучалка')}</div><h1 class="page-title">${esc(item.title)}</h1></div><div class="article-actions"><div class="page-size-controls" aria-label="Размер текста"><button class="icon-button" data-reader="small" title="Мелкий текст" aria-label="Мелкий текст">A−</button><button class="icon-button" data-reader="normal" title="Обычный текст" aria-label="Обычный текст">A</button><button class="icon-button" data-reader="large" title="Крупный текст" aria-label="Крупный текст">A+</button></div><button class="action-button ${saved?'saved':''}" data-favorite="${esc(item.id)}" aria-pressed="${saved}">${icon(saved?'check':'star')}<span>${saved?'В избранном':'В избранное'}</span></button></div></header>${video?`<div class="article-video"><a class="action-button" href="${esc(video)}" target="_blank" rel="noopener noreferrer">${icon('play')} Открыть видеоурок ${icon('arrow')}</a></div>`:''}<article class="article-body reader-${esc(readerSize)}" id="article-body"></article><div id="article-pagination"></div><div class="article-source">${icon('book')} ${isAboutItem(item)?'Исходная библиотека · RG2 / RubicsGuide. Автор гайда TwistForge · Павел':'Материалы · RubicsGuide'}</div></div>`;
@@ -565,7 +578,7 @@
       toolDisposer=()=>{cancelled=true;dispose?.();};
       const initialScramble=route.scramble;
       import('./blind/tool.mjs').then(module=>{
-        if(!cancelled&&host.isConnected)dispose=module.mount(host,{trainerData,initialScramble,openItem,toast});
+        if(!cancelled&&host.isConnected)dispose=module.mount(host,{trainerData,initialScramble,openItem,toast,openCourse:()=>navigate({type:'phase',id:'BLIND'})});
       }).catch(error=>{
         if(!cancelled)host.textContent='Не удалось открыть блайнд: '+error.message;
       });

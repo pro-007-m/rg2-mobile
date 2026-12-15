@@ -2,8 +2,9 @@ import {applyAlg,applyMove,CORNER_FACELETS,EDGE_FACELETS,FACE_NAMES,SOLVED} from
 import {generateScrambleMoves} from '../solver/scramble.mjs';
 import {EQUATOR_WORD,solveBlind} from './core.mjs';
 import {getMnemonic,validateOverride} from './words.mjs';
+import {COURSE,DICT,SINGLE,blocks,makeStory,mnemonic,narrator,read,readCourseOverrides} from './memo.mjs';
 
-const WORDS_KEY='rg2.blind.words.v1';
+const WORDS_KEY=DICT;
 const TRAINING_KEY='rg2.blind.training.v1';
 const SCRAMBLE_KEY='rg2.blind.scramble.v1';
 const DICTIONARY_FORMAT='twistforge-blind-words';
@@ -67,7 +68,7 @@ function waitForFrame(duration,signal){
   });
 }
 
-export function mount(container,{trainerData,initialScramble,openItem,toast,createRenderer}={}){
+export function mount(container,{trainerData,initialScramble,openItem,openCourse,toast,createRenderer}={}){
   const document=container.ownerDocument;
  const window=document.defaultView;
   const stylesheet=document.querySelector('link[data-blind-style]');
@@ -171,8 +172,17 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
   const part=name=>root.querySelector(`[data-part="${name}"]`);
   const action=name=>root.querySelector(`[data-action="${name}"]`);
   const reduceMotion=()=>window?.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
+  const settings=read(window,COURSE).settings||{};
+  const singles=read(window,SINGLE);
+  const lifetime=new window.AbortController();
+  const {speak,stopSpeech}=narrator(window,settings,toast||setStatus,lifetime.signal);
+  if(openCourse)action('copy-scramble').after(button('Курс блайнда',{action:'course'}));
   let overrides=Object.create(null);
   try{overrides=readOverrides(readStorage(window,WORDS_KEY,{}));}catch{}
+  const imageFor=code=>mnemonic(code,overrides,singles);
+  const images=()=>blocks(result,settings.order,imageFor);
+  const reading=()=>settings.stories===true?makeStory(images()):images().join(', ');
+  const canRead=()=>tab==='images'&&fullAnswer()&&result.steps.length>0&&!field('training').checked;
   let result=null,stepIndex=-1,moveIndex=0,visible=0,tab='letters',selectedImage=null;
   let visualState=Uint8Array.from(SOLVED),renderer=null,showNet=true,disposed=false;
   let playback=null,playing=false,orientationPlaying=false;
@@ -272,8 +282,10 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
   function parseScramble(raw){
     const text=raw.trim();
     if(!text)return;
+    stopSpeech();
     try{
-      const complete=solveBlind(text,trainerData?.azbuka);
+      const azbuka=trainerData?.azbuka;
+      const complete=solveBlind(text,azbuka,{overrides:readCourseOverrides(window,azbuka)});
       stopPlayback();result=complete;moveIndex=0;selectedImage=null;revealedEmpty=false;
       field('scramble').value=complete.scramble.join(' ')||text;
       writeStorage(window,SCRAMBLE_KEY,field('scramble').value);
@@ -292,6 +304,7 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
   }
 
   function setTraining(){
+    stopSpeech();
     writeStorage(window,TRAINING_KEY,field('training').checked);
     if(!result)return;
     stopPlayback();moveIndex=0;selectedImage=null;revealedEmpty=false;
@@ -335,7 +348,10 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
     if(complete&&!result.steps.length){
       output.append(node('p','Куб уже собран. Ходы не нужны.','blind-solved'));return;
     }
-    for(const kind of ['edge','parity','corner']){
+    // The chosen mnemonic order never changes the order of physical moves.
+    const reverse=tab==='images'&&complete&&settings.order==='corners';
+    if(reverse)output.append(node('p','Запоминайте углы первыми. Выполняйте ходы с рёбер.','blind-memo-help'));
+    for(const kind of reverse?['corner','parity','edge']:['edge','parity','corner']){
       const indices=stepIndices(kind);
       if(kind==='parity'){
         if(indices.length){
@@ -363,22 +379,22 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
       }else{
         const options=node('div',undefined,'blind-pairs');
         for(const {members,pair} of groupSteps(indices,result.steps)){
-          if(tab==='images'&&complete&&pair.length===2){
+          if(tab==='images'&&complete){
             const word=getMnemonic(pair,overrides);
-            const entry=button(word?.word||pair,{image:pair,step:String(members[0])},'blind-word');
-            entry.title=word?.hint||'Показать пару';entry.setAttribute('aria-pressed',String(selectedImage?.index===members[0]));
+            const entry=button(imageFor(pair),{image:pair,step:String(members[0])},'blind-word');
+            entry.title=word?.hint||(pair.length===1?'Одиночная буква':'Показать пару');
+            entry.setAttribute('aria-pressed',String(selectedImage?.index===members[0]));
             options.append(entry);continue;
           }
           const group=node('span',undefined,'blind-pair');
           if(members.length===1&&complete)group.classList.add('blind-single');
-          for(const [offset,index] of members.entries()){
+          for(const index of members){
             const step=result.steps[index];
             const entry=button(step.letter,{step:String(index)},'blind-letter');
             const note=step.action==='break'?', переплавка буфера':'';
             entry.setAttribute('aria-label',`${step.letter}${note}`);
             entry.setAttribute('aria-pressed',String(stepIndex===index));
             if(step.action==='break'){entry.classList.add('blind-break');entry.title='Начало переплавки буфера';}
-            if(tab==='images'&&offset===0)entry.title='Одиночная буква';
             group.append(entry);
           }
           options.append(group);
@@ -386,6 +402,20 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
         block.append(options);
       }
       output.append(block);
+    }
+    if(canRead()){
+      if(settings.stories===true){
+        const story=node('section',undefined,'blind-image-detail');
+        story.dataset.part='story';
+        story.append(node('h3','История'),node('p',reading()));
+        output.append(story);
+      }
+      if(settings.voice===true){
+        const controls=node('div',undefined,'blind-actions');
+        controls.append(button(settings.stories===true?'Прочитать историю':'Прочитать образы',{action:'read-images'}),
+          button('Остановить чтение',{action:'stop-reading'}));
+        output.append(controls);
+      }
     }
     if(complete&&tab==='letters'&&result.steps.some(step=>step.action==='break')){
       part('memo-help').textContent='Точка над буквой отмечает начало переплавки буфера.';part('memo-help').hidden=false;
@@ -406,12 +436,12 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
     if(!step||!fullAnswer())return;
     if(selectedImage&&tab==='images'){
       const word=getMnemonic(selectedImage.pair,overrides);
-      if(word){
-        const image=node('section',undefined,'blind-image-detail');
-        image.append(node('strong',`${word.pair} — ${word.word}`));
-        if(word.hint)image.append(node('p',word.hint));
-        image.append(button('Заменить образ',{editPair:word.pair}));output.append(image);
-      }
+      const image=node('section',undefined,'blind-image-detail');
+      image.append(node('strong',`${selectedImage.pair} — ${imageFor(selectedImage.pair)}`));
+      if(word?.hint)image.append(node('p',word.hint));
+      if(word)image.append(button('Заменить образ',{editPair:word.pair}));
+      else image.append(node('p','Одиночная буква в конце блока. Образ можно изменить в словаре курса.'));
+      output.append(image);
     }
     const detail=node('section',undefined,'blind-shot');
     const heading=step.kind==='parity'?EQUATOR_WORD:`${TITLES[step.kind]} · ${step.letter}`;
@@ -563,11 +593,12 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
   }
 
   function answerText(){
+    if(tab==='images')return images().join(' · ');
     return ['edge','parity','corner'].flatMap(kind=>{
       const indices=stepIndices(kind);
       if(!indices.length)return [];
       if(kind==='parity')return [EQUATOR_WORD];
-      return groupSteps(indices,result.steps).map(({pair})=>tab==='images'&&pair.length===2?getMnemonic(pair,overrides)?.word||pair:pair);
+      return groupSteps(indices,result.steps).map(({pair})=>pair);
     }).join(' · ');
   }
 
@@ -580,6 +611,7 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
   }
 
   function storeOverrides(next){
+    stopSpeech();
     overrides=next;
     const saved=writeStorage(window,WORDS_KEY,overrides);
     renderResult();return saved;
@@ -640,7 +672,7 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
     if(!target||target.disabled)return;
     const data=target.dataset;
     if(data.tab&&TABS.includes(data.tab)){
-      tab=data.tab;selectedImage=null;renderResult();return;
+      stopSpeech();tab=data.tab;selectedImage=null;renderResult();return;
     }
     if(data.step!==undefined){
       const index=Number(data.step);
@@ -654,6 +686,9 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
     if(data.editPair){displayPair(data.editPair,true);return;}
     if(data.lesson){openItem?.(data.lesson);return;}
     switch(data.action){
+      case 'course':stopSpeech();openCourse?.();break;
+      case 'read-images':if(canRead()&&settings.voice===true)speak(reading());break;
+      case 'stop-reading':stopSpeech();break;
       case 'random':{
         try{parseScramble(generateScrambleMoves({previousMoves:result?.scramble}).join(' '));}
         catch(error){setStatus(error.message,true);}
@@ -679,6 +714,7 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
   });
 
   function pause(){
+    stopSpeech();
     if(!playback)return;
     stopPlayback();setVisual(stepState());renderPosition();
   }
@@ -692,7 +728,7 @@ export function mount(container,{trainerData,initialScramble,openItem,toast,crea
     debug(){return {result,stepIndex,moveIndex,visible,tab,playing,orientationPlaying,showNet,visualState:[...visualState],markers:currentMarkers(),overrides:{...overrides},renderer:renderer?.getVisualState?.()??null};},
   };
   return ()=>{
-    disposed=true;stopPlayback();document.defaultView?.removeEventListener('blur',pause);
+    disposed=true;lifetime.abort();stopPlayback();document.defaultView?.removeEventListener('blur',pause);
     document.defaultView?.removeEventListener('rg2:pause',pause);
     renderer?.dispose();delete container.blindTool;root.remove();
   };

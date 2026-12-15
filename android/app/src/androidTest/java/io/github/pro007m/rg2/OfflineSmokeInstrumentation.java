@@ -208,7 +208,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
                 if(c.phases.length!==(coll?62:pairs?61:60)||a.items.size!==(coll?642:pairs?602:560))throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const manifest=await fetch('original-assets-manifest.json').then(r=>{if(!r.ok)throw Error('manifest HTTP '+r.status);return r.json()});
-                if(manifest.length!==(c.course?1651:2063))throw Error('asset manifest count '+manifest.length);
+                if(manifest.length!==(c.course?1581:2063))throw Error('asset manifest count '+manifest.length);
                 const checked=[];
                 for(const i of [0,1,517,1031,1547,manifest.length-1]){
                   const asset=manifest[i],url=new URL('assets/'+asset.path,location.href),r=await fetch(url);
@@ -469,13 +469,47 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             check(/CFOP/i.test(menu[0].innerText)&&/Blind|вслепую|блайнд/i.test(menu[1].innerText),'3x3 titles');
             clean('MAIN3X3');
             click(menu[1]);phase('BLIND');
+            await wait(()=>visible(q('.bc-home')),'BLIND course');
             const blind=app.catalog.phases.find(p=>p.id==='BLIND');
+            // Report the catalog digest for diagnostics; test the course at its actual entry points.
             const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(blind)));
             const digest=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
-            // SHA-256 of JSON.stringify(BLIND) in the original 1.6.0 catalog, including article HTML.
-            check(digest==='2f46c992c48003b9ce3e6edaa0751f0cc786e855eee195b22315cedf1be316aa','BLIND content changed');
-            const entries=cards(blind.items.map(i=>i.id));
-            check(entries.every((b,i)=>b.querySelector('.menu-title').textContent===blind.items[i].title),'BLIND titles');
+            const chapters=all('.bc-home details.bc-chapter');
+            const entries=all('.bc-home details.bc-chapter [data-open-item]');
+            const syllabusOrder=[0,1,3,11,12,21,2,6,4,8,9,5,7,10,14,15,16,17,13,27,28,29,18,19,20,22,23,24,25,26,30,31,32,33,34,35,36,37,38];
+            check(chapters.length===10&&chapters.some(c=>c.open),'BLIND chapter list');
+            check(entries.length===39&&entries.every((el,i)=>el.dataset.openItem==='BLIND-'+syllabusOrder[i]&&app.items.has(el.dataset.openItem)),'BLIND lesson links');
+            const option=name=>q('input[data-opt="'+name+'"]');
+            const toggle=name=>{
+              const el=option(name),panel=el?.closest('details:not([open])');
+              if(panel)click(panel.querySelector('summary'));
+              click(visible(el)?el:el?.closest('label'));
+            };
+            const verifyOptions=(voice,stories)=>check(option('voice')?.checked===voice&&option('stories')?.checked===stories,'Independent voice and story settings');
+            const voice=option('voice').checked,stories=option('stories').checked;
+            try{
+              toggle('voice');verifyOptions(!voice,stories);
+              toggle('stories');verifyOptions(!voice,!stories);
+              toggle('voice');verifyOptions(voice,!stories);
+            }finally{
+              if(option('stories').checked!==stories)toggle('stories');
+              if(option('voice').checked!==voice)toggle('voice');
+            }
+            verifyOptions(voice,stories);layout('BLIND');
+            if(!chapters[0].open)click(chapters[0].querySelector('summary'));
+            click(q('.bc-chapter [data-open-item="BLIND-0"]'));
+            await wait(()=>route('item','BLIND-0')&&visible(q('.bc-lesson .bc-stage')),'BLIND introductory player');
+            layout('BLIND-0');await back('BLIND');
+            await wait(()=>visible(q('.bc-home')),'return to BLIND course');
+            const chain=q('.bc-chapter [data-open-item="BLIND-10"]');
+            const chapter=chain.closest('details');
+            if(!chapter.open)click(chapter.querySelector('summary'));
+            click(chain);
+            await wait(()=>route('item','BLIND-10')&&visible(q('.bch-root [data-do=start]')),'BLIND chain practice');
+            click(q('.bch-root [data-do=start]'));
+            await wait(()=>visible(q('.bch-root [name=edgesText]'))&&visible(q('.bch-root [name=cornersText]')),'BLIND chain fields');
+            layout('BLIND-10');click(q('.bch-root [data-do=stop]'));await back('BLIND');
+            await wait(()=>visible(q('.bc-home')),'return from BLIND challenge');
             await back('MAIN3X3');
             click(cards(home)[0]);phase('G2F');clean('G2F');
             if(app.catalog.course){check(q('.cfop-author')?.innerText.includes('Павел'),'Guide author');await wait(()=>all('.tf-objective img').length===6&&all('.tf-objective img').every(i=>i.complete&&i.naturalWidth&&i.src.startsWith('data:image/svg+xml')),'Guide diagrams')}
@@ -579,6 +613,65 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             return { edges, corners, parity:result.parity.name, hiddenMode:true, replaySolved:true, markerCount:initial.markers.length, moveIndex:moved.moveIndex };
             """, 12000));
         screenshot("19-blind-memo");
+        runJs("RG2App.navigate({type:'phase',id:'BLIND'});return {opened:true};",4000);
+        waitFor("Blind course", "Boolean(document.querySelector('.bc-home'))", 9000);
+        SystemClock.sleep(700);
+        screenshot("22-blind-course");
+        runJs("RG2App.openItem('BLIND-4');return {opened:true};",4000);
+        waitFor("3D exchange", "Boolean(document.querySelector('.bc-stage canvas,.bc-stage img'))", 10000);
+        runJs("""
+            const board=document.querySelector('.bc-board');
+            if(board.scrollWidth>board.clientWidth+4||board.querySelectorAll('.bc-formula').length!==3)
+              throw Error('Blind exchange layout');
+            board.querySelector('.bc-stage').scrollIntoView({block:'start'});window.scrollBy(0,-155);
+            board.querySelector('[data-pl=next]').click();
+            return {opened:true};
+            """,5000);
+        waitFor("Blind one turn", "document.querySelector('.bc-track')?.value==='1'", 7000);
+        SystemClock.sleep(650);
+        screenshot("23-blind-player");
+        runJs("RG2App.openItem('BLIND-11');return {opened:true};",4000);
+        waitFor("Blind letter map", "Boolean(document.querySelector('.blt-cube'))", 8000);
+        runJs("document.querySelector('.blt-cube').scrollIntoView({block:'center'});return {opened:true};",4000);
+        waitFor("Blind letter map displayed", "document.querySelector('.blt-cube')?.getBoundingClientRect().width>100 && document.querySelector('.blt').clientHeight>250", 6000);
+        SystemClock.sleep(1700);
+        screenshot("24-blind-letters");
+        runJs("RG2App.navigate({type:'phase',id:'BLIND'});return {opened:true};",4000);
+        waitFor("Blind course training button","Boolean(document.querySelector('[data-bc=open-33]'))", 7000);
+        runJs("document.querySelector('[data-bc=open-33]').click();return {opened:true};",4000);
+        waitFor("Blind recall start","Boolean(document.querySelector('[data-mode=recall]'))", 10000);
+        runJs("""
+            const q=s=>document.querySelector(s), press=k=>q('[data-do='+k+']').click();
+            if(q('[data-mode=recall]').getAttribute('aria-pressed')!=='true')throw Error('Incorrect initial training mode');
+            const preset=q('[name=preset]');preset.value='first';preset.dispatchEvent(new Event('change',{bubbles:true}));
+            press('start');press('help');press('remember');
+            if(q('.bch-scene').getClientRects().length||q('[data-part=memo]')||q('[data-face]')||
+              q('.bc-tip').getClientRects().length)throw Error('A hint remained visible after memorization');
+            q('[data-letter=Г]').click();q('[data-letter=В]').click();
+            if(q('[name=edgesText]').value!=='ГВ')throw Error('Failed to enter letters by tapping');
+            return {recall:true};
+            """,5000);
+        SystemClock.sleep(900);
+        screenshot("25-blind-recall");
+        runJs("""
+            const q=s=>document.querySelector(s), press=k=>q('[data-do='+k+']').click();
+            press('check');
+            if(!q('[data-part=phase]').textContent.includes('верны'))throw Error('Wrong recall result');
+            press('drill');
+            q('[data-base=south]').click();press('verify');
+            if(!q('[data-part=step-feedback]').textContent.includes('выбор'))throw Error('Missed wrong base');
+            press('undo');q('[data-base=west]').click();
+            return {drill:true};
+            """,5000);
+        SystemClock.sleep(750);
+        screenshot("26-blind-drill");
+        runJs("""
+            const q=s=>document.querySelector(s), press=k=>q('[data-do='+k+']').click();
+            press('verify');q('[data-base=south]').click();press('verify');
+            if(q('[name=review]').max!=='28'||!q('[data-part=phase]').textContent.includes('верны'))
+              throw Error('Wrong macro replay');
+            return {replay:true};
+            """,5000);
     }
 
     private void runReviewChecks() throws Exception {
