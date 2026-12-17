@@ -170,6 +170,7 @@
     timer:()=>clock, scramble:()=>cube({faces:mixed,extra:group(arrows,'translate(0 21)')}),
     pll:()=>cube({faces:['Y','GRGggghhh','BOBbbbccc'],twist:-14}),
     alphabet:()=>cube({faces:['W','G','B'],extra:`<text x="64" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="59" stroke="#1f2c46" stroke-width="7" paint-order="stroke" fill="#fff5df">А</text>`}),
+    solver:()=>group(cube({n:3,twist:-12}),'translate(37 1) scale(.73)')+group(cube({n:2,faces:['Y','GGhh','BBcc']}),'translate(1 52) scale(.6)'),
     'blind-3x3':()=>cube({extra:band}),'cfop-solver':()=>group(cube({faces:mixed}),'translate(11 10) scale(.83)')+scanner,
     'virtual-puzzles':()=>group(cube({n:2}),'translate(0 0) scale(.81)')+group(pyramid(3),'translate(49 47) scale(.63)')
   };
@@ -185,7 +186,34 @@
       return cube();
     });
   }
+  // The navigation page keeps its workshop artwork. Nested lessons use the
+  // actual pose stored with each catalog entry, including in global results.
+  const pocketHome={
+    'MAIN_2X2-0':'BEGIN_2X2','MAIN_2X2-1':'ADVANCED_2X2','MAIN_2X2-2':'ORTEGA','MAIN_2X2-3':'CLL',
+    'MAIN_2X2-4':'MAIN_2X2-4','MAIN_2X2-5':'BEGIN_2X2','MAIN_2X2-6':'ADVANCED_2X2','MAIN_2X2-7':'timer'
+  };
+  function pocketTile({id,pocketArt}){
+    if(Object.hasOwn(pocketHome,id))return cover(pocketHome[id]);
+    if(id==='P2_PRACTICE-1')return cover('timer');
+    if(!/^[wruyova]{12}$/.test(pocketArt||''))return cover('MAIN_2X2');
+    return render('pocket-'+id+'-'+pocketArt,()=>{
+      const faces=pocketArt.match(/.{4}/g);
+      let extra='';
+      if(id==='P2_BASE-1'){
+        const arc='M76 95 C65 63 107 37 108 66 M98 62 L108 69 L116 52';
+        extra=line(arc,'#14223d',10)+line(arc,'#fff8df',5);
+      }
+      if(id==='P2_PRACTICE-2'||id==='P2_PRACTICE-3'){
+        const letters=id.endsWith('-3')?'А':'R U';
+        extra=rect(23,66,82,42,12,paint('N'),'stroke="#b6ceff" stroke-width="2"')+
+          '<text x="64" y="97" font-family="Arial,sans-serif" font-weight="700" font-size="31" text-anchor="middle" fill="#fff9e9">'+letters+'</text>';
+      }
+      const body=cube({n:2,faces,extra});
+      return id==='P2_PRACTICE-0'?group(body,'translate(11 10) scale(.83)')+scanner:body;
+    });
+  }
   function tile(item){
+    if(item.pocket)return pocketTile(item);
     if(item.target_phase==='F2L_CASES')return target('F2L');
     if(item.tool)return cover(item.tool==='azbuka'?'alphabet':item.tool);
     const key=[item.id,item.target_phase,item.phaseId].find(id=>Object.hasOwn(variant,id)||Object.hasOwn(skewbs,id));

@@ -1,0 +1,106 @@
+.p2-personal {
+  display:grid; gap:12px; min-width:0; container-type:inline-size;
+  color:var(--ink); font-size:14px; line-height:1.45; font-variant-numeric:tabular-nums;
+}
+.p2-personal [hidden]{display:none!important}
+.p2-personal .pm-panel {
+  min-width:0; padding:16px; border:1px solid var(--line); background:var(--surface);
+  color:var(--ink); border-radius:16px; margin:0;
+}
+.p2-personal h3{margin:0;line-height:1.35;font-family:inherit;font-weight:600;font-size:16px;letter-spacing:normal}
+.p2-personal :is(header,.pm-readout,.pm-manual,.pm-actions,.pm-rating) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+}
+.p2-personal header{justify-content:space-between}
+.p2-personal p{margin:9px 0 0;font:inherit;font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--ink) 70%,var(--muted));overflow-wrap:anywhere}
+.p2-personal p:empty{display:none}
+.p2-personal :is(button,input,textarea,summary){font:inherit;color:inherit;touch-action:manipulation}
+.p2-personal :is(button,input[type=text],textarea){
+  border-radius:10px; min-width:0; max-width:100%; min-height:40px;
+  padding:8px 11px; border:1px solid var(--line); background:var(--surface);
+}
+.p2-personal button{font-size:13px;line-height:1.25;font-weight:550;cursor:pointer}
+.p2-personal button:hover:not(:disabled){border-color:var(--accent)}
+.p2-personal button:disabled{cursor:default}
+.p2-personal button:is([aria-pressed=true],[data-pm=prefer]){
+  color:var(--accent); background:var(--soft); border-color:transparent;
+}
+.p2-personal button[data-pm=timer],.p2-personal .pm-editor button[type=submit]{
+  background:var(--accent);color:var(--accent-contrast);border-color:var(--accent);
+}
+.p2-personal button[data-pm=timer]{font-size:16px;padding:12px 23px}
+.p2-personal :is(button,input,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.p2-personal .pm-watch{margin:0}
+.p2-personal .pm-readout{margin:14px 0 0}
+.p2-personal output{
+  min-width:0;flex:1;letter-spacing:-.04em;
+  font:600 clamp(28px,9cqw,42px)/1.2 Consolas,'Courier New',monospace;
+}
+.p2-personal.pm-running output{color:var(--accent)}
+.p2-personal [inert]{opacity:.55}
+.p2-personal .pm-manual{margin-top:13px;padding-top:13px;border-top:1px solid var(--line);align-items:end}
+.p2-personal label{font-size:13px;line-height:1.4;display:block}
+.p2-personal .pm-manual label{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.p2-personal input[type=text]{min-width:65px;width:7em;flex:1;font-size:16px}
+.p2-personal textarea{
+  display:block;margin-top:6px;resize:vertical;width:100%;font-size:15px;line-height:1.5;
+}
+.p2-personal :is(input[type=text],textarea){background:var(--bg);color:var(--ink)}
+.p2-personal [data-pm=status],.p2-personal [data-pm=verdict]{color:var(--accent)}
+.p2-personal .pm-error{color:#ae3d36!important}
+[data-theme=graphite] .p2-personal .pm-error{color:#ffafa7!important}
+.p2-personal summary{cursor:pointer;color:var(--accent);font-weight:600}
+.p2-personal summary small{float:right;font-size:13px;font-weight:500;line-height:1.7}
+.p2-personal .pm-editor{padding:0}
+.p2-personal .pm-editor summary{padding:15px 16px;font-size:15px}
+.p2-personal .pm-editor form{border-top:1px solid var(--line);margin:0;padding:4px 16px 16px}
+.p2-personal .pm-grips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.p2-personal .pm-grips label{position:relative;cursor:pointer;min-width:0}
+.p2-personal .pm-grips input{position:absolute;opacity:0;width:1px;height:1px}
+.p2-personal .pm-grips span{
+  display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:6px 3px;border:1px solid var(--line);border-radius:11px;
+}
+.p2-personal .pm-grips b{font-weight:550;font-size:12px;overflow-wrap:anywhere}
+.p2-personal .pm-grips input:checked+span{color:var(--accent);background:var(--soft);border-color:var(--accent)}
+.p2-personal .pm-grips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.p2-personal .pm-grips svg{width:100%;height:auto;max-width:96px}
+.p2-personal .pm-editor textarea{font-family:Consolas,monospace}
+.p2-personal .pm-actions{margin-top:11px}
+.p2-personal [data-pm=verdict] button{display:block;margin-top:6px}
+.p2-personal table{
+  width:100%;border-collapse:collapse;line-height:1.4;color:var(--ink);font-size:13px;margin-top:10px;
+}
+.p2-personal :is(td,th){border-bottom:1px solid var(--line);padding:8px 4px;text-align:right}
+.p2-personal th{font-weight:550}
+.p2-personal thead th{font-size:12px}
+.p2-personal th:first-child{text-align:left}
+.p2-personal th small{font-weight:500;font-size:12px;display:inline-block;margin-left:6px}
+.p2-personal .pm-active{background:var(--soft);color:var(--accent)}
+.p2-personal .pm-history{margin-top:15px}
+.p2-personal .pm-history div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:8px}
+.p2-personal .pm-history span{display:inline-flex;align-items:center;background:var(--bg);border-radius:9px;padding-left:9px}
+.p2-personal .pm-history span button{border:0;font-size:18px;background:transparent;min-width:36px}
+.p2-personal .pm-rating{margin:13px 0;font-size:13px;gap:5px}
+.p2-personal .pm-rating span{margin-right:auto}
+.p2-personal .pm-rating button{padding:7px;width:39px}
+@container(max-width:370px){
+  .p2-personal .pm-panel:not(.pm-editor){padding:12px}
+  .p2-personal .pm-manual label{display:grid;gap:3px}
+  .p2-personal input[type=text]{width:100%}
+  .p2-personal .pm-grips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p2-personal .pm-grips svg{width:76px}
+  .p2-personal .pm-rating span{flex-basis:100%}
+  .p2-personal .pm-rating button{flex:1}
+  .p2-personal :is(td,th){padding:7px 2px;font-size:12px}
+  .p2-personal button[data-pm=timer]{padding:10px 15px}
+}
+@container(max-width:275px){
+  .p2-personal .pm-readout output{flex-basis:100%}
+  .p2-personal table{font-size:11px}
+  .p2-personal :is(td,th){font-size:11px;padding:7px 1px}
+  .p2-personal .pm-editor summary small{display:none}
+}
+@media(pointer:coarse){
+  .p2-personal button{min-height:44px}
+  .p2-personal textarea{font-size:16px}
+}

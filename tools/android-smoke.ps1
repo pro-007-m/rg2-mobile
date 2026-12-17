@@ -40,7 +40,7 @@ $report = [ordered]@{passed=$false;buildType=$BuildType.ToLowerInvariant();targe
 $savedJava = $env:JAVA_HOME
 $failure = $null
 $stage = 'verify-input'
-$expectedCheckCount = if ($VirtualPuzzles) { 18 } else { 13 }
+$expectedCheckCount = if ($VirtualPuzzles) { 20 } else { 15 }
 if ($ReviewMode) { $expectedCheckCount += 3 }
 if ($BlindMode) { $expectedCheckCount += 1 }
 if ($ExpectedVersionCode -ge 7) { $expectedCheckCount += 1 }

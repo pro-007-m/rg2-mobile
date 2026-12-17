@@ -1,8 +1,19 @@
 import { EDGE_FACELETS, validate } from './core.mjs';
 
-// Each face is viewed from outside, with its top edge against the indicated centre.
-export const ORDER = [2, 1, 5, 4, 0, 3];
-export const TOP = [5, 0, 0, 2, 0, 0];
+// Unmirrored camera view. From the initial grip: y, y, x', y, y.
+// Exactly one quarter turn between captures. U and L must be rotated back
+// before indexing stickers in the solver's standard URFDLB net.
+export const ORDER = [2, 1, 5, 0, 4, 3];
+export const TOP = [2, 0, 0, 2, 2, 0];
+export function netFace(face, readings) {
+  if (face === 0) return [...readings].reverse();
+  if (face === 4) return rotateFace(readings);
+  return readings;
+}
+
+export function unchangedFace(samples, previous) {
+  return previous && samples.every((sample, i) => estimate(sample) === estimate(previous[i]));
+}
 export const SAMPLE_SIZE = 144;
 export const FRAME_FRACTION = 0.78;
 const median = values => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
@@ -30,17 +41,17 @@ export function estimate({ hue, saturation }) {
 
 // Median over a ring avoids the central logo, specular spots and the bevels.
 // The image is the unmirrored square inside the on-screen grid, already downscaled.
-export function readFrame(data) {
-  const pitch = SAMPLE_SIZE / 3;
+export function readFrame(data, size = 3) {
+  const pitch = SAMPLE_SIZE / size;
   const samples = [];
   let clean = true;
-  for (let tile = 0; tile < 9; tile++) {
-    const cx = (tile % 3 + 0.5) * pitch;
-    const cy = (Math.floor(tile / 3) + 0.5) * pitch;
+  for (let tile = 0; tile < size * size; tile++) {
+    const cx = (tile % size + 0.5) * pitch;
+    const cy = (Math.floor(tile / size) + 0.5) * pitch;
     const pixels = [];
     for (let dy = -12; dy <= 12; dy += 2) {
       for (let dx = -12; dx <= 12; dx += 2) {
-        if (tile === 4 && Math.max(Math.abs(dx), Math.abs(dy)) < 9) continue;
+        if ((tile === 4 || size === 2) && Math.max(Math.abs(dx), Math.abs(dy)) < 9) continue;
         const i = ((cy + dy) * SAMPLE_SIZE + cx + dx) * 4;
         pixels.push([data[i], data[i + 1], data[i + 2]]);
       }
@@ -56,8 +67,8 @@ export function readFrame(data) {
   // A stable flat wall or a tabletop must never count as a face.
   let borders = 0;
   for (const vertical of [false, true]) {
-    for (let row = 0; row < 3; row++) {
-      for (const boundary of [pitch, pitch * 2]) {
+    for (let row = 0; row < size; row++) {
+      for (let boundary = pitch; boundary < SAMPLE_SIZE; boundary += pitch) {
         const along = (row + 0.5) * pitch;
         let strength = 0;
         for (let pos = boundary - 9; pos <= boundary + 9; pos++) {
@@ -71,6 +82,7 @@ export function readFrame(data) {
       }
     }
   }
+  if (size === 2) return { samples, clean, ready: clean && borders >= 2 };
   const center = samples[4];
   const face = estimate(center);
   const clearCenter = face === 0 ? center.saturation < 0.22 && center.value > 85
@@ -116,7 +128,7 @@ function distance(sample, ref) {
 
 // Minimum cost matching. Each of the six measured centres has eight free slots.
 // Keep the original estimate when balancing would force an implausible colour.
-function balancedIndices(costs) {
+function balancedIndices(costs, slots = 8) {
   const n = costs.length;
   const potential = new Float64Array(n + 1), price = new Float64Array(n + 1);
   const owner = new Int32Array(n + 1), previous = new Int32Array(n + 1);
@@ -131,7 +143,7 @@ function balancedIndices(costs) {
       let delta = Infinity, next = 0;
       for (let j = 1; j <= n; j++) {
         if (seen[j]) continue;
-        const reduced = costs[current - 1][Math.floor((j - 1) / 8)] - potential[current] - price[j];
+        const reduced = costs[current - 1][Math.floor((j - 1) / slots)] - potential[current] - price[j];
         if (reduced < unused[j]) { unused[j] = reduced; previous[j] = slot; }
         if (unused[j] < delta) { delta = unused[j]; next = j; }
       }
@@ -148,8 +160,31 @@ function balancedIndices(costs) {
     } while (slot);
   }
   const result = [];
-  for (let j = 1; j <= n; j++) result[owner[j] - 1] = Math.floor((j - 1) / 8);
+  for (let j = 1; j <= n; j++) result[owner[j] - 1] = Math.floor((j - 1) / slots);
   return result;
+}
+
+// Without centres, match all 24 observations to four slots per colour.
+// Keep the nearest reading when the quota would hide a missing colour.
+// With weak light, use the four least saturated tiles to estimate white.
+export function classifyPocket(faces) {
+  const samples = faces.flat();
+  const white = [...samples].sort((a,b) => a.saturation - b.saturation).slice(0, 4);
+  const neutral = Math.min(0.3, median(white.map(s => s.saturation)));
+  const costs = samples.map(s => [0, 357, 136, 55, 29, 217].map((h,i) => {
+    if (i === 0) return Math.max(0, s.saturation - neutral) * 92;
+    return hueGap(s.hue, h) + Math.max(0, 0.48 - s.saturation) * 105;
+  }));
+  const assigned = balancedIndices(costs, 4);
+  const uncertain = new Set();
+  const colors = costs.map((row, i) => {
+    const [best, next] = [...row].sort((a,b) => a-b);
+    const chosen = assigned[i];
+    const sample = samples[i];
+    if (sample.value < 60 || best > 19 || next - best < 7 || row[chosen] !== best) uncertain.add(i);
+    return row[chosen] > best + 17 || row[chosen] > 51 ? row.indexOf(best) : chosen;
+  });
+  return { colors, uncertain, rotated: [] };
 }
 
 export function classify(faces) {
@@ -172,7 +207,7 @@ export function classify(faces) {
 }
 
 const CLOCKWISE = [6, 3, 0, 7, 4, 1, 8, 5, 2];
-export function rotateFace(values) { return CLOCKWISE.map(i => values[i]); }
+export function rotateFace(values) { return (values.length === 4 ? [2, 0, 3, 1] : CLOCKWISE).map(i => values[i]); }
 
 // Try only quarter-turns, never reflect a face or change a colour. Most candidates
 // can be discarded after checking the first few edges, even on a budget phone.

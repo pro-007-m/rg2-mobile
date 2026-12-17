@@ -197,8 +197,8 @@ test('blind entries match the 39 lessons and stay out of HTML algorithm extracti
   }
 });
 
-test('catalog-wide preparation preserves all 319 article texts, images and prior copyable sequences', t => {
-  assert.equal(records.length, 319, 'Unexpected article corpus: review source migration before changing this count');
+test('catalog-wide preparation preserves all 265 article texts, images and prior copyable sequences', t => {
+  assert.equal(records.length, 265, 'Unexpected article corpus: review source migration before changing this count');
   const oldCandidate = text => {
     const value = text.trim();
     return value.length >= 7 && value.length <= 500 &&
@@ -244,11 +244,16 @@ test('catalog-wide preparation preserves all 319 article texts, images and prior
     algorithms.prepare(container);
     assert.equal(container.innerHTML, once, `${item.id}: preparation is not idempotent`);
   }
+  // The previous corpus also contained 54 static 2×2 pages. Their new
+  // interactive counterparts have dedicated algorithm and setup tests.
+  const cards = ['advanced','basics'].flatMap(file=>JSON.parse(read('pocket/'+file+'.json')));
+  assert.equal(cards.length,158);
+  assert.ok(cards.every(c=>c.setup && c.algorithms.length===3 && new Set(c.algorithms).size===3));
   assert.ok(linkedSequences >= 7, 'Linked formula coverage unexpectedly shrank');
-  assert.ok(priorSequences >= 419, `Legacy copy coverage unexpectedly shrank: ${priorSequences}`);
+  assert.ok(priorSequences >= 307, `Legacy copy coverage unexpectedly shrank: ${priorSequences}`);
   assert.ok(squareSequences >= 26, `Numeric notation coverage unexpectedly shrank: ${squareSequences}`);
-  assert.ok(formulaCount >= 636, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
-  assert.ok(pagesWithFormulas >= 234, `Too few article pages expose formulas: ${pagesWithFormulas}`);
+  assert.ok(formulaCount >= 511, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
+  assert.ok(pagesWithFormulas >= 187, `Too few article pages expose formulas: ${pagesWithFormulas}`);
   assert.equal(digest(read('catalog.json')), digest(catalogSource), 'Tests or preparation modified the source catalog');
   assert.equal(digest(read('trainer-data.json')), digest(trainerSource), 'Tests or preparation modified trainer source data');
   t.diagnostic(`${records.length} articles; ${pagesWithFormulas} pages with formulas; ${formulaCount} copy blocks; ${priorSequences} legacy, ${squareSequences} numeric and ${linkedSequences} linked sequences retained.`);

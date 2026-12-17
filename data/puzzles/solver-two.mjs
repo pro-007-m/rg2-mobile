@@ -53,9 +53,7 @@ export function buildFirstSideTable2(){
   crossTable={distances,states:distances.size,maxDepth};return crossTable;
 }
 
-// Formulas already present in RG2's ORTEGA-1 / ORTEGA-2 lessons. We verify
-// every selected sequence against the current facelet state before returning it.
-// The catalogue is mathematical notation, never code/assets from another APK.
+// Each formula is tested on the current state, including setup and final turns.
 export const ORTEGA_OLL=Object.freeze([
   ['Sune',"R U R' U R U2 R'"],
   ['AntiSune',"R' U' R U' R' U2 R"],
@@ -156,7 +154,7 @@ export function suggest2(input,{crossColor=0,maxMs=1500,maxCandidates=3,signal}=
   for(const record of library){
     abortIfRequested(signal);inspected++;
     const after=permuted(state,record.permutation),valid=stage==='OLL'?isOriented2(after,crossColor):isSolved(after,2);
-    if(valid){add(record.moves,{caseId:record.caseId,source:record.source,claim:stage==='OLL'?'Алгоритм OLL из урока RG2 Ortega.':'Алгоритм PBL из урока RG2 Ortega с доводками U/D.'});if(candidates.length>=limit)break;}
+    if(valid){add(record.moves,{caseId:record.caseId,source:record.source,claim:stage==='OLL'?'Алгоритм OLL в методе Ortega.':'Алгоритм PBL в методе Ortega с доводками U/D.'});if(candidates.length>=limit)break;}
     if(inspected%32===0&&now()-started>budget){timedOut=true;break;}
   }
   return {stage,title:TWO_STAGE_NAMES[stage],method:TWO_METHOD,candidates,coverage:{complete:!timedOut,inspected,library:library.length,elapsedMs:now()-started,message:candidates.length?'Этап проверен на текущей раскраске.':timedOut?'Истёк лимит поиска; повтори с большим maxMs.':'Состояние не покрыто проверенной библиотекой Ortega.'}};

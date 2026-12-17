@@ -128,14 +128,6 @@
   "text": "Третий этап. Второй слой"
  },
  {
-  "offset": 183196,
-  "data_offset": 183197,
-  "end": 183239,
-  "length": 21,
-  "encoding": "utf16le",
-  "text": "Акула (AntiSune) СПам"
- },
- {
   "offset": 183239,
   "data_offset": 183240,
   "end": 183247,
@@ -1264,14 +1256,6 @@
   "text": "Invalid encoding before padding"
  },
  {
-  "offset": 198833,
-  "data_offset": 198834,
-  "end": 198872,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "Носик (L-OLL) ПОинт"
- },
- {
   "offset": 198872,
   "data_offset": 198873,
   "end": 198889,
@@ -1502,14 +1486,6 @@
   "length": 7,
   "encoding": "latin1",
   "text": "dragged"
- },
- {
-  "offset": 199511,
-  "data_offset": 199513,
-  "end": 204041,
-  "length": 2264,
-  "encoding": "utf16le",
-  "text": "        <p>В данном цикле обучения сборке кубика 2х2 будет рассмотрена методика Максима Чечнева. И\n        пожалуй, начнем с того, что кубик 2х2 выглядит довольно простой головоломкой, хотя собрать его\n        не так просто, как кажется на первый взгляд. Но, если вы уже умеете собирать кубик 3х3, то\n        обязательно <a href=\"rg2://ytplay?time=4:00&link=Eccx89QPI_M\">попробуйте сначала сами</a> его собрать.\n        </p>\n\n        <p>Немного о строении кубика. Кубик 2х2 состоит всего из\n        <a href=\"rg2://ytplay?time=4:26&link=Eccx89QPI_M\">8 элементов,</a> и как не сложно догадаться,\n        все эти элементы являются углами. Т.е. по сути, кубик 2х2 является упрощенным вариантом\n        кубика 3х3, у которого отсутствуют центры и ребра, т.е. можно считать, что они всегда собраны.</p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_1_1.xml\"> => <img src=\"v2x2_adv_1_2.xml\"></p>\n\n        <p>Но сразу встает резонный вопрос: Как собирать кубик и к\n        <a href=\"rg2://ytplay?time=5:30&link=Eccx89QPI_M\">чему привязываться,</a> если центров нет?<br/>\n        Ответ: собрать нам надо всего 7 углов, а ориентиром будет любой угол. Будем считать что он уже у нас\n         <a href=\"rg2://ytplay?time=6:53&link=Eccx89QPI_M\">стоит на месте,</a>\n         поэтому и остается поставить на место только 7 углов. Например в Простой методике для 2х2,\n         данным ориентиром был БелоКрасноЗеленый угол.\n        </p>\n\n        <p>Как уже было сказано в конце 3-го этапа простой методики, данный способ сборки будет\n        состоять так же из <a href=\"rg2://ytplay?time=7:18&link=Eccx89QPI_M\">трех этапов:</a><br/>\n        1. Сборка <a href=\"rg2://ytplay?time=7:43&link=Eccx89QPI_M\">нижнего слоя,</a>\n           аналог 4-го этапа сборки кубика 3х3<br/>\n        2. Сборка <a href=\"rg2://ytplay?time=8:30&link=Eccx89QPI_M\">верхней стороны,</a>\n           аналог 7-го этапа сборки кубика 3х3<br/>\n        3. Сборка <a href=\"rg2://ytplay?time=9:26&link=Eccx89QPI_M\">верхнего слоя,</a>\n           аналог 9-го этапа сборки кубика 3х3<br/>\n        Итого - 3 этапа сборки кубика 3х3, которые используются для постановки угловых элементов.<br/><br/>\n\n        Но поскольку это продвинутый курс, то будем использовать большее количество алгоритмов.\n        </p>\n    "
  },
  {
   "offset": 204041,
@@ -2336,14 +2312,6 @@
   "text": "_ResultSet&Cursor&ListMixin&NonGrowableListMixin@1493502464"
  },
  {
-  "offset": 212172,
-  "data_offset": 212173,
-  "end": 212184,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "Eccx89QPI_M"
- },
- {
   "offset": 212184,
   "data_offset": 212185,
   "end": 212210,
@@ -2870,14 +2838,6 @@
   "length": 55,
   "encoding": "utf16le",
   "text": "Вы можете поменять имя, которое будет видно в программе"
- },
- {
-  "offset": 213954,
-  "data_offset": 213956,
-  "end": 216452,
-  "length": 1248,
-  "encoding": "utf16le",
-  "text": "        <p>CLL <a href=\"rg2://ytplay?time=0:15&link=n06bmpfoTJk\">(Corners of Last Layer)</a>\n        - метод сборки кубика 2х2, который объединяет этапы OLL и PLL для\n        последнего слоя, т.е. позволяет собрать верхний слой из любой ситуации в один алгоритм.\n        Можно конечно применить алгоритмы из COLL для трешки, но поскольку в двушке нет ребер, то\n        зачастую в CLL есть более короткие и удобные варианты. Этот метод является частью метода FULL EG.</p>\n\n        <p>Определение ситуации в CLL, как и в COLL ситуациях, происходит по смежности, схожести\n        либо противоположности наклеек угловых элементов. Постараюсь привести эскизы ситуаций,\n        именно для тех положений, из которых наиболее легко определяется CLL ситуация, а также\n        дать текстовое описание определения этих ситуаций. Именно поэтому в превьюшках приведены\n        трехмерные картинки кубиков на которых выделены только необходмые для определения\n        ситуации элементы.</p>\n\n        <p>В основе данных обучалок видео от Яна Корзюка, за что ему большое спасибо.\n        Если вы используете какой-то свой алгоритм, то вы его можете задать в поле \"Свой комментарий\n        (алгоритм)\" к этапу, после этого он отобразится и в списке этапов.</p>\n    "
  },
  {
   "offset": 216452,
@@ -3608,14 +3568,6 @@
   "text": "get:upEnd"
  },
  {
-  "offset": 227034,
-  "data_offset": 227035,
-  "end": 227071,
-  "length": 18,
-  "encoding": "utf16le",
-  "text": "Носик (L-OLL) ОПал"
- },
- {
   "offset": 227071,
   "data_offset": 227072,
   "end": 227097,
@@ -3678,14 +3630,6 @@
   "length": 22,
   "encoding": "latin1",
   "text": "onHorizontalDragUpdate"
- },
- {
-  "offset": 227283,
-  "data_offset": 227284,
-  "end": 227293,
-  "length": 9,
-  "encoding": "latin1",
-  "text": "BEGIN_2X2"
  },
  {
   "offset": 227293,
@@ -4302,14 +4246,6 @@
   "length": 4,
   "encoding": "latin1",
   "text": "bold"
- },
- {
-  "offset": 236375,
-  "data_offset": 236377,
-  "end": 237289,
-  "length": 456,
-  "encoding": "utf16le",
-  "text": "        <p>В данном случае у нас первая пара Одинаковая, а вторая Противоположная, значит это\n        <a href=\"rg2://ytplay?time=1:47&link=n06bmpfoTJk\">Акула ОП!.</a></p>\n        <p style=\"text-align:center\"><img src=\"cll_2.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=1:56&link=n06bmpfoTJk&alg=U_R_U2'_R'_U'_R_U'_R'\">Алгоритм:</a> <b>U R U2' R' U' R U' R'</b></p>\n\n        <p>Как смоделировать: выполнить Акулу ОП!. <b>U' L' U2 L U L' U L</b></p>\n    "
  },
  {
   "offset": 237289,
@@ -6688,14 +6624,6 @@
   "text": "ButtonTheme"
  },
  {
-  "offset": 260304,
-  "data_offset": 260305,
-  "end": 260329,
-  "length": 12,
-  "encoding": "utf16le",
-  "text": "Метод Ортега"
- },
- {
   "offset": 260329,
   "data_offset": 260330,
   "end": 260355,
@@ -7304,14 +7232,6 @@
   "text": "_handleSelectionStartHandleDragStart@614111801"
  },
  {
-  "offset": 270143,
-  "data_offset": 270144,
-  "end": 270172,
-  "length": 14,
-  "encoding": "utf16le",
-  "text": "CLL для двушки"
- },
- {
   "offset": 270172,
   "data_offset": 270173,
   "end": 270184,
@@ -7904,14 +7824,6 @@
   "text": "_NavigatorReplaceObservation@656124995"
  },
  {
-  "offset": 275375,
-  "data_offset": 275376,
-  "end": 275432,
-  "length": 28,
-  "encoding": "utf16le",
-  "text": "Перестановка элементов (PBL)"
- },
- {
   "offset": 275432,
   "data_offset": 275433,
   "end": 275438,
@@ -8238,14 +8150,6 @@
   "length": 8,
   "encoding": "latin1",
   "text": "noRepeat"
- },
- {
-  "offset": 283935,
-  "data_offset": 283937,
-  "end": 286117,
-  "length": 1090,
-  "encoding": "utf16le",
-  "text": "        <p>Начнем с Рыбок и Акул. Для данных алгоритмов из положений приведенных на картинках достаточно\n        посмотреть на наклейки сбоку от наклеек цвета верхней стороны (на картинках указаны \"желтым\") и на\n        наклейку стоящую <a href=\"rg2://ytplay?time=1:31&link=n06bmpfoTJk\">между \"желтыми\".</a>\n        Первым делом сравниваем между собой две наклейки стоящие <b>рядом\n        с желтым</b>, а потом наклейку стоящую <b>между желтыми</b> и наклейку стоящую <b>рядом с желтой</b> на передней\n        грани кубика. Поскольку Акулы и Рыбки по сути являются зеркальными случаями друг друга, то\n        учить удобнее Акулы с Рыбками соответствующими парами.</p>\n\n        <p>В данном случае у нас первая пара Одинаковая, а вторая Противоположная, поэтому назовем эту\n        ситуацию - Рыбка ОП!.</p>\n        <p style=\"text-align:center\"><img src=\"cll_1.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=2:12&link=n06bmpfoTJk&alg=U'_L'_U2_L_U_L'_U_L\">Алгоритм:</a> <b>U' L' U2 L U L' U L</b></p>\n\n        <p>Как смоделировать: выполнить Акулу ОП!. <b>U R U2' R' U' R U' R'</b></p>\n    "
  },
  {
   "offset": 286117,
@@ -9584,14 +9488,6 @@
   "text": "_ZoneSpecification@4048458"
  },
  {
-  "offset": 297399,
-  "data_offset": 297401,
-  "end": 298387,
-  "length": 493,
-  "encoding": "utf16le",
-  "text": "        <p>Две противоположные пары. Или на правой грани пара и сверху пара одинаковых, значит это\n        <a href=\"rg2://ytplay?time=13:22&link=n06bmpfoTJk\">Хэтчбек.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_23.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=13:36&link=n06bmpfoTJk&alg=U'_F_R_U_R'_U2'_F'_R_U'_R'_F\">Алгоритм:</a> <b>U' F R U R' U2' F' R U' R' F</b></p>\n\n        <p>Как смоделировать: выполнить алгоритм еще раз. <b>U' F R U R' U2' F' R U' R' F</b></p>\n    "
- },
- {
   "offset": 298387,
   "data_offset": 298388,
   "end": 298402,
@@ -9702,14 +9598,6 @@
   "length": 9,
   "encoding": "latin1",
   "text": ", INVALID"
- },
- {
-  "offset": 301591,
-  "data_offset": 301592,
-  "end": 301628,
-  "length": 18,
-  "encoding": "utf16le",
-  "text": "Глазки (U-OLL) ЮПи"
  },
  {
   "offset": 301628,
@@ -9966,14 +9854,6 @@
   "length": 23,
   "encoding": "latin1",
   "text": "get:_stackTrace@0150898"
- },
- {
-  "offset": 302424,
-  "data_offset": 302425,
-  "end": 302463,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "Носик (L-OLL) СПлин"
  },
  {
   "offset": 302463,
@@ -10328,14 +10208,6 @@
   "text": "    <p>Иногда мне присылают очень непонятные узоры, которые и узорами то не всегда можно назвать, но\n        кого-то может они и сподвигнут на разглядывание кубика часами.</p>\n    <p>Я не буду указывать авторство этих узоров, чтобы не провоцировать новую волну, больше я\n        такие узоры добавлять не буду. Надеюсь, авторы меня за это простят.</p>\n\n    <p>Начну, пожалуй, с \"Больших блоков в окружении\".</p>\n    <p style=\"text-align:center\"><img src=\"pattern_16.xml\"></p>\n\n    <p>Алгоритм: <b>U B2 D2 L B' L' U' L' B D2 B2 </b></p>\n\n    <p>Или вот еще \"Кубик на дискотеке\".</p>\n    <p style=\"text-align:center\"><img src=\"pattern_16_1.xml\"></p>\n\n    <p>Алгоритм: <b>R' F' U F2 U' F R' F2 D2 F2 D2 F2 D F2 R2 U2</b></p>\n\n    <p>Ну и два шедевра:</p>\n    <p>\"Порядок в хаосе\".</p>\n    <p style=\"text-align:center\"><img src=\"pattern_16_2.xml\"></p>\n\n    <p>Алгоритм: <b>B L2 B' U2 B F2 U L U B U' R U' B F U' R D R B' U'</b></p>\n\n    <p>И \"Угловые кольца\"</p>\n    <p style=\"text-align:center\"><img src=\"pattern_16_3.xml\"></p>\n\n    <p>Алгоритм: <b>D L2 U B2 R2 F2 U' B2 D' L2 B' R2 D' U B2 R' B' F' L F2 U'</b></p>\n    "
  },
  {
-  "offset": 338386,
-  "data_offset": 338387,
-  "end": 338425,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "НТВ+ (H-OLL) БэтМэн"
- },
- {
   "offset": 338425,
   "data_offset": 338426,
   "end": 338428,
@@ -10550,14 +10422,6 @@
   "length": 26,
   "encoding": "latin1",
   "text": "plugins.flutter.io/webview"
- },
- {
-  "offset": 339000,
-  "data_offset": 339001,
-  "end": 339007,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_37"
  },
  {
   "offset": 339007,
@@ -11080,14 +10944,6 @@
   "text": "container_1_4"
  },
  {
-  "offset": 340322,
-  "data_offset": 340323,
-  "end": 340328,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "cll_8"
- },
- {
   "offset": 340328,
   "data_offset": 340329,
   "end": 340347,
@@ -11286,14 +11142,6 @@
   "length": 7,
   "encoding": "latin1",
   "text": "ghost_7"
- },
- {
-  "offset": 340634,
-  "data_offset": 340635,
-  "end": 340689,
-  "length": 27,
-  "encoding": "utf16le",
-  "text": "Глазки (U-OLL) Юла (Фруруф)"
  },
  {
   "offset": 340689,
@@ -13094,14 +12942,6 @@
   "length": 55,
   "encoding": "latin1",
   "text": "_SlidableState&State&TickerProviderStateMixin@813109557"
- },
- {
-  "offset": 378319,
-  "data_offset": 378321,
-  "end": 379215,
-  "length": 447,
-  "encoding": "utf16le",
-  "text": "        <p>Первая пара Противоположная, а вторая Смежная, значит это\n        <a href=\"rg2://ytplay?time=5:04&link=n06bmpfoTJk\">Акула ПСих.</a></p>\n        <p style=\"text-align:center\"><img src=\"cll_10.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=5:11&link=n06bmpfoTJk&alg=U2'_F'_R_U_R'_U2'_R'_F2_R\">Алгоритм:</a> <b>U2' F' R U R' U2' R' F2 R</b></p>\n\n        <p>Как смоделировать: выполнить Рыбку СОс. <b>U2' R' F2 R U2' R U' R' F</b></p>\n    "
  },
  {
   "offset": 379215,
@@ -14942,14 +14782,6 @@
   "length": 19,
   "encoding": "latin1",
   "text": "set:onDoubleTapDown"
- },
- {
-  "offset": 384418,
-  "data_offset": 384420,
-  "end": 385598,
-  "length": 589,
-  "encoding": "utf16le",
-  "text": "        <p>Случаи, когда верхняя сторона собрана, а слой не собран, рассмотрены в методике Фридрих\n        и Ортега.</p>\n\n        <p style=\"text-align:center\"><img src=\"cll_41.xml\"></p>\n\n        <p>Если нет глазок - <a href=\"rg2://ytplay?time=18:56&link=n06bmpfoTJk\">алгоритм:</a> <b>(R U' R' U') F2 (U' R U R') D R2</b></p>\n\n        <p>Если есть глазки - <a href=\"rg2://ytplay?time=19:28&link=n06bmpfoTJk\">алгоритм:</a> <b>R U2 R' U' R U2 L' U R' U' L</b><br/>\n        или для <a href=\"rg2://ytplay?time=19:45&link=n06bmpfoTJk\">глазок сзади:</a> <b>(R' F) R' F2 R U' R' F2 R2</b></p>\n    "
  },
  {
   "offset": 385598,
@@ -18296,14 +18128,6 @@
   "text": "_buildLeftBarIndicator@893011387"
  },
  {
-  "offset": 417173,
-  "data_offset": 417174,
-  "end": 417180,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_19"
- },
- {
   "offset": 417180,
   "data_offset": 417181,
   "end": 417189,
@@ -19046,14 +18870,6 @@
   "length": 39,
   "encoding": "latin1",
   "text": "Failed to get type of stdio handle (fd "
- },
- {
-  "offset": 419442,
-  "data_offset": 419443,
-  "end": 419449,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_23"
  },
  {
   "offset": 419449,
@@ -20574,14 +20390,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "TrainersScreen"
- },
- {
-  "offset": 434196,
-  "data_offset": 434197,
-  "end": 434233,
-  "length": 18,
-  "encoding": "utf16le",
-  "text": "Носик (L-OLL) СОль"
  },
  {
   "offset": 434233,
@@ -22470,14 +22278,6 @@
   "length": 17,
   "encoding": "latin1",
   "text": "_addDate@13463476"
- },
- {
-  "offset": 442667,
-  "data_offset": 442668,
-  "end": 442674,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_32"
  },
  {
   "offset": 442674,
@@ -27104,14 +26904,6 @@
   "text": "ConnectivityPlatform"
  },
  {
-  "offset": 489582,
-  "data_offset": 489584,
-  "end": 490502,
-  "length": 459,
-  "encoding": "utf16le",
-  "text": "        <p>Первая пара Противоположная, а вторая Одинаковая, значит это\n        <a href=\"rg2://ytplay?time=2:43&link=n06bmpfoTJk\">Акула ПОп.</a></p>\n        <p style=\"text-align:center\"><img src=\"cll_4.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=2:49&link=n06bmpfoTJk&alg=R_U2_R'_U'_R_U'_F_R_F'_U'_R'\">Алгоритм:</a> <b>R U2 R' U' R U' F R F' U' R'</b></p>\n\n        <p>Как смоделировать: выполнить Рыбку ПОп. <b>U (R' F R2 F' R) (U2 R' U' R2)</b></p>\n    "
- },
- {
   "offset": 490502,
   "data_offset": 490503,
   "end": 490512,
@@ -27552,14 +27344,6 @@
   "text": "Этап 9. Треугольники (Инфаркт)"
  },
  {
-  "offset": 491550,
-  "data_offset": 491551,
-  "end": 491557,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_27"
- },
- {
   "offset": 491557,
   "data_offset": 491558,
   "end": 491571,
@@ -27686,14 +27470,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "⥲"
- },
- {
-  "offset": 491894,
-  "data_offset": 491895,
-  "end": 491903,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "ortega_1"
  },
  {
   "offset": 491903,
@@ -28632,14 +28408,6 @@
   "text": "_UndoStack@668183791"
  },
  {
-  "offset": 507716,
-  "data_offset": 507717,
-  "end": 507722,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "cll_7"
- },
- {
   "offset": 507722,
   "data_offset": 507723,
   "end": 507727,
@@ -28736,14 +28504,6 @@
   "text": "_CompoundAnimation&Animation&AnimationLazyListenerMixin@235411118"
  },
  {
-  "offset": 507976,
-  "data_offset": 507977,
-  "end": 508013,
-  "length": 36,
-  "encoding": "latin1",
-  "text": "assets/images/main_2x2/main2x2_4.png"
- },
- {
   "offset": 508013,
   "data_offset": 508014,
   "end": 508031,
@@ -28814,14 +28574,6 @@
   "length": 8,
   "encoding": "latin1",
   "text": "nearZero"
- },
- {
-  "offset": 508283,
-  "data_offset": 508284,
-  "end": 508322,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "Ушки (T-OLL) Брауни"
  },
  {
   "offset": 508322,
@@ -32560,14 +32312,6 @@
   "text": "InteractiveInkFeatureFactory"
  },
  {
-  "offset": 534905,
-  "data_offset": 534907,
-  "end": 546151,
-  "length": 5622,
-  "encoding": "utf16le",
-  "text": "        <p>Ну и теперь осталось расставить все элементы кубика <a href=\"rg2://ytplay?time=4:19&link=J7hNGHsQOtI\">на свои места,</a>\n        т.е. выполнить перестановку на обоих уровнях PBL (Permutation of Both Layers). Тут возможны всего\n        восемь вариантов перестановок, если ваша ситуация не совпадает ни с одной из нижеперечисленных,\n        то нужно просто довернуть крышу до нужного положения.</p>\n\n        <p>Определить, какая перестановка нужна на верхнем слое, можно так же, как уже было описасно\n        на первом этапе. По противоположности/смежности наклеек стоящих рядом с углом, на который вы смотрите.</p>\n\n        <p>1. Начннем с ситуаций, когда нижний слой уже собран. Если вы уже умеете собирать двушку\n        Фридрихом, то эти ситуации вам уже знакомы, но для метода Ортега они являются самыми\n        неудобными, т.к. решаются самыми длинными алгоритмами, именно поэтому, сборка слоя\n        целиком на первом этапе является не лучшим вариантом.</p>\n\n        <p><a href=\"rg2://ytplay?time=4:26&link=J7hNGHsQOtI\"><b>1.1. PBL #1</b></a></p>\n\n        <p>Можно выполнить обычный Запад или Юг. А можно вот такой Юг, без вращений передней грани,\n        но с вращением левой.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_1.xml\"></p>\n        <p><a href=\"rg2://ytplay?time=4:31&link=J7hNGHsQOtI&alg=R_U2_R'_U'_R_U2_L'_U_R'_U'_L\">Алгоритм:</a> <b>R U2 R' U' R U2 L' U R' U' L</b></p>\n\n        <p>А для ситуации, когда глазки смотрят от нас, можно применить вот такой алгоритм.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_9.xml\"></p>\n        <p><a href=\"rg2://ytplay?time=4:46&link=J7hNGHsQOtI&alg=(R'_F)_R'_F2_R_U'_R'_F2_R2\">Алгоритм:</a> <b>(R' F) R' F2 R U' R' F2 R2</b></p>\n\n        <p><a href=\"rg2://ytplay?time=4:59&link=J7hNGHsQOtI\"><b>1.2. PBL #2</b></a></p>\n\n        <p>Обычная Австралия или ее двушечный вариант.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_2.xml\"></p>\n        <p>Алгоритм: <b>(F R) (U' R' U' R U R' F') (R U R' U') (R' F R F')</b><br/>\n        или <a href=\"rg2://ytplay?time=4:59&link=J7hNGHsQOtI\">алгоритм:</a> <b>(R U' R' U') F2 (U' R U R') D R2</b></p>\n\n        <p><a href=\"rg2://ytplay?time=6:11&link=J7hNGHsQOtI\">2. Глазки на нижнем слое.</a></p>\n\n        <p><a href=\"rg2://ytplay?time=6:23&link=J7hNGHsQOtI\"><b>2.1. PBL #3</b></a></p>\n\n        <p>Самый часто попадающийся случай - снизу глазки и сверху глазки. Ставим обоими глазками\n        от себя.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_3.xml\"></p>\n        <p><a href=\"rg2://ytplay?time=6:38&link=J7hNGHsQOtI&alg=R2_U'_(R2_U2_F2)_U'_R2\">Алгоритм:</a> <b>R2 U' (R2 U2 F2) U' R2</b></p>\n\n        <p>Или вариант алгоритма для ситуации, когда глазки обоих слоев смотрят на вас.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_10.xml\"></p>\n        <p><a href=\"rg2://ytplay?time=6:59&link=J7hNGHsQOtI&alg=R2_U'_(B2_U2_R2)_U'_R2\">Алгоритм:</a> <b>R2 U' (B2 U2 R2) U' R2</b></p>\n\n        <p><a href=\"rg2://ytplay?time=7:05&link=J7hNGHsQOtI\"><b>2.2. PBL #4</b></a></p>\n\n        <p>Снизу глазки, сверху нет глазок. Нижними глазками от себя.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_4.xml\"></p>\n        <p><a href=\"rg2://ytplay?time=7:21&link=J7hNGHsQOtI&alg=(R_U'_F)_U2_(F'_U_R')\">Алгоритм:</a> <b>(R U' F) U2 (F' U R')</b></p>\n\n        <p>Или вариант алгоритма для ситуации, когда глазки нижнего слоя смотрят на вас.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_11.xml\"></p>\n        <p><a href=\"rg2://ytplay?time=7:18&link=J7hNGHsQOtI&alg=(R_U_R_U')_B2_(U_R'_U'_R')\">Алгоритм:</a> <b>(R U R U') B2 (U R' U' R')</b></p>\n\n        <p><a href=\"rg2://ytplay?time=7:25&link=J7hNGHsQOtI\"><b>2.3. PBL #5</b></a></p>\n\n        <p>Снизу глазки, сверху все собрано. Можно перевернуть и сделать любой алгоритм из PBL #1, но лучше так.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_5.xml\"></p>\n        <p><a href=\"rg2://ytplay?time=7:37&link=J7hNGHsQOtI&alg=R'_U_L'_U'_R2_U'_R'_U2_R_U'\">Алгоритм:</a> <b>R' U L' U' R2 U' R' U2 R U'</b></p>\n\n        <p><a href=\"rg2://ytplay?time=5:11&link=J7hNGHsQOtI\">3. Нижний слой не собран, но глазок нет.</a></p>\n\n        <p><a href=\"rg2://ytplay?time=5:22&link=J7hNGHsQOtI\"><b>3.1. PBL #6</b></a></p>\n\n        <p>Снизу нет глазок, сверху глазки. Ставим верхний слой глазками (блоком) к себе.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_6.xml\"></p>\n        <p><a href=\"rg2://ytplay?time=5:32&link=J7hNGHsQOtI&alg=(R'_F_R')_F2_(R_U'_R)\">Алгоритм:</a> <b>(R' F R') F2 (R U' R)</b><br/>\n        или <b>(R U' R) B2 (R' B R')</b><br/>\n        или <b>(R U' L) U2 (R' U L')</b></p>\n\n        <p><a href=\"rg2://ytplay?time=5:35&link=J7hNGHsQOtI\"><b>3.2. PBL #7</b></a></p>\n\n        <p>Глазок нет ни сверху, ни снизу. Самая простая, но и самая редкая ситуация. Алгоритм один,\n        но два варианта его выполнения.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_7.xml\"></p>\n        <p><a href=\"rg2://ytplay?time=5:42&link=J7hNGHsQOtI&alg=R_L_U2_R'_L'\">Алгоритм:</a> <b>R L U2 R' L'</b><br/>\n        по сути это: <b>R2 B2 R2</b></p>\n\n        <p><a href=\"rg2://ytplay?time=5:46&link=J7hNGHsQOtI\"><b>3.4. PBL #8</b></a></p>\n\n        <p>Сверху слой собран, снизу нет глазок. Можно перевернуть кубик и сделать Австралию,\n        а можно просто немного модифицировать алгоритм из PBL #2, по сути, объединив его с PBL #7.</p>\n        <p style=\"text-align:center\"><img src=\"ortega_3_8.xml\"></p>\n        <p><a href=\"rg2://ytplay?time=5:46&link=J7hNGHsQOtI&alg=(R_U'_R'_U')_F2_(U'_R_U_R')_D_(F2)_R2\">Алгоритм:</a> <b>(R U' R' U') F2 (U' R U R') D (F2) R2</b></p>\n\n    "
- },
- {
   "offset": 552591,
   "data_offset": 552592,
   "end": 552626,
@@ -34024,14 +33768,6 @@
   "text": "TRADE;"
  },
  {
-  "offset": 573269,
-  "data_offset": 573270,
-  "end": 573275,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "cll_1"
- },
- {
   "offset": 573275,
   "data_offset": 573276,
   "end": 573289,
@@ -34654,14 +34390,6 @@
   "length": 6,
   "encoding": "latin1",
   "text": "boxdl;"
- },
- {
-  "offset": 586142,
-  "data_offset": 586143,
-  "end": 586187,
-  "length": 22,
-  "encoding": "utf16le",
-  "text": "Глазки (U-OLL) Хэтчбек"
  },
  {
   "offset": 586187,
@@ -35670,14 +35398,6 @@
   "length": 11,
   "encoding": "latin1",
   "text": "complement;"
- },
- {
-  "offset": 588878,
-  "data_offset": 588880,
-  "end": 590016,
-  "length": 568,
-  "encoding": "utf16le",
-  "text": "        <p>Первая пара Противоположная, а вторая Одинаковая, значит это\n        <a href=\"rg2://ytplay?time=3:07&link=n06bmpfoTJk\">Рыбка ПОп.</a> Довольно непростой для\n        исполнения алгоритм.</p>\n        <p style=\"text-align:center\"><img src=\"cll_3.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=3:11&link=n06bmpfoTJk&alg=U_(R'_F_R2_F'_R)_(U2_R'_U'_R2)\">Алгоритм:</a> <b>U (R' F R2 F' R) (U2 R' U' R2)</b></p>\n\n        <p>Или: <b>R U R' U R' F R F' R U2 R'</b></p>\n\n        <p>Как смоделировать: выполнить Акулу ПОп. <b>R U2 R' U' R U' F R F' U' R'</b></p>\n    "
  },
  {
   "offset": 590016,
@@ -37966,14 +37686,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "selectPosition"
- },
- {
-  "offset": 605394,
-  "data_offset": 605395,
-  "end": 605425,
-  "length": 15,
-  "encoding": "utf16le",
-  "text": "Этап 3. PLL 2x2"
  },
  {
   "offset": 605425,
@@ -41216,14 +40928,6 @@
   "text": "basic_skewb_4"
  },
  {
-  "offset": 639395,
-  "data_offset": 639397,
-  "end": 640779,
-  "length": 691,
-  "encoding": "utf16le",
-  "text": "        <p>Ускорений для кубика 2х2 в данном цикле всего 2.\n        Первое ускорение сборки кубика 2х2 по сути является просто фингертриксом к ситуации HTB+.\n        Как его выполнять смотрите <a href=\"rg2://ytplay?time=4:20&link=qABZj6WzWAc\">в видео.</a><br/>\n        А вот так это выглядит <a href=\"rg2://ytplay?time=6:09&link=qABZj6WzWAc\">быстро.</a>\n        </p>\n\n        <p>Второе ускорение тоже сложно описать словами, суть его в том, о чем уже было сказано ранее.\n        Сборку надо начинать не с какой-то определенной стороны, а с той стороны с какой выгодно. Как\n        же определить эту сторону - <a href=\"rg2://ytplay?time=6:54&link=qABZj6WzWAc\">посмотрите в видео.</a></p>\n    "
- },
- {
   "offset": 640779,
   "data_offset": 640780,
   "end": 640785,
@@ -42126,14 +41830,6 @@
   "length": 19,
   "encoding": "latin1",
   "text": "BottomNavigationBar"
- },
- {
-  "offset": 650623,
-  "data_offset": 650624,
-  "end": 650658,
-  "length": 17,
-  "encoding": "utf16le",
-  "text": "Рыбка (Sune) СПам"
  },
  {
   "offset": 650658,
@@ -45768,14 +45464,6 @@
   "text": "package:rg2/views/learn/detail/bottom_nav_bar/buttons_container.dart"
  },
  {
-  "offset": 663045,
-  "data_offset": 663046,
-  "end": 663057,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "nLuMory7dSs"
- },
- {
   "offset": 663057,
   "data_offset": 663058,
   "end": 663063,
@@ -46480,14 +46168,6 @@
   "text": "⩺"
  },
  {
-  "offset": 669306,
-  "data_offset": 669307,
-  "end": 669359,
-  "length": 26,
-  "encoding": "utf16le",
-  "text": "Вертолет (Pi-OLL) СуперМэн"
- },
- {
   "offset": 669359,
   "data_offset": 669361,
   "end": 669445,
@@ -46798,14 +46478,6 @@
   "length": 25,
   "encoding": "latin1",
   "text": "setSupportMultipleWindows"
- },
- {
-  "offset": 676764,
-  "data_offset": 676766,
-  "end": 677614,
-  "length": 424,
-  "encoding": "utf16le",
-  "text": "        <p>Первая пара Одинаковая, а вторая Смежная, значит это\n        <a href=\"rg2://ytplay?time=3:47&link=n06bmpfoTJk\">Акула ОСь.</a></p>\n        <p style=\"text-align:center\"><img src=\"cll_6.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=3:54&link=n06bmpfoTJk&alg=U2_L'_U_R_U'_L_U_R'\">Алгоритм:</a> <b>U2 L' U R U' L U R'</b></p>\n\n        <p>Как смоделировать: выполнить Рыбку ОСь. <b>U2' R U' L' U R' U' L</b></p>\n    "
  },
  {
   "offset": 677614,
@@ -47424,14 +47096,6 @@
   "text": "recv "
  },
  {
-  "offset": 679590,
-  "data_offset": 679591,
-  "end": 679629,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "НТВ+ (H-OLL) Ортега"
- },
- {
   "offset": 679629,
   "data_offset": 679630,
   "end": 679677,
@@ -47454,14 +47118,6 @@
   "length": 63,
   "encoding": "latin1",
   "text": "package:flutter/src/material/animated_icons/animated_icons.dart"
- },
- {
-  "offset": 679766,
-  "data_offset": 679767,
-  "end": 679770,
-  "length": 3,
-  "encoding": "latin1",
-  "text": "CLL"
  },
  {
   "offset": 679770,
@@ -49560,14 +49216,6 @@
   "text": "_resourceInfo@14069316"
  },
  {
-  "offset": 699674,
-  "data_offset": 699675,
-  "end": 699715,
-  "length": 20,
-  "encoding": "utf16le",
-  "text": "Глазки (U-OLL) ЮнИкс"
- },
- {
   "offset": 699715,
   "data_offset": 699716,
   "end": 699733,
@@ -49846,14 +49494,6 @@
   "length": 38,
   "encoding": "latin1",
   "text": "init:_sqlite3_column_double@1504451396"
- },
- {
-  "offset": 700643,
-  "data_offset": 700644,
-  "end": 700655,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "sOh8FGBVx9o"
  },
  {
   "offset": 700655,
@@ -51000,28 +50640,12 @@
   "text": "_messageTopMargin@893011387"
  },
  {
-  "offset": 712859,
-  "data_offset": 712861,
-  "end": 713779,
-  "length": 459,
-  "encoding": "utf16le",
-  "text": "        <p>Две горизонтальных пары. Алгоритм называется\n        <a href=\"rg2://ytplay?time=18:18&link=n06bmpfoTJk\">Ортега.</a> Либо выполнить тройной Фруруф.</p>\n\n        <p style=\"text-align:center\"><img src=\"cll_40.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=18:23&link=n06bmpfoTJk&alg=F2_R'_F2_R2_U2'_R'_F2\">Алгоритм:</a> <b>F2 R' F2 R2 U2' R' F2</b></p>\n\n        <p>Как смоделировать: выполнить алгоритм еще раз. <b>F2 R' F2 R2 U2' R' F2</b></p>\n    "
- },
- {
   "offset": 713779,
   "data_offset": 713780,
   "end": 713793,
   "length": 13,
   "encoding": "latin1",
   "text": "get:textAlign"
- },
- {
-  "offset": 713793,
-  "data_offset": 713794,
-  "end": 713800,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_24"
  },
  {
   "offset": 714002,
@@ -58488,14 +58112,6 @@
   "text": "_trimTrailingPathSeparators@14069316"
  },
  {
-  "offset": 836735,
-  "data_offset": 836736,
-  "end": 836794,
-  "length": 29,
-  "encoding": "utf16le",
-  "text": "Вертолет (Pi-OLL) Коза-Ностра"
- },
- {
   "offset": 836794,
   "data_offset": 836795,
   "end": 836799,
@@ -59552,14 +59168,6 @@
   "text": "    <p>Теперь нам <a href=\"rg2://ytplay?time=11:36&link=Jy9OuYQuabI\">надо подружить</a> центры\n    среднего слоя с уже установленными ребрами. Сначала повернем верхнюю грань так, чтобы маленькие\n    боковые наклейки белых ребер совпали по цветам с центрами среднего слоя. Для этого просто\n    <a href=\"rg2://ytplay?time=11:56&link=Jy9OuYQuabI\">крутим крышу до тех пор,</a> пока одно какое-то\n    ребро не совпадет по цвету с каким-либо центром второго слоя. Остальные ребра совпадут по цветам\n    со своими центрами автоматически.</p>\n\n    <p>И теперь, если какие-то центры не совпадают с этими ребрами\n    <a href=\"rg2://ytplay?time=11:56&link=Jy9OuYQuabI\">по расположению,</a> то нужно их развернуть.</p>\n\n    <p>Для этого <a href=\"rg2://ytplay?time=12:43&link=Jy9OuYQuabI\">переворачиваем головоломку</a>\n    белым центром вниз и берем ее неверно ориентированным центром второго слоя справа. Поднимаем белое\n    ребро на верхнюю грань <b>(R2)</b>, уводим это ребро на переднюю грань <b>(U)</b> и теперь вращаем\n    правую грань так, чтобы у правого центра была хорошо видна наклейка и она была отлична от цвета\n    правой боковой наклейки белого ребра. Ну и теперь возвращаем наше белое ребро на свое место, т.е.\n    делаем <b>U’ R2</b>.</p>\n\n    <p><a href=\"rg2://ytplay?time=13:06&link=Jy9OuYQuabI&alg=R2_U_{R}_U'_R2\">Алгоритм:</a> <b>R2 U {R} U' R2</b></p>\n    "
  },
  {
-  "offset": 853844,
-  "data_offset": 853845,
-  "end": 853851,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_28"
- },
- {
   "offset": 853851,
   "data_offset": 853852,
   "end": 853870,
@@ -60000,14 +59608,6 @@
   "text": "_serviceInfoFilename@17205832"
  },
  {
-  "offset": 854805,
-  "data_offset": 854807,
-  "end": 861081,
-  "length": 3137,
-  "encoding": "utf16le",
-  "text": "        <p>Этот метод сборки кубика 2х2 был изобретён независимо друг от друга двумя людьми:\n        Victor Ortega и Josef Jelínek. Является наиболее популярным методом сборки куба 2х2\n        среднего уровня. Алгоритмы из данного метода вам очень пригодятся и в дальнейшем,\n        если вы будете изучать более продвинутые методы сборки CLL, EG-1, EG-2.</p>\n\n        <p>В основе данной обучалки лежит видео от Яна Корзюка и его подборка алгоритмов для данного метода.\n        Инструкции для распечатки вы можете найти в <a href=\"https://vk.com/rubikscube_vologda\">группе VK.</a></p>\n\n        <p>Сборку кубика данным методом можно разделить на три этапа.<br/>\n        1. Сборка одной стороны (не слоя).<br/>\n        2. Сборка противоположной стороны (OLL).<br/>\n        3. Перестановка элементов двух слоев (PBL).</p>\n\n        <p>На первом этапе необходимо собрать одну сторону, причем собрать целиком слой вовсе необязательно,\n        более того, я бы даже сказал нежелательно. Почему? Объясню на третьем этапе сборки.\n        Данный этап является абсолютно <a href=\"rg2://ytplay?time=1:16&link=J7hNGHsQOtI\">интуитивным,</a>\n        и нужно просто пробовать, собирать, смотреть\n        сборки других, и у вас все получится.\n        Пока же, надо понять, что любая сторона в отличие от первого слоя собирается максимум в пять ходов,\n        причем, в 99% случаев вам будет достаточно четырех ходов или меньше, а собирать ее лучше всего сразу на нижней стороне кубика.\n        И еще очень важное умение, которое необходимо освоить после сборки первой стороны - научиться\n        быстро понимать, какую пару элементов нижнего слоя\n        <a href=\"rg2://ytplay?time=2:19&link=J7hNGHsQOtI\">необходимо будет переставить</a>\n        на последнем этапе. Если вы уже умеете собирать кубик 2х2 методом Фридрих, или 3х3 методом Кима или методом\n        Ру, то вы уже представляете, что прежде всего надо понять есть ли где-то глазки (блок) на первом этаже.\n        Если глазок нет, значит надо переставить два любых элемента по-диагонали. Если есть одни\n        глазки, то два элемента, которые не входят в эти глазки. Ну и если глазок больше, чем одна штука,\n        значит они со всех четырех сторон, и переставлять ничего не требуется.</p>\n\n        <p>Небольшой совет, как легко определить ситуацию, по любым двум сторонам:</p>\n\n        <p>1. Если обе наклейки угла противоположны соседним наклейкам,</p>\n        <p style=\"text-align:center\"><img src=\"ortega_1_1.xml\"></p>\n\n        <p>значит глазок нет и нужна перестановка по-диагонали.</p>\n\n\n        <p>2. Если одна наклейка противоположна, а другая смежна,</p>\n        <p style=\"text-align:center\"><img src=\"ortega_1_2.xml\"></p>\n\n        <p>то глазки находятся напротив той стороны, где наклейки противоположны. Т.е. в данном случае\n        сзади.</p>\n\n        <p>При сборке первой стороны старайтесь изначально взять кубик так, чтобы в том случае,\n        <a href=\"rg2://ytplay?time=2:52&link=J7hNGHsQOtI\">когда у вас получаются глазки,</a>\n        они оказывались на задней стороне кубика. В этом случае вам не придется делать\n        перехваты перед выполнением третьего этапа.</p>\n\n    "
- },
- {
   "offset": 861081,
   "data_offset": 861082,
   "end": 861106,
@@ -60416,14 +60016,6 @@
   "text": "fisher_5"
  },
  {
-  "offset": 862240,
-  "data_offset": 862241,
-  "end": 862246,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "cll_6"
- },
- {
   "offset": 862246,
   "data_offset": 862247,
   "end": 862249,
@@ -60470,14 +60062,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "ŕ"
- },
- {
-  "offset": 862300,
-  "data_offset": 862302,
-  "end": 868754,
-  "length": 3226,
-  "encoding": "utf16le",
-  "text": "        <p>Как уже наверно понятно из названия, на данном этапе будем заниматься тем, что поставим\n            <a href=\"rg2://ytplay?time=0:28&link=FKsaAVXu6bI\">на свои места углы</a> на верхнем слое кубика.</p>\n            И для начала нам нужно поставить верхнюю грань так, чтобы какие-либо два угла были на своем\n            месте. Как это сделать можно <a href=\"rg2://ytplay?time=0:40&link=FKsaAVXu6bI\">посмотреть в видео.</a>\n            Или лучше посмотреть на каждый из четырех углов и понять на месте он или нет, если на месте\n            все четыре угла, например так:\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_2.xml\"></p>\n        <p>то сразу переходим к третьему этапу.<br/><br/>\n            Если же на месте только один или ни одного угла, то поворачиваем верхнюю грань по часовой стрелке и снова\n            смотрим на каждый из четырех углов. И повторяем так, до тех пор пока на своем месте не\n            <a href=\"rg2://ytplay?time=1:05&link=FKsaAVXu6bI\">окажутся два угла.</a> Вот это нам и нужно.\n            Вариантов расположения этих углов может быть только два:<br/>\n             1. Они стоят <a href=\"rg2://ytplay?time=2:50&link=FKsaAVXu6bI\">рядом друг с другом.</a><br/>\n             2. Они стоят <a href=\"rg2://ytplay?time=2:58&link=FKsaAVXu6bI\">по диагонали друг от друга.</a>\n        </p>\n        <p>1. Если уголки, стоящие на своих местах стоят <a href=\"rg2://ytplay?time=3:20&link=FKsaAVXu6bI\">рядом друг с другом.</a></p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_2_1.xml\"></p>\n\n        <p>То два других уголка надо поменять местами. Необходимо взять кубик этими стоящими НЕ на\n            своих местах углами к себе. И применить уже другой простой, но чуть более длинный\n            <a href=\"rg2://ytplay?time=3:38&link=FKsaAVXu6bI\">алгоритм:</a><br/>\n            Верхняя грань по часовой, поднимаем правую грань, верхняя грань обратно (против часовой),\n            поднимаем левую грань (против часовой), верхнюю грань снова по часовой, правую вниз (против часовой),\n            верхнюю назад (против часовой), левую грань обратно (по часовой) и доворот верхней грани\n            по часовой стрелке.<br/>\n            На языке формул это будет выглядеть так:<br/>\n            <b>U R U' L' U R' U' L U</b>\n        </p>\n        <p>2. Если уголки, стоящие на своих местах стоят <a href=\"rg2://ytplay?time=5:26&link=FKsaAVXu6bI\">по диагонали друг от друга.</a></p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_2_2.xml\"></p>\n        <p>Алгоритм выполнения в данном случае не меняется, необходимо лишь выполнить его два раза.\n        <a href=\"rg2://ytplay?time=5:26&link=FKsaAVXu6bI\">Первый раз</a> берем его любой стороной к себе\n        и после выполнения данного алгоритма, стоящие на своем месте углы у нас окажутся рядом, надо только\n        их найти. И как в предыдущем случае,\n        <a href=\"rg2://ytplay?time=5:26&link=FKsaAVXu6bI\">повернуть</a> не стоящими на своем месте углами к себе и\n        выполнить вышеприведенный\n        <a href=\"rg2://ytplay?time=5:26&link=FKsaAVXu6bI\">алгоритм</a> <b>U R U' L' U R' U' L U</b>.\n        </p>\n\n        <p>Если вам что-то непонятно из данного текста, то посмотрите полное видео ниже.</p>\n    "
  },
  {
   "offset": 868754,
@@ -61528,14 +61112,6 @@
   "text": "get:forward"
  },
  {
-  "offset": 874235,
-  "data_offset": 874236,
-  "end": 874242,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_14"
- },
- {
   "offset": 874242,
   "data_offset": 874243,
   "end": 874266,
@@ -62134,14 +61710,6 @@
   "length": 16,
   "encoding": "latin1",
   "text": "get:focusedChild"
- },
- {
-  "offset": 876089,
-  "data_offset": 876091,
-  "end": 877155,
-  "length": 532,
-  "encoding": "utf16le",
-  "text": "        <p>Две смежных пары, если смотреть как на все Глазки, или пара на правой грани, а слева разные наклейки.\n        Получается Ю-ОЛЛ с буквой П, поэтому <a href=\"rg2://ytplay?time=11:47&link=n06bmpfoTJk\">Глазки ЮПи.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_21.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=12:03&link=n06bmpfoTJk&alg=U_R'_F_U'_R_U'_R'_U2'_F2_R\">Алгоритм:</a> <b>U R' F U' R U' R' U2' F2 R</b></p>\n\n        <p>Как смоделировать: выполнить Ушки Кола. <b>U R' U R' F U' R U F2 R2</b></p>\n    "
  },
  {
   "offset": 877155,
@@ -63094,14 +62662,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "⦯"
- },
- {
-  "offset": 895594,
-  "data_offset": 895596,
-  "end": 896556,
-  "length": 480,
-  "encoding": "utf16le",
-  "text": "        <p>Если пара Одинаковых сзади, и Противоположные наклейки на передней грани, то это\n        <a href=\"rg2://ytplay?time=13:00&link=n06bmpfoTJk\">Ушки Ракета.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_28.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=13:11&link=n06bmpfoTJk&alg=R'_U'_F_R_F'_U_R_U'_R_U_R'\">Алгоритм:</a> <b>R' U' F R F' U R U' R U R'</b></p>\n\n        <p>Как смоделировать: выполнить Глазки Юникс. <b>U x R U' R U' R' U L' U' L</b></p>\n    "
  },
  {
   "offset": 896556,
@@ -64432,14 +63992,6 @@
   "text": "_kDecelerationRate@693443839"
  },
  {
-  "offset": 918283,
-  "data_offset": 918285,
-  "end": 919187,
-  "length": 451,
-  "encoding": "utf16le",
-  "text": "        <p>Пара Одинаковых слева и пара справа. Алгоритм называется\n        <a href=\"rg2://ytplay?time=14:28&link=n06bmpfoTJk\">Труба.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_30.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=14:41&link=n06bmpfoTJk&alg=F_U'_R_U2_R'_U'_F2_R_U_R'\">Алгоритм:</a> <b>F U' R U2 R' U' F2 R U R'</b></p>\n\n        <p>Как смоделировать: выполнить алгоритм еще раз. <b>F U' R U2 R' U' F2 R U R'</b></p>\n    "
- },
- {
   "offset": 919187,
   "data_offset": 919188,
   "end": 919207,
@@ -64814,14 +64366,6 @@
   "length": 130,
   "encoding": "latin1",
   "text": "_CompoundAnimation&Animation&AnimationLazyListenerMixin&AnimationLocalListenersMixin&AnimationLocalStatusListenersMixin@235411118."
- },
- {
-  "offset": 920261,
-  "data_offset": 920263,
-  "end": 921141,
-  "length": 439,
-  "encoding": "utf16le",
-  "text": "        <p> Сверху пара одинаковых, а справа пара Противоположных, значит это самый обычный\n        <a href=\"rg2://ytplay?time=14:12&link=n06bmpfoTJk\">Фруруф (Юла).</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_24.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=14:21&link=n06bmpfoTJk&alg=F_(R_U_R'_U')_F'\">Алгоритм:</a> <b>F (R U R' U') F'</b></p>\n\n        <p>Как смоделировать: выполнить алгоритм еще раз. <b></b></p>\n    "
  },
  {
   "offset": 921141,
@@ -68624,14 +68168,6 @@
   "text": "opacity"
  },
  {
-  "offset": 956408,
-  "data_offset": 956409,
-  "end": 956445,
-  "length": 18,
-  "encoding": "utf16le",
-  "text": "Носик (L-OLL) ОСел"
- },
- {
   "offset": 956445,
   "data_offset": 956446,
   "end": 956449,
@@ -68806,14 +68342,6 @@
   "length": 20,
   "encoding": "latin1",
   "text": "_mapPoint@1062395440"
- },
- {
-  "offset": 956846,
-  "data_offset": 956847,
-  "end": 956895,
-  "length": 24,
-  "encoding": "utf16le",
-  "text": "Вертолет (Pi-OLL) Правша"
  },
  {
   "offset": 956895,
@@ -69680,14 +69208,6 @@
   "text": "-12"
  },
  {
-  "offset": 959327,
-  "data_offset": 959329,
-  "end": 960219,
-  "length": 445,
-  "encoding": "utf16le",
-  "text": "        <p>Первая пара Противоположная, а вторая Смежная, значит это\n        <a href=\"rg2://ytplay?time=4:51&link=n06bmpfoTJk\">Рыбка ПСих.</a></p>\n        <p style=\"text-align:center\"><img src=\"cll_9.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=4:54&link=n06bmpfoTJk&alg=F_R_U_R'_U2'_F'_U'_R'_F_R\">Алгоритм:</a> <b>F R U R' U2' F' U' R' F R</b></p>\n\n        <p>Как смоделировать: выполнить Акулу СОс. <b>U2' R U2 R' U2 R' F R F'</b></p>\n    "
- },
- {
   "offset": 960219,
   "data_offset": 960220,
   "end": 960241,
@@ -69934,14 +69454,6 @@
   "length": 11,
   "encoding": "latin1",
   "text": "RenderTable"
- },
- {
-  "offset": 960831,
-  "data_offset": 960832,
-  "end": 960874,
-  "length": 21,
-  "encoding": "utf16le",
-  "text": "Вертолет (Pi-OLL) Мэн"
  },
  {
   "offset": 960874,
@@ -73344,14 +72856,6 @@
   "text": "Unexpected table element start tag (%(name)s) in the select in table phase."
  },
  {
-  "offset": 1004616,
-  "data_offset": 1004618,
-  "end": 1011660,
-  "length": 3521,
-  "encoding": "utf16le",
-  "text": "        <p>Тут все абсолютно аналогично этапу OLL из Фридрих для 2х2. Поскольку данный метод относится\n        к продвинутым методам сборки, то разворачивать углы пиф-пафами мы уже не будем. Поэтому\n        нам придется научится определять <a href=\"rg2://ytplay?time=3:52&link=J7hNGHsQOtI\">7 ситуаций</a>\n        и выполнять для каждой свой алгоритм. Можно использовать\n        базовые алгоритмы из OLL, более быстрые варианты из CMLL, а можно и еще более быстрые варианты,\n        которые приведены ниже.</p>\n\n        <p><b>1. Рыбка (Sune)</b></p>\n        <p style=\"text-align:center\"><img src=\"ortega_2_1.xml\"></p>\n\n        <p>Один из базовых OLL алгоритмов как для двушки (2х2), так и для трешки (3х3). И выполняется\n        соответственно так же, как и Рыбка в трешке. Очень рекомендую научится выполнять данный\n        алгоритм, да и все остальные, для разных начальных положений крыши. Например, для такого положения:</p>\n\n        <p style=\"text-align:center\"><img src=\"ortega_2_2.xml\"></p>\n        <p>Алгоритм: <b>(R U R' U) R U2 R'</b></p>\n\n        <p>Или для такого:</p>\n        <p style=\"text-align:center\"><img src=\"ortega_2_3.xml\"></p>\n        <p>Алгоритм: <b>(L U L' U) L U2 L'</b></p>\n\n        <p><b>2. Акула (AntiSune)</b></p>\n        <p style=\"text-align:center\"><img src=\"ortega_2_4.xml\"></p>\n\n        <p>Комбинацией этого и предыдущего алгоритмов, можно решить любую OLL-ситуцию в двушке и базовую в трешке, но\n        лучше все же выучить все семь базовых OLL алгоритмов и их упрощенные варианты для кубика 2х2.</p>\n\n        <p style=\"text-align:center\"><img src=\"ortega_2_5.xml\"></p>\n        <p>Алгоритм: <b>R' U' R U' R' U2 R</b></p>\n\n        <p><b>3. Ушки (T-OLL)</b></p>\n        <p style=\"text-align:center\"><img src=\"ortega_2_6.xml\"></p>\n\n        <p>Пиф-паф, из Лондона, крышу против, В Лондон.</p>\n\n        <p style=\"text-align:center\"><img src=\"ortega_2_7.xml\"></p>\n        <p>Алгоритм: <b>(R U R' U') F' U' F</b></p>\n\n        <p><b>4. Носик (L-OLL)</b></p>\n        <p style=\"text-align:center\"><img src=\"ortega_2_8.xml\"></p>\n\n        <p>Предыдущий алгоритм, только с двойными вращениями крыши на пиф-пафе.</p>\n\n        <p style=\"text-align:center\"><img src=\"ortega_2_9.xml\"></p>\n        <p>Алгоритм: <b>(R U2 R' U2') F' U' F</b></p>\n\n        <p><b>5. Глазки (U-OLL)</b></p>\n        <p style=\"text-align:center\"><img src=\"ortega_2_10.xml\"></p>\n\n        <p>Делаем простую \"букву Т с точкой\".</p>\n\n        <p style=\"text-align:center\"><img src=\"ortega_2_11.xml\"></p>\n        <p>Алгоритм: <b>F (R U R' U') F'</b></p>\n\n        <p>А для ситуации глазками направо, вместо пиф-пафа, делаем те же ходы, но начинаем с крыши.</p>\n\n        <p style=\"text-align:center\"><img src=\"ortega_2_16.xml\"></p>\n        <p>Алгоритм: <b>F (U R U' R') F'</b></p>\n\n        <p><b>6. Вертолет (Pi-OLL)</b></p>\n        <p style=\"text-align:center\"><img src=\"ortega_2_12.xml\"></p>\n\n        <p>Делаем обычный \"Вертолет\" для трешки или обычный \"Бумеранг 2-1\".</p>\n\n        <p style=\"text-align:center\"><img src=\"ortega_2_13.xml\"></p>\n        <p>Алгоритм: <b>R U2' R2' U' R2 U' R2' U2'</b><br/>\n        или <b>F (R U R' U')2 F'</b></p>\n\n        <p><b>7. НТВ+ (H-OLL)</b></p>\n        <p style=\"text-align:center\"><img src=\"ortega_2_14.xml\"></p>\n\n        <p>Классический вариант из трешки с тремя пиф-пафами тут не очень подходит, гораздо проще\n        сделать вот такой простой пятиходовый алгоритм.</p>\n\n        <p style=\"text-align:center\"><img src=\"ortega_2_15.xml\"></p>\n        <p>Алгоритм: <b>R2' U2' R U2' R2</b></p>\n\n    "
- },
- {
   "offset": 1011660,
   "data_offset": 1011661,
   "end": 1011663,
@@ -74064,14 +73568,6 @@
   "text": "𝒻"
  },
  {
-  "offset": 1019936,
-  "data_offset": 1019937,
-  "end": 1019943,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "ORTEGA"
- },
- {
   "offset": 1019943,
   "data_offset": 1019944,
   "end": 1019950,
@@ -74504,14 +74000,6 @@
   "text": "DeleteToLineBreakIntent"
  },
  {
-  "offset": 1021127,
-  "data_offset": 1021128,
-  "end": 1021134,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_30"
- },
- {
   "offset": 1021134,
   "data_offset": 1021135,
   "end": 1021161,
@@ -74798,14 +74286,6 @@
   "length": 11,
   "encoding": "latin1",
   "text": "UnsignedInt"
- },
- {
-  "offset": 1021836,
-  "data_offset": 1021837,
-  "end": 1021843,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_10"
  },
  {
   "offset": 1021843,
@@ -76550,14 +76030,6 @@
   "length": 7,
   "encoding": "latin1",
   "text": "expires"
- },
- {
-  "offset": 1045605,
-  "data_offset": 1045606,
-  "end": 1045611,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "cll_9"
  },
  {
   "offset": 1045611,
@@ -79286,14 +78758,6 @@
   "length": 31,
   "encoding": "latin1",
   "text": "_buildCupertinoSwitch@443328938"
- },
- {
-  "offset": 1083832,
-  "data_offset": 1083833,
-  "end": 1083865,
-  "length": 16,
-  "encoding": "utf16le",
-  "text": "Рыбка (Sune) ОП!"
  },
  {
   "offset": 1083865,
@@ -82096,14 +81560,6 @@
   "text": "_createDelegate@990001423"
  },
  {
-  "offset": 1111348,
-  "data_offset": 1111350,
-  "end": 1112464,
-  "length": 557,
-  "encoding": "utf16le",
-  "text": "        <p>Похоже на предыдущий, только пара Одинаковых располагается как БэкСлэш, а две оставшиеся\n        наклейки также противоположные. Соответственно, алгоритм называется\n        <a href=\"rg2://ytplay?time=15:56&link=n06bmpfoTJk\">Левша.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_34.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=16:03&link=n06bmpfoTJk&alg=F_U'_R'_F2_R_U'_F2_R_U2_R'\">Алгоритм:</a> <b>F U' R' F2 R U' F2 R U2 R'</b></p>\n\n        <p>Как смоделировать: выполнить Правшу. <b>R U2 R' U' R U R' U2' R' F R F'</b></p>\n    "
- },
- {
   "offset": 1112464,
   "data_offset": 1112465,
   "end": 1112496,
@@ -83816,14 +83272,6 @@
   "text": "SequenceParserExtension|&"
  },
  {
-  "offset": 1129053,
-  "data_offset": 1129054,
-  "end": 1129090,
-  "length": 36,
-  "encoding": "latin1",
-  "text": "assets/images/main_2x2/main2x2_2.png"
- },
- {
   "offset": 1129090,
   "data_offset": 1129091,
   "end": 1129101,
@@ -84486,14 +83934,6 @@
   "length": 25,
   "encoding": "latin1",
   "text": "whiteCupertino labelSmall"
- },
- {
-  "offset": 1147241,
-  "data_offset": 1147243,
-  "end": 1148665,
-  "length": 711,
-  "encoding": "utf16le",
-  "text": "        <p>В Ушках <a href=\"rg2://ytplay?time=10:22&link=n06bmpfoTJk\">первым делом смотрим</a> на\n        левую пару верхней и передней наклеек. А затем на правую пару верхней и передней наклеек.</p>\n\n        <p>Если первая пара Одинаковая, а вторая Противоположная, то это\n        <a href=\"rg2://ytplay?time=10:31&link=n06bmpfoTJk\">Ушки Печенька.</a>\n        Почему печенька - посмотрите в видео.</p>\n\n        <p style=\"text-align:center\"><img src=\"cll_25.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=10:50&link=n06bmpfoTJk&alg=U'_(R_U_R'_U')_(R'_F_R_F')\">Алгоритм:</a> <b>U' (R U R' U') (R' F R F')</b></p>\n\n        <p>Как смоделировать: выполнить Носик ПикСель. <b>U' (R U R' U') (R' F R F')</b></p>\n    "
  },
  {
   "offset": 1148665,
@@ -86016,14 +85456,6 @@
   "text": "⧉"
  },
  {
-  "offset": 1161339,
-  "data_offset": 1161340,
-  "end": 1161382,
-  "length": 21,
-  "encoding": "utf16le",
-  "text": "Носик (L-OLL) ПикСель"
- },
- {
   "offset": 1161382,
   "data_offset": 1161383,
   "end": 1161394,
@@ -86830,14 +86262,6 @@
   "length": 17,
   "encoding": "latin1",
   "text": " previousRoute - "
- },
- {
-  "offset": 1168152,
-  "data_offset": 1168153,
-  "end": 1168187,
-  "length": 17,
-  "encoding": "utf16le",
-  "text": "Ушки (T-OLL) Кола"
  },
  {
   "offset": 1168187,
@@ -88342,14 +87766,6 @@
   "length": 35,
   "encoding": "latin1",
   "text": "_anyDelegatesShouldReload@616081674"
- },
- {
-  "offset": 1188879,
-  "data_offset": 1188880,
-  "end": 1188920,
-  "length": 20,
-  "encoding": "utf16le",
-  "text": "Акула (AntiSune) ПОп"
  },
  {
   "offset": 1188920,
@@ -90952,14 +90368,6 @@
   "text": "_kDefaultSpring@647316757"
  },
  {
-  "offset": 1218212,
-  "data_offset": 1218213,
-  "end": 1218249,
-  "length": 18,
-  "encoding": "utf16le",
-  "text": "Ушки (T-OLL) Труба"
- },
- {
   "offset": 1218249,
   "data_offset": 1218250,
   "end": 1218256,
@@ -91848,14 +91256,6 @@
   "text": "get:_viewportExtent@531245603"
  },
  {
-  "offset": 1236337,
-  "data_offset": 1236339,
-  "end": 1237191,
-  "length": 426,
-  "encoding": "utf16le",
-  "text": "        <p>Первая пара Одинаковая, а вторая Смежная, значит это\n        <a href=\"rg2://ytplay?time=4:03&link=n06bmpfoTJk\">Рыбка ОСь.</a></p>\n        <p style=\"text-align:center\"><img src=\"cll_5.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=4:06&link=n06bmpfoTJk&alg=U2'_R_U'_L'_U_R'_U'_L\">Алгоритм:</a> <b>U2' R U' L' U R' U' L</b></p>\n\n        <p>Как смоделировать: выполнить Акулу ОСь. <b>U2 L' U R U' L U R'</b></p>\n    "
- },
- {
   "offset": 1237191,
   "data_offset": 1237192,
   "end": 1237211,
@@ -92472,14 +91872,6 @@
   "text": "_getChild@888310585"
  },
  {
-  "offset": 1238763,
-  "data_offset": 1238764,
-  "end": 1238806,
-  "length": 21,
-  "encoding": "utf16le",
-  "text": "Слепая сборка (Blind)"
- },
- {
   "offset": 1238806,
   "data_offset": 1238807,
   "end": 1238815,
@@ -93054,14 +92446,6 @@
   "length": 74,
   "encoding": "utf16le",
   "text": "checkBaseResourcesVersion - проверка версии ресурсов в базе, была версия: "
- },
- {
-  "offset": 1243476,
-  "data_offset": 1243478,
-  "end": 1244284,
-  "length": 403,
-  "encoding": "utf16le",
-  "text": "        <p>Две вертикальных пары. Алгоритм называется <a href=\"rg2://ytplay?time=18:01&link=n06bmpfoTJk\">БэтМэн.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_39.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=18:08&link=n06bmpfoTJk&alg=R2'_U2'_R_U2'_R2\">Алгоритм:</a> <b>R2' U2' R U2' R2</b></p>\n\n        <p>Как смоделировать: выполнить алгоритм еще раз. <b>R2' U2' R U2' R2</b></p>\n    "
  },
  {
   "offset": 1244284,
@@ -94544,14 +93928,6 @@
   "text": "▪"
  },
  {
-  "offset": 1256477,
-  "data_offset": 1256478,
-  "end": 1256484,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_22"
- },
- {
   "offset": 1256484,
   "data_offset": 1256485,
   "end": 1256494,
@@ -95392,14 +94768,6 @@
   "text": "_initBlur@16065589"
  },
  {
-  "offset": 1258645,
-  "data_offset": 1258647,
-  "end": 1259533,
-  "length": 443,
-  "encoding": "utf16le",
-  "text": "        Первая пара Смежная, а вторая Одинаковая, значит это <a href=\"rg2://ytplay?time=7:11&link=n06bmpfoTJk\">Носик СОль.</a>\n        <p style=\"text-align:center\"><img src=\"cll_14.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=7:23&link=n06bmpfoTJk&alg=U'_R_U2'_R2'_F_R_F'_R_U2'_R'\">Алгоритм:</a> <b>U' R U2' R2' F R F' R U2' R'</b></p>\n\n        <p>Как смоделировать: выполнить алгоритм еще раз. <b>U' R U2' R2' F R F' R U2' R'</b></p>\n    "
- },
- {
   "offset": 1259533,
   "data_offset": 1259534,
   "end": 1259543,
@@ -95566,14 +94934,6 @@
   "length": 13,
   "encoding": "latin1",
   "text": "get:alignment"
- },
- {
-  "offset": 1262049,
-  "data_offset": 1262050,
-  "end": 1262056,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_35"
  },
  {
   "offset": 1262056,
@@ -96062,14 +95422,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "⥟"
- },
- {
-  "offset": 1268631,
-  "data_offset": 1268632,
-  "end": 1268690,
-  "length": 29,
-  "encoding": "utf16le",
-  "text": "Противоположная сторона (OLL)"
  },
  {
   "offset": 1268690,
@@ -98152,14 +97504,6 @@
   "text": "add_jms"
  },
  {
-  "offset": 1289750,
-  "data_offset": 1289751,
-  "end": 1289799,
-  "length": 24,
-  "encoding": "utf16le",
-  "text": "Вертолет (Pi-OLL) Якудза"
- },
- {
   "offset": 1289799,
   "data_offset": 1289800,
   "end": 1289819,
@@ -99494,14 +98838,6 @@
   "length": 19,
   "encoding": "latin1",
   "text": "LookupCharPredicate"
- },
- {
-  "offset": 1302229,
-  "data_offset": 1302231,
-  "end": 1303215,
-  "length": 492,
-  "encoding": "utf16le",
-  "text": "        <p>Пара Одинаковых стоит по-диагонали (Слэш), две оставшиеся противоположные. Алгоритм\n        называется <a href=\"rg2://ytplay?time=15:36&link=n06bmpfoTJk\">Правша.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_33.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=15:49&link=n06bmpfoTJk&alg=R_U2_R'_U'_R_U_R'_U2'_R'_F_R_F'\">Алгоритм:</a> <b>R U2 R' U' R U R' U2' R' F R F'</b></p>\n\n        <p>Как смоделировать: выполнить Левшу. <b>F U' R' F2 R U' F2 R U2 R'</b></p>\n    "
  },
  {
   "offset": 1303215,
@@ -101126,14 +100462,6 @@
   "length": 7,
   "encoding": "latin1",
   "text": "Sqlite3"
- },
- {
-  "offset": 1317819,
-  "data_offset": 1317820,
-  "end": 1317832,
-  "length": 12,
-  "encoding": "latin1",
-  "text": "ADVANCED_2X2"
  },
  {
   "offset": 1317832,
@@ -104488,14 +103816,6 @@
   "text": "plugins.flutter.io/path_provider_macos"
  },
  {
-  "offset": 1352165,
-  "data_offset": 1352167,
-  "end": 1353049,
-  "length": 441,
-  "encoding": "utf16le",
-  "text": "        <p>Если первая пара Противоположная, а вторая Одинаковая, то это\n        <a href=\"rg2://ytplay?time=11:23&link=n06bmpfoTJk\">Ушки Брауни.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_26.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=11:30&link=n06bmpfoTJk&alg=(R_U_R'_U')_F'_U'_F\">Алгоритм:</a> <b>(R U R' U') F' U' F</b></p>\n\n        <p>Как смоделировать: выполнить Носик ПОинт. <b>F' (R U R' U') R' F R</b></p>\n    "
- },
- {
   "offset": 1353049,
   "data_offset": 1353050,
   "end": 1353057,
@@ -105304,14 +104624,6 @@
   "text": "⋹̸"
  },
  {
-  "offset": 1363713,
-  "data_offset": 1363715,
-  "end": 1364977,
-  "length": 631,
-  "encoding": "utf16le",
-  "text": "        <p>Первая пара Смежная, а вторая Одинаковая, значит это\n        <a href=\"rg2://ytplay?time=4:36&link=n06bmpfoTJk\">Акула СОс.</a>\n        В отличие от других пар Рыбка/Акула, при выполнении данного алгоритма на собранном кубике\n        получится <a href=\"rg2://ytplay?time=4:15&link=n06bmpfoTJk\">Рыбка ПСих,</a> а не СОс.</p>\n        <p style=\"text-align:center\"><img src=\"cll_8.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=4:40&link=n06bmpfoTJk&alg=U2'_R_U2_R'_U2_R'_F_R_F'\">Алгоритм:</a> <b>U2' R U2 R' U2 R' F R F'</b></p>\n\n        <p>Как смоделировать: выполнить Рыбку ПСих. <b>F R U R' U2' F' U' R' F R</b></p>\n    "
- },
- {
   "offset": 1364977,
   "data_offset": 1364978,
   "end": 1365009,
@@ -105398,14 +104710,6 @@
   "length": 23,
   "encoding": "latin1",
   "text": "_PendingImage@495034022"
- },
- {
-  "offset": 1365186,
-  "data_offset": 1365187,
-  "end": 1365193,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_18"
  },
  {
   "offset": 1365193,
@@ -106158,14 +105462,6 @@
   "length": 19,
   "encoding": "latin1",
   "text": "SemanticsAction.tap"
- },
- {
-  "offset": 1371044,
-  "data_offset": 1371045,
-  "end": 1371050,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "cll_5"
  },
  {
   "offset": 1371050,
@@ -109760,14 +109056,6 @@
   "text": "copyOnlyInherited"
  },
  {
-  "offset": 1438897,
-  "data_offset": 1438898,
-  "end": 1438904,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_26"
- },
- {
   "offset": 1438904,
   "data_offset": 1438905,
   "end": 1438926,
@@ -109942,14 +109230,6 @@
   "length": 80,
   "encoding": "latin1",
   "text": "__Float64ArrayView&_TypedListView&_DoubleListMixin&_TypedDoubleListMixin@7027147"
- },
- {
-  "offset": 1449958,
-  "data_offset": 1449959,
-  "end": 1449989,
-  "length": 15,
-  "encoding": "utf16le",
-  "text": "Этап 2. OLL 2x2"
  },
  {
   "offset": 1449989,
@@ -110430,14 +109710,6 @@
   "length": 16,
   "encoding": "latin1",
   "text": "init:preferences"
- },
- {
-  "offset": 1457841,
-  "data_offset": 1457842,
-  "end": 1457882,
-  "length": 20,
-  "encoding": "utf16le",
-  "text": "Метод для начинающих"
  },
  {
   "offset": 1457882,
@@ -111296,14 +110568,6 @@
   "text": "firebrick"
  },
  {
-  "offset": 1463641,
-  "data_offset": 1463642,
-  "end": 1463680,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "Ускоряем сборку 2x2"
- },
- {
   "offset": 1463680,
   "data_offset": 1463681,
   "end": 1463707,
@@ -111326,14 +110590,6 @@
   "length": 86,
   "encoding": "latin1",
   "text": "__RenderTextSelectionToolbarItemsLayout&RenderBox&ContainerRenderObjectMixin@456142888"
- },
- {
-  "offset": 1463827,
-  "data_offset": 1463829,
-  "end": 1464681,
-  "length": 426,
-  "encoding": "utf16le",
-  "text": "        Первая пара Противоположная, а вторая Одинаковая, значит это <a href=\"rg2://ytplay?time=11:00&link=n06bmpfoTJk\">Носик ПОинт.</a>\n        <p style=\"text-align:center\"><img src=\"cll_18.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=11:09&link=n06bmpfoTJk&alg=F'_(R_U_R'_U')_R'_F_R\">Алгоритм:</a> <b>F' (R U R' U') R' F R</b></p>\n\n        <p>Как смоделировать: выполнить Ушки Брауни. <b>(R U R' U') F' U' F</b></p>\n    "
  },
  {
   "offset": 1464681,
@@ -111462,14 +110718,6 @@
   "length": 126,
   "encoding": "latin1",
   "text": "Invalid arguments for 'resize' method sent to dev.flutter/channel-buffers (channel name must be less than 254 characters long)"
- },
- {
-  "offset": 1465044,
-  "data_offset": 1465045,
-  "end": 1465056,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "KSJJDXJVCtc"
  },
  {
   "offset": 1465056,
@@ -114742,14 +113990,6 @@
   "length": 11,
   "encoding": "latin1",
   "text": "addListener"
- },
- {
-  "offset": 1502160,
-  "data_offset": 1502162,
-  "end": 1503020,
-  "length": 429,
-  "encoding": "utf16le",
-  "text": "        Первая пара Противоположная, а вторая Смежная, значит это <a href=\"rg2://ytplay?time=9:57&link=n06bmpfoTJk\">Носик ПикСель.</a>\n        <p style=\"text-align:center\"><img src=\"cll_17.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=10:11&link=n06bmpfoTJk&alg=U_R'_U2'_R_U2'_F_R_F'\">Алгоритм:</a> <b>U R' U2' R U2' F R F'</b></p>\n\n        <p>Как смоделировать: выполнить Ушки Печенька. <b>U' R U R' U' R' F R F'</b></p>\n    "
  },
  {
   "offset": 1503020,
@@ -118480,14 +117720,6 @@
   "text": "AnimationLocalListenersMixin"
  },
  {
-  "offset": 1542903,
-  "data_offset": 1542904,
-  "end": 1542976,
-  "length": 36,
-  "encoding": "utf16le",
-  "text": "Этап 3. Разворот углов верхнего слоя"
- },
- {
   "offset": 1542976,
   "data_offset": 1542977,
   "end": 1543009,
@@ -120048,14 +119280,6 @@
   "text": "lerpDouble"
  },
  {
-  "offset": 1579053,
-  "data_offset": 1579054,
-  "end": 1579060,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_36"
- },
- {
   "offset": 1579060,
   "data_offset": 1579061,
   "end": 1579067,
@@ -120824,14 +120048,6 @@
   "text": "package:win32/src/utils.dart"
  },
  {
-  "offset": 1582447,
-  "data_offset": 1582448,
-  "end": 1582454,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_12"
- },
- {
   "offset": 1582454,
   "data_offset": 1582455,
   "end": 1582458,
@@ -121054,14 +120270,6 @@
   "length": 16,
   "encoding": "latin1",
   "text": ", textBaseline: "
- },
- {
-  "offset": 1583022,
-  "data_offset": 1583023,
-  "end": 1583061,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "Этап 1. Нижний слой"
  },
  {
   "offset": 1583921,
@@ -121302,14 +120510,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "while parsing "
- },
- {
-  "offset": 1585514,
-  "data_offset": 1585516,
-  "end": 1590536,
-  "length": 2510,
-  "encoding": "utf16le",
-  "text": "        <p>Ну и теперь смотрим на кубик, что у нас получилось <a href=\"rg2://ytplay?time=1:10&link=KSJJDXJVCtc\">после 2-го этапа.</a>\n        И первое, что делаем - пытаемся найти какой-нибудь блок на верхнем слое, чаще всего этот блок\n        будет. И если он действительно есть, то ставим этим блоком налево и выполняем\n        <a href=\"rg2://ytplay?time=4:00&link=fwvKWr087bM\">Запад</a> или\n        <a href=\"rg2://ytplay?time=8:24&link=fwvKWr087bM\">Юг.</a> Заметьте, что совмещать блок\n        по цвету с нижней гранью вовсе необязательно, проще совместить верхнюю грань с нижней уже\n        после выполнения алгоритма (выполнить так называемый <a href=\"rg2://ytplay?time=4:56&link=4nSnsav3bIU\">AUF</a>)</p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_3_1.xml\"><img src=\"v2x2_adv_3_2.xml\"></p>\n\n        <p>\n        <b>Алгоритм Запад: (R U R' U') (R' F R2 U' R' U') (R U R' F')</b><br/>\n        <b>Алгоритм Юг: (R U R' F') (R U R' U') (R' F R2 U' R' U')</b><br/><br/>\n\n        Для тех, кто еще не знает данных алгоритмов, но знаком с методикой для начинающих кубика 3х3,\n        есть еще один способ решить данную ситуацию. Повернуть верхнюю грань блоком к себе и выполнить\n        алгоритм 8-го этапа <a href=\"rg2://ytplay?time=4:27&link=oU5LJmWefDw\">(Убийство в Лондоне).</a>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_3_4.xml\"></p>\n\n        <b>Алгоритм: R' U2 R U2 R' F (R U R' U') R' F' R2 U'</b><br/><br/>\n\n        Если же блока нет, то без разницы как повернута верхняя грань, надо выполнить алгоритм\n        <a href=\"rg2://ytplay?time=9:35&link=B3iSPvlr7PA\">Австралия.</a>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_3_3.xml\"></p>\n\n        <p><b>Алгоритм Австралия: (F R) (U' R' U' R U R' F') (R U R' U') (R' F R F')</b><br/><br/>\n\n        P.S. Если вы еще не знаете алгоритм Австралия, то ситуацию без блока можно решить выполнив\n        два раза Убийцу, Запад или Юг. Как и в Простой методике (когда мы ставили на место уголки) первый\n        раз, без разницы из какого положения. А второй раз, уже поставив блоком как надо. Заодно можете\n        оценить на сколько меньше времени вы тратите на определение ситуации, чем на втором этапе\n        Простой методики, где приходится: осматривать каждый угол со всех сторон, сравнивать с\n        цветами угла на нижнем слое, крутить крышу, если только один элемент на своем месте и т.д.\n        Тут же определение ситуации занимает не больше 3 секунд, а при наличии небольшого опыта - меньше секунды.\n        </p>\n    "
  },
  {
   "offset": 1590536,
@@ -124272,14 +123472,6 @@
   "text": "scheduleMicrotask"
  },
  {
-  "offset": 1623517,
-  "data_offset": 1623518,
-  "end": 1623524,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_41"
- },
- {
   "offset": 1623524,
   "data_offset": 1623525,
   "end": 1623576,
@@ -124728,14 +123920,6 @@
   "text": "100%"
  },
  {
-  "offset": 1629206,
-  "data_offset": 1629207,
-  "end": 1629217,
-  "length": 10,
-  "encoding": "latin1",
-  "text": "v2x2_adv_1"
- },
- {
   "offset": 1629217,
   "data_offset": 1629218,
   "end": 1629242,
@@ -124942,14 +124126,6 @@
   "length": 35,
   "encoding": "latin1",
   "text": "_saveCurrentResultToBase@1308082624"
- },
- {
-  "offset": 1629943,
-  "data_offset": 1629944,
-  "end": 1629956,
-  "length": 12,
-  "encoding": "latin1",
-  "text": "v2x2_begin_1"
  },
  {
   "offset": 1629956,
@@ -125230,14 +124406,6 @@
   "length": 12,
   "encoding": "utf16le",
   "text": "Зад жирно по"
- },
- {
-  "offset": 1633167,
-  "data_offset": 1633168,
-  "end": 1633179,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "MCwDjDgDsxk"
  },
  {
   "offset": 1633179,
@@ -128918,14 +128086,6 @@
   "length": 50,
   "encoding": "latin1",
   "text": "dev.flutter.pigeon.WebViewClientFlutterApi.dispose"
- },
- {
-  "offset": 1673305,
-  "data_offset": 1673306,
-  "end": 1673346,
-  "length": 20,
-  "encoding": "utf16le",
-  "text": "Акула (AntiSune) ОСь"
  },
  {
   "offset": 1673346,
@@ -132784,14 +131944,6 @@
   "text": "F R2"
  },
  {
-  "offset": 1769664,
-  "data_offset": 1769665,
-  "end": 1769697,
-  "length": 16,
-  "encoding": "utf16le",
-  "text": "Рыбка (Sune) СОс"
- },
- {
   "offset": 1769697,
   "data_offset": 1769698,
   "end": 1769728,
@@ -134198,14 +133350,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "ď"
- },
- {
-  "offset": 1778344,
-  "data_offset": 1778345,
-  "end": 1778377,
-  "length": 16,
-  "encoding": "utf16le",
-  "text": "Рыбка (Sune) ОСь"
  },
  {
   "offset": 1778377,
@@ -137040,14 +136184,6 @@
   "text": "init:_stateExpando@91507722"
  },
  {
-  "offset": 1818680,
-  "data_offset": 1818681,
-  "end": 1818693,
-  "length": 12,
-  "encoding": "latin1",
-  "text": "v2x2_begin_2"
- },
- {
   "offset": 1818693,
   "data_offset": 1818694,
   "end": 1818714,
@@ -138240,14 +137376,6 @@
   "text": "get:_digits@0150898"
  },
  {
-  "offset": 1846449,
-  "data_offset": 1846450,
-  "end": 1846455,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "cll_4"
- },
- {
   "offset": 1846455,
   "data_offset": 1846456,
   "end": 1846461,
@@ -138934,14 +138062,6 @@
   "length": 27,
   "encoding": "latin1",
   "text": "whiteRedwoodCity labelSmall"
- },
- {
-  "offset": 1848301,
-  "data_offset": 1848302,
-  "end": 1848344,
-  "length": 21,
-  "encoding": "utf16le",
-  "text": "Акула (AntiSune) ПСих"
  },
  {
   "offset": 1848344,
@@ -142896,14 +142016,6 @@
   "text": "resume"
  },
  {
-  "offset": 1891962,
-  "data_offset": 1891963,
-  "end": 1891974,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "igBNp6IVDW4"
- },
- {
   "offset": 1891974,
   "data_offset": 1891975,
   "end": 1892001,
@@ -143366,14 +142478,6 @@
   "length": 62,
   "encoding": "latin1",
   "text": "package:get/get_utils/src/extensions/internacionalization.dart"
- },
- {
-  "offset": 1893219,
-  "data_offset": 1893220,
-  "end": 1893268,
-  "length": 24,
-  "encoding": "utf16le",
-  "text": "Этап 1. FL (First Layer)"
  },
  {
   "offset": 1893268,
@@ -143920,14 +143024,6 @@
   "text": "set:badAnswerWaiting"
  },
  {
-  "offset": 1895722,
-  "data_offset": 1895723,
-  "end": 1895729,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_33"
- },
- {
   "offset": 1895729,
   "data_offset": 1895730,
   "end": 1895749,
@@ -143958,14 +143054,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "↚"
- },
- {
-  "offset": 1895801,
-  "data_offset": 1895802,
-  "end": 1895805,
-  "length": 3,
-  "encoding": "latin1",
-  "text": "cll"
  },
  {
   "offset": 1895805,
@@ -144800,14 +143888,6 @@
   "text": "_resolve@555065309"
  },
  {
-  "offset": 1913416,
-  "data_offset": 1913417,
-  "end": 1913453,
-  "length": 36,
-  "encoding": "latin1",
-  "text": "assets/images/main_2x2/main2x2_5.png"
- },
- {
   "offset": 1913453,
   "data_offset": 1913454,
   "end": 1913458,
@@ -144896,14 +143976,6 @@
   "text": "GetNavigation|get#mediaQuery"
  },
  {
-  "offset": 1913664,
-  "data_offset": 1913665,
-  "end": 1913672,
-  "length": 7,
-  "encoding": "latin1",
-  "text": "main2x2"
- },
- {
   "offset": 1913672,
   "data_offset": 1913673,
   "end": 1913709,
@@ -144982,14 +144054,6 @@
   "length": 7,
   "encoding": "latin1",
   "text": "dlcrop;"
- },
- {
-  "offset": 1913846,
-  "data_offset": 1913847,
-  "end": 1913858,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "J7hNGHsQOtI"
  },
  {
   "offset": 1913858,
@@ -146512,14 +145576,6 @@
   "text": "only the logical addressing model is supported"
  },
  {
-  "offset": 1944825,
-  "data_offset": 1944827,
-  "end": 1945869,
-  "length": 521,
-  "encoding": "utf16le",
-  "text": "        <p>Первая пара Смежная, а вторая Противоположная, значит это\n        <a href=\"rg2://ytplay?time=5:46&link=n06bmpfoTJk\">Рыбка СПам.</a></p>\n        <p style=\"text-align:center\"><img src=\"cll_11.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=5:47&link=n06bmpfoTJk&alg=(R_U'_R_U')_(R'_U_R'_U')_F_R'_F'\">Алгоритм:</a> <b>(R U' R U') (R' U R' U') F R' F'</b><br/>\n        или <b>(R U' R U') (R' U R' U') y R U' R'</b></p>\n\n        <p>Как смоделировать: выполнить Акулу СПам. <b>F R F' U R U' R U R' U R'</b></p>\n    "
- },
- {
   "offset": 1945869,
   "data_offset": 1945870,
   "end": 1945916,
@@ -146734,14 +145790,6 @@
   "length": 10,
   "encoding": "latin1",
   "text": "font-style"
- },
- {
-  "offset": 1952340,
-  "data_offset": 1952341,
-  "end": 1952347,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_13"
  },
  {
   "offset": 1952347,
@@ -148424,14 +147472,6 @@
   "text": "get:operatingSystem"
  },
  {
-  "offset": 1971902,
-  "data_offset": 1971904,
-  "end": 1972790,
-  "length": 443,
-  "encoding": "utf16le",
-  "text": "        Первая пара Одинаковая, а вторая Смежная, значит это <a href=\"rg2://ytplay?time=8:58&link=n06bmpfoTJk\">Носик ОСел.</a>\n        <p style=\"text-align:center\"><img src=\"cll_16.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=9:08&link=n06bmpfoTJk&alg=R_U2'_R2'_F2_R_U_R'_F2_R_F'\">Алгоритм:</a> <b>R U2' R2' F2 R U R' F2 R F'</b></p>\n\n        <p>Как смоделировать: выполнить Глазки Cлэш. <b>(R' F R U') y' (R U2 R' U' R U2 R')</b></p>\n    "
- },
- {
   "offset": 1972790,
   "data_offset": 1972791,
   "end": 1972822,
@@ -148790,14 +147830,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "⋕"
- },
- {
-  "offset": 1973795,
-  "data_offset": 1973796,
-  "end": 1973802,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_20"
  },
  {
   "offset": 1973802,
@@ -149318,14 +148350,6 @@
   "length": 3,
   "encoding": "latin1",
   "text": "-22"
- },
- {
-  "offset": 1975949,
-  "data_offset": 1975950,
-  "end": 1975984,
-  "length": 17,
-  "encoding": "utf16le",
-  "text": "НТВ+ (H-OLL) Майа"
  },
  {
   "offset": 1975984,
@@ -154008,14 +153032,6 @@
   "text": "notPasteable"
  },
  {
-  "offset": 2057364,
-  "data_offset": 2057365,
-  "end": 2057375,
-  "length": 10,
-  "encoding": "latin1",
-  "text": "v2x2_adv_2"
- },
- {
   "offset": 2057375,
   "data_offset": 2057376,
   "end": 2057408,
@@ -156344,14 +155360,6 @@
   "text": "SqfliteBatch."
  },
  {
-  "offset": 2069385,
-  "data_offset": 2069387,
-  "end": 2070389,
-  "length": 501,
-  "encoding": "utf16le",
-  "text": "        <p>Пара Одинаковых справа, а слева пара Противоположных наклеек. Алгоритм называется\n        <a href=\"rg2://ytplay?time=17:40&link=n06bmpfoTJk\">Инь-Ян.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_38.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=17:42&link=n06bmpfoTJk&alg=(R_U_R'_U2'_R_U2'_R'_U)_y'_(R'_U'_R)\">Алгоритм:</a> <b>(R U R' U2' R U2' R' U) y' (R' U' R)</b></p>\n\n        <p>Как смоделировать: выполнить СуперМэна. <b>(U' R U' R U' R' U R') y (R U2 R')</b></p>\n    "
- },
- {
   "offset": 2070389,
   "data_offset": 2070390,
   "end": 2070405,
@@ -156846,14 +155854,6 @@
   "length": 72,
   "encoding": "latin1",
   "text": "__RenderDecoration&RenderBox&SlottedContainerRenderObjectMixin@402019562"
- },
- {
-  "offset": 2071550,
-  "data_offset": 2071551,
-  "end": 2071556,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "cll_3"
  },
  {
   "offset": 2071556,
@@ -157808,14 +156808,6 @@
   "text": "parsePartialKeyword"
  },
  {
-  "offset": 2101441,
-  "data_offset": 2101442,
-  "end": 2101453,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "2uzvYNbjx9E"
- },
- {
   "offset": 2101453,
   "data_offset": 2101454,
   "end": 2101503,
@@ -158478,14 +157470,6 @@
   "length": 18,
   "encoding": "latin1",
   "text": "_emptyList@0150898"
- },
- {
-  "offset": 2103301,
-  "data_offset": 2103303,
-  "end": 2104215,
-  "length": 456,
-  "encoding": "utf16le",
-  "text": "        Первая пара Одинаковая, а вторая Противоположная, значит это\n        <a href=\"rg2://ytplay?time=8:01&link=n06bmpfoTJk\">Носик ОПал.</a>\n        <p style=\"text-align:center\"><img src=\"cll_15.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=8:11&link=n06bmpfoTJk&alg=R'_U2_R_U'_R'_U2_R_U'_F_R_F'\">Алгоритм:</a> <b>R' U2 R U' R' U2 R U' F R F'</b></p>\n\n        <p>Как смоделировать: выполнить Глазки Бэкслэш. <b>U' R2 U R' U' R2 U' F' U2 F</b></p>\n    "
  },
  {
   "offset": 2104215,
@@ -162072,14 +161056,6 @@
   "text": "FollowerLayer."
  },
  {
-  "offset": 2157267,
-  "data_offset": 2157268,
-  "end": 2157274,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_40"
- },
- {
   "offset": 2157274,
   "data_offset": 2157275,
   "end": 2157295,
@@ -164846,14 +163822,6 @@
   "length": 21,
   "encoding": "latin1",
   "text": "createConnectionError"
- },
- {
-  "offset": 2203058,
-  "data_offset": 2203059,
-  "end": 2203065,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_16"
  },
  {
   "offset": 2203065,
@@ -171192,14 +170160,6 @@
   "text": "nativeCreateConnect"
  },
  {
-  "offset": 2269904,
-  "data_offset": 2269905,
-  "end": 2269911,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_34"
- },
- {
   "offset": 2269911,
   "data_offset": 2269912,
   "end": 2269937,
@@ -171464,14 +170424,6 @@
   "text": "_exceptionFromResponse@14069316"
  },
  {
-  "offset": 2270611,
-  "data_offset": 2270612,
-  "end": 2270652,
-  "length": 20,
-  "encoding": "utf16le",
-  "text": "Акула (AntiSune) ОП!"
- },
- {
   "offset": 2270652,
   "data_offset": 2270653,
   "end": 2270663,
@@ -171574,14 +170526,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "sameSitePolicy"
- },
- {
-  "offset": 2278470,
-  "data_offset": 2278472,
-  "end": 2279410,
-  "length": 469,
-  "encoding": "utf16le",
-  "text": "        <p>Похоже на Ракету, но пара Одинаковых наклеек на передней грани, значит это\n        <a href=\"rg2://ytplay?time=13:46&link=n06bmpfoTJk\">Бэг (Сумка).</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_29.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=13:55&link=n06bmpfoTJk&alg=R'_U_R_U2'_R2'_F_R_F'_R\">Алгоритм:</a> <b>R' U R U2' R2' F R F' R</b></p>\n\n        <p>Как смоделировать: выполнить алгоритм еще раз. <b>R' U R U2' R2' F R F' R</b></p>\n    "
  },
  {
   "offset": 2279410,
@@ -172720,14 +171664,6 @@
   "text": "fixedFontFamily"
  },
  {
-  "offset": 2286524,
-  "data_offset": 2286526,
-  "end": 2287766,
-  "length": 620,
-  "encoding": "utf16le",
-  "text": "        Для <a href=\"rg2://ytplay?time=6:12&link=n06bmpfoTJk\">Носиков (L-OLL)</a> первым делом смотрим на две верхние наклейки, а потом на левую\n        верхнюю и левую переднюю. Т.е. вот такой Носик (Смежные, Противоположные), будет\n        <a href=\"rg2://ytplay?time=6:38&link=n06bmpfoTJk\">Носик СПлин.</a>\n        <p style=\"text-align:center\"><img src=\"cll_13.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=6:46&link=n06bmpfoTJk&alg=R2'_U'_R_U2_R'_U2'_R_U'_R2\">Алгоритм:</a> <b>R2' U' R U2 R' U2' R U' R2</b></p>\n\n        <p>Как смоделировать: выполнить алгоритм еще раз. <b>R2' U' R U2 R' U2' R U' R2</b></p>\n\n    "
- },
- {
   "offset": 2287766,
   "data_offset": 2287767,
   "end": 2287769,
@@ -172982,14 +171918,6 @@
   "length": 13,
   "encoding": "latin1",
   "text": "get:dropChild"
- },
- {
-  "offset": 2293830,
-  "data_offset": 2293832,
-  "end": 2294820,
-  "length": 494,
-  "encoding": "utf16le",
-  "text": "        <p>Противополжный предыдущему: правая пара Противоположная, а левая Одинаковая. Алгоритм\n        называется <a href=\"rg2://ytplay?time=15:18&link=n06bmpfoTJk\">Коза-Ностра.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_32.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=15:25&link=n06bmpfoTJk&alg=R'_F'_R_U'_R'_F_U'_F_U_R\">Алгоритм:</a> <b>R' F' R U' R' F U' F U R</b></p>\n\n        <p>Как смоделировать: выполнить алгоритм еще раз. <b>R' F' R U' R' F U' F U R</b></p>\n    "
  },
  {
   "offset": 2294820,
@@ -174544,14 +173472,6 @@
   "text": "SlideAction"
  },
  {
-  "offset": 2312529,
-  "data_offset": 2312530,
-  "end": 2312536,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_39"
- },
- {
   "offset": 2312536,
   "data_offset": 2312537,
   "end": 2312545,
@@ -174654,14 +173574,6 @@
   "length": 34,
   "encoding": "latin1",
   "text": "WARNING!!! selected bottom item - "
- },
- {
-  "offset": 2312721,
-  "data_offset": 2312722,
-  "end": 2312760,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "Ушки (T-OLL) Ракета"
  },
  {
   "offset": 2312760,
@@ -175400,14 +174312,6 @@
   "text": "⋨"
  },
  {
-  "offset": 2346121,
-  "data_offset": 2346122,
-  "end": 2346133,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "qABZj6WzWAc"
- },
- {
   "offset": 2346133,
   "data_offset": 2346134,
   "end": 2346139,
@@ -175566,14 +174470,6 @@
   "length": 19,
   "encoding": "latin1",
   "text": "setSemanticsEnabled"
- },
- {
-  "offset": 2346474,
-  "data_offset": 2346475,
-  "end": 2346511,
-  "length": 36,
-  "encoding": "latin1",
-  "text": "assets/images/main_2x2/main2x2_1.png"
  },
  {
   "offset": 2346511,
@@ -176168,14 +175064,6 @@
   "text": "pre;"
  },
  {
-  "offset": 2348109,
-  "data_offset": 2348110,
-  "end": 2348116,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_21"
- },
- {
   "offset": 2348128,
   "data_offset": 2348129,
   "end": 2348185,
@@ -176222,14 +175110,6 @@
   "length": 15,
   "encoding": "latin1",
   "text": "RawKeyDownEvent"
- },
- {
-  "offset": 2348318,
-  "data_offset": 2348320,
-  "end": 2349308,
-  "length": 494,
-  "encoding": "utf16le",
-  "text": "        <p>Две пары с Одинаковыми наклейками стоящими крест накрест. Алгоритм называется\n        <a href=\"rg2://ytplay?time=17:09&link=n06bmpfoTJk\">СуперМэн.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_36.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=17:29&link=n06bmpfoTJk&alg=(U'_R_U'_R_U'_R'_U_R')_y_(R_U2_R')\">Алгоритм:</a> <b>(U' R U' R U' R' U R') y (R U2 R')</b></p>\n\n        <p>Как смоделировать: выполнить Инь-Ян. <b>(R U R' U2' R U2' R' U) y' (R' U' R)</b></p>\n    "
  },
  {
   "offset": 2349308,
@@ -176630,14 +175510,6 @@
   "length": 12,
   "encoding": "latin1",
   "text": "iso885981988"
- },
- {
-  "offset": 2350236,
-  "data_offset": 2350237,
-  "end": 2350321,
-  "length": 42,
-  "encoding": "utf16le",
-  "text": "    <p>Учимся собирать 2х2 вслепую.</p>\n  "
  },
  {
   "offset": 2350321,
@@ -177968,28 +176840,12 @@
   "text": "_RenderSliverMultiBoxAdaptor&RenderSliver&ContainerRenderObjectMixin@554211670"
  },
  {
-  "offset": 2370808,
-  "data_offset": 2370809,
-  "end": 2370847,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "Глазки (U-OLL) Cлэш"
- },
- {
   "offset": 2370847,
   "data_offset": 2370848,
   "end": 2370856,
   "length": 8,
   "encoding": "latin1",
   "text": "RawImage"
- },
- {
-  "offset": 2370856,
-  "data_offset": 2370858,
-  "end": 2371768,
-  "length": 455,
-  "encoding": "utf16le",
-  "text": "        <p>Первая пара Смежная, а вторая Противоположная, значит это\n        <a href=\"rg2://ytplay?time=5:28&link=n06bmpfoTJk\">Акула СПам.</a></p>\n        <p style=\"text-align:center\"><img src=\"cll_12.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=5:38&link=n06bmpfoTJk&alg=F_R_F'_U_R_U'_R_U_R'_U_R'\">Алгоритм:</a> <b>F R F' U R U' R U R' U R'</b></p>\n\n        <p>Как смоделировать: выполнить Рыбку СПам. <b>(R U' R U') (R' U R' U') F R' F'</b></p>\n    "
  },
  {
   "offset": 2371768,
@@ -179768,14 +178624,6 @@
   "text": "assets/images/trainers/pll_trainer/pll_test_2.svg"
  },
  {
-  "offset": 2410923,
-  "data_offset": 2410924,
-  "end": 2410958,
-  "length": 17,
-  "encoding": "utf16le",
-  "text": "Рыбка (Sune) ПСих"
- },
- {
   "offset": 2410958,
   "data_offset": 2410959,
   "end": 2410963,
@@ -180406,14 +179254,6 @@
   "length": 35,
   "encoding": "utf16le",
   "text": "Этап 2. Ориентация остальных углов."
- },
- {
-  "offset": 2412628,
-  "data_offset": 2412629,
-  "end": 2412659,
-  "length": 15,
-  "encoding": "utf16le",
-  "text": "Фридрих для 2х2"
  },
  {
   "offset": 2412659,
@@ -182016,14 +180856,6 @@
   "text": "basic_5x5_13"
  },
  {
-  "offset": 2437596,
-  "data_offset": 2437598,
-  "end": 2438596,
-  "length": 499,
-  "encoding": "utf16le",
-  "text": "        <p>Если первая пара Противоположная, и вторая Противоположная, то это\n        <a href=\"rg2://ytplay?time=12:14&link=n06bmpfoTJk\">Ушки Кола.</a>\n        Поскольку парный с Глазками ЮПи.</p>\n\n        <p style=\"text-align:center\"><img src=\"cll_27.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=12:22&link=n06bmpfoTJk&alg=U_R'_U_R'_F_U'_R_U_F2_R2\">Алгоритм:</a> <b>U R' U R' F U' R U F2 R2</b></p>\n\n        <p>Как смоделировать: выполнить Глазки ЮПи. <b>U R' F U' R U' R' U2' F2 R</b></p>\n    "
- },
- {
   "offset": 2438596,
   "data_offset": 2438597,
   "end": 2438626,
@@ -182086,14 +180918,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "FocusScopeNode"
- },
- {
-  "offset": 2438836,
-  "data_offset": 2438838,
-  "end": 2450646,
-  "length": 5904,
-  "encoding": "utf16le",
-  "text": "        <p>По сути кубик 2х2 является упрощенным вариантом кубика 3х3 у которого отсутствуют центры\n           и ребра, т.е. можно считать, что они всегда собраны. А есть только углы, поэтому для тех\n           кто уже умеет собирать кубик 3х3 не составит труда собрать 2х2. Для тех же, кто не умеет\n           собирать трешку, тоже есть хорошие новости, научиться собирать двушку гораздо проще.\n           Достаточно всего лишь двух алгоритмов.<br/>\n           Данная методика приведена в программе исключительно по причине краткости применяемых алгоритмов,\n           но как вы наверно понимаете, краткость не всегда означает удобство понимания и скорость\n           выполнения. В конце третьего этапа, я приведу преимущества и недостатки данной методики в сравнение с\n           методикой для начинающих на базе методики Максима Чечнева. А можете просто посмотреть 4, 7 и 9-ый\n           этапы методики для Начинающих кубика 3х3 от Максима (т.е. только те этапы где идет работа с углами).\n           Тем самым научившись собирать кубик 2х2. Итак все таки перейдем к методике от Cubeday.\n        </p>\n        <p>И первый из этих алгоритмов - <a href=\"rg2://ytplay?time=0:52&link=igBNp6IVDW4\"><b>пиф-паф</b>.</a><br/>\n            <b>Как его выполнять:</b> правая сторона по часовой, верхняя грань тоже по часовой, правую сторону назад (против\n            часовой), и верх назад (против часовой стрелки). На языке формул это выглядит как <b>(R U R' U')</b>.<br/>\n            Если не получается запомнить последовательность вращений, то посмотрите третий этап\n            <a href=\"rg2://ytplay?time=8:16&link=ku-FyZvD48Q\"><b>кубика 3х3 для начинающих</b></a> ,\n            там есть более веселое описание этого алгоритма.\n        </p>\n        <p>А теперь перейдем непосредственно к сборке, точнее к тому как применять <b>пиф-паф</b>, чтобы собрать\n            нижнюю сторону. Для начала ищем уголок на котором есть <a href=\"rg2://ytplay?time=2:08&link=igBNp6IVDW4\">белый, красный и зеленый цвет.</a>\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_1_1.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=2:16&link=igBNp6IVDW4\">Находим его,</a> и поворачиваем кубик\n            так, чтобы данный уголок оказался на нижнем слое, слева, близко к нам, да еще и\n            белой наклейкой вниз. <a href=\"rg2://ytplay?time=2:20&link=igBNp6IVDW4\">Т.е. вот так:</a>\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_1_2.xml\"></p>\n\n        <p>Далее, нам нужно найти другой уголок, в котором есть <a href=\"rg2://ytplay?time=2:36&link=igBNp6IVDW4\">белая и зеленая наклейки</a>\n            (те, которые смотрят на нас в уже установленном уголке).\n            Теперь, <a href=\"rg2://ytplay?time=2:42&link=igBNp6IVDW4\">ставим наш бело-зеленый уголок</a>,\n            который по совместительству будет еще и оранжевым, на верхний слой, справа от бело-красно-зеленого угла.\n            Как сказал бы Максим Чечнев: \"подгоняем к своей квартире\". Причем не важно,\n            куда у него будет смотреть белая наклейка (на нас, вправо или вверх). Например вот так:\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_1_3.xml\"></p>\n\n        <p>И <a href=\"rg2://ytplay?time=2:42&link=igBNp6IVDW4\">ставим угол на свое место</a> (заселяем в квартиру),\n            при помощи <b>пиф-пафов.</b> А место его (квартира) на нижнем слое, справа от бело-красно-зеленого угла.\n            Если угол встал на свое место, <a href=\"rg2://ytplay?time=2:52&link=igBNp6IVDW4\">но неправильно повернут,</a>\n            то значит необходимо выполнить пиф-паф <a href=\"rg2://ytplay?time=2:52&link=igBNp6IVDW4\">еще несколько раз,</a>\n            пока угол не окажется на своем месте и не будет повернут <a href=\"rg2://ytplay?time=3:18&link=igBNp6IVDW4\">как надо.</a>\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_1_4.xml\"></p>\n\n        <p>Следующим действием, будет <a href=\"rg2://ytplay?time=3:18&link=igBNp6IVDW4\">разворот кубика</a> собранным блоком слева.</p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_1_4.xml\">  => <img src=\"v2x2_begin_1_5.xml\"></p>\n\n        <p>Теперь начинаем искать третий элемент нашей нижней грани, он должен быть <a href=\"rg2://ytplay?time=3:18&link=igBNp6IVDW4\">бело-оранжевым,</a>\n            а по совместительству еще окажется и синим.\n            Находим, подгоняем его <a href=\"rg2://ytplay?time=3:18&link=igBNp6IVDW4\">к своей квартире.</a>\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_1_6.xml\"></p>\n\n        <p>Заселяем <a href=\"rg2://ytplay?time=3:18&link=igBNp6IVDW4\"><b>пиф-пафами</b>.</a>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_1_7.xml\"></p>\n\n        <p>Ну и остается поставить на место последний уголок, который будет бело-синим\n            (а по совместительству и еще красным). Опять же, разворачиваем кубик, так\n            чтобы его квартира была снизу справа.\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_1_7.xml\">  => <img src=\"v2x2_begin_1_8.xml\"></p>\n\n        <p>А сам уголок помещаем <a href=\"rg2://ytplay?time=4:02&link=igBNp6IVDW4\">над своей квартирой.</a>\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_1_9.xml\"></p>\n        <p>Заселяем <a href=\"rg2://ytplay?time=4:09&link=igBNp6IVDW4\"><b>пиф-пафами</b>.</a>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_1.xml\"></p>\n        <p>Profit!!!</p>\n\n        <p>Ну и еще немного подробнее о ситуациях, когда нужный нам уголок оказывается не на верхней\n        грани кубика, а внизу, можно <a href=\"rg2://ytplay?time=4:09&link=igBNp6IVDW4\">посмотреть тут.</a>\n        </p>\n\n        <p>Если вам что-то не понятно из данного текста, то посмотрите полное видео ниже.</p>\n\n        <p>P.S. По сути, данный этап является сразу четвертым этапом <b>Метода для начинающих\n        кубика 3х3</b>. Т.к. с ребрами нам работать в кубике 2х2 не нужно.</p>\n    "
  },
  {
   "offset": 2450646,
@@ -182448,14 +181272,6 @@
   "text": "set:mainAxisSize"
  },
  {
-  "offset": 2451577,
-  "data_offset": 2451578,
-  "end": 2451589,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "FKsaAVXu6bI"
- },
- {
   "offset": 2451589,
   "data_offset": 2451590,
   "end": 2451598,
@@ -182494,14 +181310,6 @@
   "length": 49,
   "encoding": "latin1",
   "text": "package:flutter/src/animation/tween_sequence.dart"
- },
- {
-  "offset": 2451743,
-  "data_offset": 2451745,
-  "end": 2452597,
-  "length": 426,
-  "encoding": "utf16le",
-  "text": "        <p>Две Одинаковые пары, Ю-ОЛЛ иксом, поэтому <a href=\"rg2://ytplay?time=12:37&link=n06bmpfoTJk\">ЮнИкс.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_22.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=12:47&link=n06bmpfoTJk&alg=U_x_R_U'_R_U'_R'_U_L'_U'_L\">Алгоритм:</a> <b>U x R U' R U' R' U L' U' L</b></p>\n\n        <p>Как смоделировать: выполнить Ушки Ракета. <b>R' U' F R F' U R U' R U R'</b></p>\n    "
  },
  {
   "offset": 2452597,
@@ -185760,14 +184568,6 @@
   "text": "Сейчас в избранном ничего нет"
  },
  {
-  "offset": 2477968,
-  "data_offset": 2477970,
-  "end": 2479282,
-  "length": 656,
-  "encoding": "utf16le",
-  "text": "        <p>В Глазках первым делом смотрим на пару левой/верхней/дальней и правой/ближней наклеек. А затем\n        на пару левой/верхней/ближней и правой/дальней наклеек.</p>\n\n        <p>Если первая пара Одинаковая, а вторая Противоположная, то это\n        <a href=\"rg2://ytplay?time=8:26&link=n06bmpfoTJk\">Глазки Бэкслэш</a> (по первой паре).</p>\n\n        <p style=\"text-align:center\"><img src=\"cll_19.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=8:11&link=n06bmpfoTJk&alg=U'_R2_U_R'_U'_R2_U'_F'_U2_F\">Алгоритм:</a> <b>U' R2 U R' U' R2 U' F' U2 F</b></p>\n\n        <p>Как смоделировать: выполнить Носик ОПал. <b>R' U2 R U' R' U2 R U' F R F'</b></p>\n    "
- },
- {
   "offset": 2479282,
   "data_offset": 2479283,
   "end": 2479301,
@@ -185822,14 +184622,6 @@
   "length": 4,
   "encoding": "latin1",
   "text": "clip"
- },
- {
-  "offset": 2479383,
-  "data_offset": 2479384,
-  "end": 2479404,
-  "length": 10,
-  "encoding": "utf16le",
-  "text": "Чистый PLL"
  },
  {
   "offset": 2479404,
@@ -190032,14 +188824,6 @@
   "text": "copyCharsToList"
  },
  {
-  "offset": 2510969,
-  "data_offset": 2510970,
-  "end": 2510975,
-  "length": 5,
-  "encoding": "latin1",
-  "text": "cll_2"
- },
- {
   "offset": 2510975,
   "data_offset": 2510976,
   "end": 2511008,
@@ -190814,14 +189598,6 @@
   "length": 26,
   "encoding": "latin1",
   "text": "_JsonStringParser@10003594"
- },
- {
-  "offset": 2527754,
-  "data_offset": 2527755,
-  "end": 2527761,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_17"
  },
  {
   "offset": 2527761,
@@ -192192,14 +190968,6 @@
   "text": "getConstraintsForChild"
  },
  {
-  "offset": 2535726,
-  "data_offset": 2535728,
-  "end": 2536712,
-  "length": 492,
-  "encoding": "utf16le",
-  "text": "        <p>Первая пара Смежная, а вторая Одинаковая, значит это\n        <a href=\"rg2://ytplay?time=5:17&link=n06bmpfoTJk\">Рыбка СОс</a> или СОль. По\n        сути противоположна Акуле ПСих.</p>\n        <p style=\"text-align:center\"><img src=\"cll_7.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=5:21&link=n06bmpfoTJk&alg=U2'_R'_F2_R_U2'_R_U'_R'_F\">Алгоритм:</a> <b>U2' R' F2 R U2' R U' R' F</b></p>\n\n        <p>Как смоделировать: выполнить Акулу ПСих. <b>U2' F' R U R' U2' R' F2 R<b></p>\n    "
- },
- {
   "offset": 2536712,
   "data_offset": 2536713,
   "end": 2536720,
@@ -192926,14 +191694,6 @@
   "length": 5,
   "encoding": "latin1",
   "text": "touch"
- },
- {
-  "offset": 2543449,
-  "data_offset": 2543450,
-  "end": 2543456,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_25"
  },
  {
   "offset": 2543456,
@@ -194702,14 +193462,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "￼"
- },
- {
-  "offset": 2557968,
-  "data_offset": 2557969,
-  "end": 2558013,
-  "length": 22,
-  "encoding": "utf16le",
-  "text": "Глазки (U-OLL) Бэкслэш"
  },
  {
   "offset": 2558013,
@@ -198760,14 +197512,6 @@
   "text": "set:margin"
  },
  {
-  "offset": 2620362,
-  "data_offset": 2620364,
-  "end": 2621478,
-  "length": 557,
-  "encoding": "utf16le",
-  "text": "        <p>Как и для вертолетов, определять ситуацию будем по четырем наклейкам на верхней грани.\n        Передняя пара Одинаковые наклейки, задняя противоположные. Алгоритм называется\n        <a href=\"rg2://ytplay?time=16:47&link=n06bmpfoTJk\">Майя.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_37.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=16:58&link=n06bmpfoTJk&alg=R_U'_R'_F_U2'_R2'_F_R_U'_R\">Алгоритм:</a> <b>R U' R' F U2' R2' F R U' R</b></p>\n\n        <p>Как смоделировать: выполнить Мэна. <b>R U' R' F R' F R U R' F R</b></p>\n    "
- },
- {
   "offset": 2621478,
   "data_offset": 2621479,
   "end": 2621481,
@@ -200168,14 +198912,6 @@
   "text": "ibm861"
  },
  {
-  "offset": 2638523,
-  "data_offset": 2638524,
-  "end": 2638530,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_15"
- },
- {
   "offset": 2638530,
   "data_offset": 2638531,
   "end": 2638549,
@@ -201200,14 +199936,6 @@
   "text": "RenderSliverEdgeInsetsPadding"
  },
  {
-  "offset": 2649002,
-  "data_offset": 2649004,
-  "end": 2656112,
-  "length": 3554,
-  "encoding": "utf16le",
-  "text": "        <p>\n        1. <a href=\"rg2://ytplay?time=2:14&link=sOh8FGBVx9o\">Первый этап (FL)</a><br/><br/>\n\n        Все очень и очень похоже на первый этап Простого метода 2х2, но поскольку это продвинутый\n        курс, то научимся собирать кубик не обязательно начиная\n        <a href=\"rg2://ytplay?time=2:38&link=sOh8FGBVx9o\">с белой стороны.</a>\n        И для начала выбираем ориентир - <a href=\"rg2://ytplay?time=2:25&link=sOh8FGBVx9o\">любой угол,</a>\n        назовем его базовым. Пусть это будет ОранжевоБелоЗеленый угол. Т.е.\n        начнем собирать кубик с <a href=\"rg2://ytplay?time=3:00&link=sOh8FGBVx9o\"><b>оранжевой</b> стороны.</a>\n        Я специально в данной методике привожу пример сборки не с белой стороны.\n        </p>\n\n        <p>Как и в Простой методике, переворачиваем кубик собираемой стороной вниз (в данном случае оранжевой),\n        и начинаем искать на верхнем слое что нибудь оранжевое. Но в отличие от Простой методики,\n        сначала не определяем место и элемент который будем искать, а сначала находим любой элемент\n        выбранного цвета и только потом определяем его место. Несмотря на то, что у кубика 2х2 нет\n        граней, определить место найденного уголка несложно. Достаточно посмотреть на базовый угол,\n        если у найденного угла есть один из цветов базового угла (цвет нижней стороны игнорируем),\n        то его место именно с той стороны от базового угла, с которой у них есть общий цвет.\n        А если такого цвета нет, то место данного уголка по диагонали от базового.\n        Например: нашли мы с вами <a href=\"rg2://ytplay?time=6:10&link=sOh8FGBVx9o\">ОранжевоЖелтоСиний угол,</a>\n        а базовый угол у нас ОранжевоБелоЗеленый.</p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_1_3.xml\"> <img src=\"v2x2_adv_1_4.xml\"></p>\n\n        <p>Видим, что общая наклейка с базовым углом - только оранжевая, т.е. цвета нижней грани,\n        которую игнорируем - значит место нашего уголка по диагонали от базового (светлосерое на картинке).\n        Ставим его над <a href=\"rg2://ytplay?time=6:36&link=sOh8FGBVx9o\">своим местом.</a> И делаем пиф-пафы.\n        А сколько пиф-пафов, зависит от того куда у нашего уголка смотрит наклека цвета нижней\n        стороны (оранжевая). Более подробно все это написано в 4 этапе методики 3х3 для начинающих\n        от Максима или во втором этапе моей методики.\n        </p>\n\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_1_5.xml\"><br/>\n        скромный угол = 1 пиф-паф</p>\n\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_1_6.xml\"><br/>\n        с завышенной самооценкой = 3 пиф-пафа</p>\n\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_1_7.xml\"><br/>\n        наглый угол =  5 пиф-пафов<br/>\n        или 1 <a href=\"rg2://ytplay?time=3:30&link=GV6Z3naPO4Q\">английский пиф-паф</a></p>\n\n        <p>Повторяем поиск, подгонку к своему месту и установку на место пиф-пафами для оставшихся углов.</p>\n\n        <p>Ну и еще немного о ситуациях, когда на верхнем слое <a href=\"rg2://ytplay?time=8:28&link=sOh8FGBVx9o\">нет уголков</a>\n        цвета нижней стороны, т.е. наш уголок находится на нижней грани, но не на своем месте. Или на своем,\n        но повернут неправильно. Например:\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_1_8.xml\"><img src=\"v2x2_adv_1_9.xml\"><br/>\n\n        <p>В этом случае берем кубик так, чтобы наш уголок был снизу справа и\n        <a href=\"rg2://ytplay?time=8:28&link=sOh8FGBVx9o\">делаем пиф-паф.</a> Тем\n        самым поднимая его наверх. А что с ним делать дальше, см.выше.\n        </p>\n\n    "
- },
- {
   "offset": 2656112,
   "data_offset": 2656113,
   "end": 2656122,
@@ -201398,14 +200126,6 @@
   "length": 11,
   "encoding": "latin1",
   "text": "MouseRegion"
- },
- {
-  "offset": 2656570,
-  "data_offset": 2656572,
-  "end": 2669162,
-  "length": 6295,
-  "encoding": "utf16le",
-  "text": "        <p>\n        Как уже и было сказано во вступлении к этому курсу, верхний слой собирается <a href=\"rg2://ytplay?time=0:10&link=MCwDjDgDsxk\">в два этапа.</a>\n        Сначала соберем верхнюю сторону, а потом переставим элементы на свои места. Почему такая\n        последовательность лучше - подробно рассмотрено в конце 3-го этапа Простого метода 2х2.<br/><br/>\n\n        И первое, что нам надо сделать, это понять какого цвета должна быть наша верхняя сторона. В кубике\n        3х3 с этим проблем нет, там есть центр, который точно укажет, какой цвет должен быть сверху.\n        А вот в кубике 2х2 нам придется <a href=\"rg2://ytplay?time=0:25&link=MCwDjDgDsxk\">вспомнить</a>\n        или посмотреть какого цвета у нас нижняя сторона,\n        а цвет верхней должен быть противоположен. Тут достаточно запомнить всего три пары\n        противоположных цветов:<br/><br/>\n\n        1. Белый === Желтый<br/>\n        2. Синий === Зеленый<br/>\n        3. Красный === Оранжевый<br/>\n        Т.е. если у нас нижняя сторона синяя, то верхняя должна быть зеленой. Если нижняя желтая,\n        то верхняя белая и т.д.<br/><br/>\n\n        Для примера, на прошлом этапе мы решили, что цвет нижней стороны оранжевый,\n        <a href=\"rg2://ytplay?time=0:44&link=MCwDjDgDsxk\">значит верхняя сторона</a>\n        у нас будет красной. Т.е. представим, что на кубике у нас есть и красный центр и\n        красный крест. Например вот так:\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_1.xml\"> = <img src=\"v2x2_adv_2_2.xml\"><br/>\n\n        <p>С цветом определились, теперь начнем  \"красить крышу\". Самый простой способ - пиф-пафами.\n        Сделать это можно по аналогии с 7-ым этапом метода для начинающих кубика 3х3, т.е. повернуть крышей\n        налево и перекрашивать \"глаз\". Либо как на 3-ем этапе Простого 2х2 - перевернуть кубик и красить\n        правый нижний элемент. Но не забываем, что у нас продвинутый метод, поэтому есть способ быстрее\n        и лучше. И для этого нам придется научится определять 7 ситуаций и выполнять для каждой свой\n        алгоритм. Опять же повторюсь, что прелесть этого метода в том, что эти алгоритмы вы можете учить\n        постепенно, \"перекрашивая\" невыученные еще пока ситуации при помощи пиф-пафов.</p>\n\n        <p><a href=\"rg2://ytplay?time=3:59&link=MCwDjDgDsxk\"><b>1. Рыбка</b></a></p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_3.xml\"></p>\n        Выполняется абсолютно аналогично Рыбке из Ускорения N2 для кубика 3х3. Поставить Рыбку\n        головой к себе:\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_4.xml\"></p>\n\n        <p><b><a href=\"rg2://ytplay?time=4:10&link=MCwDjDgDsxk&alg=(R_U_R'_U)_R_U2_R'\">Алгоритм:</a> (R U R' U) R U2 R'</b></p>\n\n        <p><a href=\"rg2://ytplay?time=2:17&link=MCwDjDgDsxk\"><b>2. Акула</b></a></p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_5.xml\"></p>\n        Выполняется абсолютно аналогично Акуле из Ускорения N11 для кубика 3х3. Начальное\n        положение -  Акула должна уплывать от нас направо:\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_6.xml\"></p>\n        <p><b><a href=\"rg2://ytplay?time=3:00&link=MCwDjDgDsxk&alg=R_U2_R'_U'_R_U'_R'\">Алгоритм:</a> R U2 R' U' R U' R'</b></p>\n\n        <p><a href=\"rg2://ytplay?time=4:43&link=MCwDjDgDsxk\"><b>3. Глазки</b></a></p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_7.xml\"></p>\n        А для Глазок все гораздо проще, чем для кубика 3х3. Т.к. ребра нам неважны, то можно\n        применить Ускорение N7 - \"Букву Т\" с точкой, поэтому и ставим Глазками налево:\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_8.xml\"></p>\n        <p><b><a href=\"rg2://ytplay?time=5:13&link=MCwDjDgDsxk&alg=F_(R_U_R'_U')_F'\">Алгоритм:</a> F (R U R' U') F'</b></p>\n\n        <p><a href=\"rg2://ytplay?time=7:16&link=MCwDjDgDsxk\"><b>4. Ушки</b></a></p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_9.xml\"></p>\n        Для Ушек также можно применить алгоритм из Ускорения N7, но уже для \"Буквы Т\" с блоком.\n        Начальное положение ушками налево:\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_10.xml\"></p>\n        <p><b><a href=\"rg2://ytplay?time=8:49&link=MCwDjDgDsxk&alg=(R_U_R'_U')_(R'_F_R_F')\">Алгоритм:</a> (R U R' U') (R' F R F')</b></p>\n\n        <p><a href=\"rg2://ytplay?time=9:26&link=MCwDjDgDsxk\"><b>5. Носик</b></a></p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_11.xml\"></p>\n        А вот с Носиком все как и кубиком 3х3. Можно применить Ускорение N9, в этом случае взять\n        глазиком к себе справа и наклонить кубик от себя.\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_12.xml\"></p>\n        <p><b><a href=\"rg2://ytplay?time=10:07&link=MCwDjDgDsxk&alg=x_(D'_R')_U'_R_(D_R')_U_R_x'\">Алгоритм:</a> x (D' R') U' R (D R') U R x'</b></p>\n        а можно алгоритм из OLL #56, в этом случае наклонять никуда не надо:\n        <p><b><a href=\"rg2://ytplay?time=1:31&link=VLwoXOWd0Pc&alg=F'_(R_U_R'_U')_(R'_F_R)\">Алгоритм:</a> F' (R U R' U') (R' F R)</b></p>\n\n        <p><a href=\"rg2://ytplay?time=11:41&link=MCwDjDgDsxk\"><b>6. Вертолет</b></a></p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_13.xml\"></p>\n\n        <p>Можно воспользоваться Ускорением N3 и сделать\n        <a href=\"rg2://ytplay?time=12:10&link=MCwDjDgDsxk\">две рыбки.</a> А можно Ускорением N14 - и сделать\n        Вертолет. В любом случае поставить глазками налево, ушками направо:</p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_14.xml\"></p>\n\n        <p><b><a href=\"rg2://ytplay?time=12:31&link=MCwDjDgDsxk&alg=R_U2_R2'_U'_R2_U'_R2'_U2_R\">Алгоритм:</a> R U2 R2' U' R2 U' R2' U2 R</b></p>\n\n        <p>Еще один быстрый вариант, сделать обычный бумеранг, т.е. В лондон, два пиф-пафа, из Лондона.</p>\n        <p><b>Алгоритм: F (R U R' U')(R U R' U') F'</b></p>\n\n        <p><a href=\"rg2://ytplay?time=15:56&link=MCwDjDgDsxk\"><b>7. НТВ+</b></a></p>\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_15.xml\"></p>\n        Казалось бы ситуация из Ускорения N4, т.е. в Лондон, три пиф-пафа, из Лондона. Но есть\n        способ лучше, всего лишь в пять ходов.\n        <p style=\"text-align:center\"><img src=\"v2x2_adv_2_16.xml\"></p>\n        <p><b><a href=\"rg2://ytplay?time=16:37&link=MCwDjDgDsxk&alg=R2_U2_R'_U2_R2\">Алгоритм:</a> R2 U2 R' U2 R2</b></p>\n\n    "
  },
  {
   "offset": 2669162,
@@ -202166,14 +200886,6 @@
   "length": 9,
   "encoding": "latin1",
   "text": "fillRange"
- },
- {
-  "offset": 2678706,
-  "data_offset": 2678707,
-  "end": 2678713,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_29"
  },
  {
   "offset": 2678713,
@@ -203102,14 +201814,6 @@
   "length": 45,
   "encoding": "latin1",
   "text": "dev.flutter.pigeon.WebSettingsHostApi.dispose"
- },
- {
-  "offset": 2683102,
-  "data_offset": 2683103,
-  "end": 2683143,
-  "length": 20,
-  "encoding": "utf16le",
-  "text": "Акула (AntiSune) СОс"
  },
  {
   "offset": 2683143,
@@ -204592,14 +203296,6 @@
   "text": "SecureSocket_FilterPointer"
  },
  {
-  "offset": 2696765,
-  "data_offset": 2696766,
-  "end": 2696772,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_38"
- },
- {
   "offset": 2696772,
   "data_offset": 2696773,
   "end": 2696783,
@@ -204630,14 +203326,6 @@
   "length": 18,
   "encoding": "latin1",
   "text": "onSecondaryTapDown"
- },
- {
-  "offset": 2696860,
-  "data_offset": 2696861,
-  "end": 2696869,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "ortega_3"
  },
  {
   "offset": 2696869,
@@ -205224,14 +203912,6 @@
   "text": "divideontimes;"
  },
  {
-  "offset": 2698385,
-  "data_offset": 2698386,
-  "end": 2698418,
-  "length": 16,
-  "encoding": "utf16le",
-  "text": "Рыбка (Sune) ПОп"
- },
- {
   "offset": 2698418,
   "data_offset": 2698419,
   "end": 2698450,
@@ -205270,14 +203950,6 @@
   "length": 45,
   "encoding": "latin1",
   "text": "package:flutter/src/gestures/force_press.dart"
- },
- {
-  "offset": 2698562,
-  "data_offset": 2698564,
-  "end": 2711278,
-  "length": 6357,
-  "encoding": "utf16le",
-  "text": "        <p>Как же так, мы уже использовали два алгоритма, а кубик еще не собран?</p>\n        <p>Дело в том, что на третьем этапе мы снова используем пиф-паф, точнее снова много пиф-пафов,\n        а еще точнее 6 или 12, в зависимости от того, что у нас получилось после второго этапа.</p>\n        <p>На данном этапе мы будем разворачивать желтые элементы кубика в правильное положение.\n        И первое, что нужно сделать на данном этапе, это снова перевернуть кубик, т.е. повернуть его\n        <a href=\"rg2://ytplay?time=0:38&link=2uzvYNbjx9E\">белой стороной вверх.</a>\n        </p>\n\n        <p>Данный этап, несмотря на простоту используемого алгоритма, является самым сложным этапом\n         данной методики. Самое главное на данном этапе:<br/>\n         1. Не перехватывать кубик между пиф-пафами.<br/>\n         2. Доделывать все пиф-пафы до конца (лучше считать ходы).<br/>\n         3. Делать пиф-пафы парами (по 2 сразу) и только после этого смотреть на результат.<br/>\n        </p>\n\n        <p>Поскольку кубик мы держим белой стороной вверх, то нам надо развернуть элементы нижней\n        грани желтой наклейкой вниз - это и есть правильное положение элемента. Т.е. в итоге сделать\n        так:</p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_3_2.xml\"></p>\n\n        <p>С теорией закончили, переходим к практике. Берем кубик любым, не стоящим на своем месте\n        желтым уголком, справа снизу. Например так:</p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_3_1.xml\"></p>\n        <p>И <a href=\"rg2://ytplay?time=1:02&link=2uzvYNbjx9E\">начинаем выполнять</a>\n        наши любимые пиф-пафы, как мы уже договорились выше, по две штуки сразу. Не обращаем внимание\n        на то, что верхняя грань кубика при этом разбирается (именно это очень смущает начинающих).\n        И после выполнения пары пиф-пафов, смотрим на нижний ближний правый уголок - не встал ли он\n        <a href=\"rg2://ytplay?time=1:13&link=2uzvYNbjx9E\">желтой наклейкой вниз.</a> Если он смотрит\n        вниз <a href=\"rg2://ytplay?time=1:46&link=2uzvYNbjx9E\">НЕ желтой наклейкой,</a> то продолжаем\n        делать пары пиф-пафов, и снова смотреть на данный элемент.\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_3_4.xml\"></p>\n\n        <p>Если уголок <a href=\"rg2://ytplay?time=1:15&link=2uzvYNbjx9E\">встал на свое место</a>\n        (повернулся желтым вниз), то <a href=\"rg2://ytplay?time=1:25&link=2uzvYNbjx9E\">фиксируем верхнюю грань</a> и\n        поворачиваем нижнюю, устанавливая на нижнее правое место следующий уголок, который смотрит желтым НЕ вниз.\n        Вот, что у нас должно было получиться из ситуации приведенной выше (и в видео). Ваши цвета на нижней\n        грани наверняка будут другими.\n        </p>\n        <p style=\"text-align:center\"><img src=\"v2x2_begin_3_3.xml\"></p>\n\n        <p>Снова продолжаем делать пиф-пафы, до тех пор пока и этот элемент не\n        <a href=\"rg2://ytplay?time=2:05&link=2uzvYNbjx9E\">встанет желтым вниз.</a>\n        </p>\n\n        <p>Если еще <a href=\"rg2://ytplay?time=2:11&link=2uzvYNbjx9E\">не все элементы</a> нижнего\n        слоя стоят на своем месте, то <a href=\"rg2://ytplay?time=2:17&link=2uzvYNbjx9E\">подгоняем следующий элемент</a>\n        и повторяем действия описанные выше.</p>\n\n        <p>Ну а теперь немного о том, почему я <b>НЕ рекомендую</b> пользоваться данной методикой.\n        Те, кто уже научился собирать кубик 3х3 по методике для начинающих Максима Чечнева, без труда\n        увидят в данном этапе немного измененный 7-ой этап методики Максима. И наверно будут несколько\n        в недоумении, почему в методике для 3х3 сначала углы переворачиваются и только потом ставятся на свое место,\n        а в данной методике для 2х2 (назовем ее \"Классической\") все наоборот.\n        Т.е. последовательность сборки кубика может быть и такой:<br/>\n        1. Собрать белую сторону (пиф-пафами).<br/>\n        2. Развернуть углы желтой стороны (опять же пиф-пафами).<br/>\n        3. Расставить уголки на свои места.<br/>\n        Но в этом случае алгоритм для перестановки уголков будет на несколько ходов длиннее. Т.к.\n        кроме перестановки углов необходимо сохранить еще и их ориентацию. Подойдет любой\n        PLL алгоритм меняющий местами два угла (запад, юг, убийца, экватор, север). Выбирайте на свой вкус.<br/><br/>\n\n        Постойте, скажете вы, а чем же тогда методика с первоначальным поворотом элементов\n        (назовем ее методикой Максима) лучше? Если все тоже самое, но один из\n        алгоритмов длиннее, а значит, вроде как, сборка займет больше времени и потребует больше сил для\n        изучения. Вот тут и скрывается основная ошибка многих начинающих куберов. Дело в том,\n        что время затраченное на сборку кубика, это не только время выполнения алгоритмов, но и время\n        затрачиваемое на определение ситуации, какой алгоритм необходимо применить, и время выполнения\n        так называемых установочных ходов (например подгонка уголка к своей квартире). Так вот,\n        если вы сначала будете \"красить крышу\", а потом переставлять элементы, вы это сделаете\n        гораздо быстрее, т.к. вроде бы все тоже самое и второй этап \"методики Максима\" равен\n        третьему этапу \"Классической\". А вот определение того, какие элементы на своем месте, а какие нет, на\n        третьем этапе \"методики Максима\" занимает гораздо меньше времени, чем на втором этапе \"Классической\"\n        методики. Думаю, что тем, кто попробовал хотя бы раз собрать кубик по той и по другой методике, объяснять\n        почему это так - нет необходимости, это очевидно. И это только первый плюс.\n        </p>\n\n        <p>Второй, огромный плюс методики Максима, как для кубика 2х2, так и для 3х3, заключается в том,\n        что вы можете очень постепенно, изучая один алгоритм за другим, переходить к скоростной сборке.\n        Нет необходимости учить сразу все 7 базовых OLL алгоритмов (что это такое - см. Ускорения для\n        начинающих для кубика 3х3, Немного терминологии, п.3). Выучили для начала, например, \"Рыбку\".\n        Попалась \"Рыбка\" - выполняем ее. Попалось что-то другое, переворачиваем углы методикой для\n        начинающих, т.е. пиф-пафами. Надеюсь, все вышесказанное убедит вас, освоить продвинутую\n        методику сборки 2х2. И как минимум изучить и использовать уже 2-ой и 3-ий этапы продвинутой методики,\n        а не приведенной выше.\n        </p>\n\n    "
  },
  {
   "offset": 2711278,
@@ -207152,14 +205824,6 @@
   "text": "Обязательно надо прочитать"
  },
  {
-  "offset": 2718954,
-  "data_offset": 2718955,
-  "end": 2718966,
-  "length": 11,
-  "encoding": "latin1",
-  "text": "n06bmpfoTJk"
- },
- {
   "offset": 2718966,
   "data_offset": 2718967,
   "end": 2718977,
@@ -207472,14 +206136,6 @@
   "text": "Alphanumeric"
  },
  {
-  "offset": 2720445,
-  "data_offset": 2720446,
-  "end": 2720478,
-  "length": 16,
-  "encoding": "utf16le",
-  "text": "Ушки (T-OLL) Бэг"
- },
- {
   "offset": 2720478,
   "data_offset": 2720479,
   "end": 2720483,
@@ -207638,14 +206294,6 @@
   "length": 15,
   "encoding": "latin1",
   "text": "get:copyEnabled"
- },
- {
-  "offset": 2736609,
-  "data_offset": 2736610,
-  "end": 2736638,
-  "length": 14,
-  "encoding": "utf16le",
-  "text": "Первая сторона"
  },
  {
   "offset": 2736638,
@@ -210520,14 +209168,6 @@
   "text": "handleError"
  },
  {
-  "offset": 2754711,
-  "data_offset": 2754713,
-  "end": 2755545,
-  "length": 416,
-  "encoding": "utf16le",
-  "text": "        <p>Две вертикальные пары. Алгоритм называется <a href=\"rg2://ytplay?time=16:25&link=n06bmpfoTJk\">Мэн.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_35.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=16:34&link=n06bmpfoTJk&alg=R_U'_R'_F_R'_F_R_U_R'_F_R\">Алгоритм:</a> <b>R U' R' F R' F R U R' F R</b></p>\n\n        <p>Как смоделировать: выполнить Майю. <b>R U' R' F U2' R2' F R U' R</b></p>\n    "
- },
- {
   "offset": 2755545,
   "data_offset": 2755546,
   "end": 2755577,
@@ -210718,14 +209358,6 @@
   "length": 1,
   "encoding": "utf16le",
   "text": "⤽"
- },
- {
-  "offset": 2756083,
-  "data_offset": 2756084,
-  "end": 2756100,
-  "length": 8,
-  "encoding": "utf16le",
-  "text": "Введение"
  },
  {
   "offset": 2756100,
@@ -211904,14 +210536,6 @@
   "text": "get:tracker"
  },
  {
-  "offset": 2762808,
-  "data_offset": 2762809,
-  "end": 2762815,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_11"
- },
- {
   "offset": 2762815,
   "data_offset": 2762816,
   "end": 2762841,
@@ -212552,14 +211176,6 @@
   "text": "package:flutter/src/rendering/tweens.dart"
  },
  {
-  "offset": 2764485,
-  "data_offset": 2764486,
-  "end": 2764496,
-  "length": 10,
-  "encoding": "latin1",
-  "text": "v2x2_adv_3"
- },
- {
   "offset": 2764496,
   "data_offset": 2764497,
   "end": 2764511,
@@ -212862,14 +211478,6 @@
   "length": 24,
   "encoding": "latin1",
   "text": "-//ietf//dtd html 2.1e//"
- },
- {
-  "offset": 2770486,
-  "data_offset": 2770487,
-  "end": 2770523,
-  "length": 36,
-  "encoding": "latin1",
-  "text": "assets/images/main_2x2/main2x2_3.png"
  },
  {
   "offset": 2770523,
@@ -214046,14 +212654,6 @@
   "length": 30,
   "encoding": "latin1",
   "text": "_reportSizeLimitError@13463476"
- },
- {
-  "offset": 2788164,
-  "data_offset": 2788165,
-  "end": 2788243,
-  "length": 39,
-  "encoding": "utf16le",
-  "text": "Этап 2. Расстановка углов верхнего слоя"
  },
  {
   "offset": 2788243,
@@ -215366,14 +213966,6 @@
   "length": 52,
   "encoding": "latin1",
   "text": "assets/images/trainers/pll_cube_3side/pll_3s_top.png"
- },
- {
-  "offset": 2794026,
-  "data_offset": 2794028,
-  "end": 2795014,
-  "length": 493,
-  "encoding": "utf16le",
-  "text": "        <p>Если первая пара Противоположная, а вторая Одинаковая, то это\n        <a href=\"rg2://ytplay?time=9:19&link=n06bmpfoTJk\">Глазки Слэш</a> (по второй паре).</p>\n\n        <p style=\"text-align:center\"><img src=\"cll_20.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=9:31&link=n06bmpfoTJk&alg=(R'_F_R_U')_y'_(R_U2_R'_U'_R_U2_R')\">Алгоритм:</a> <b>(R' F R U') y' (R U2 R' U' R U2 R')</b></p>\n\n        <p>Как смоделировать: выполнить Носик ОСел. <b>R U2' R2' F2 R U R' F2 R F'</b></p>\n    "
  },
  {
   "offset": 2795014,
@@ -217688,28 +216280,12 @@
   "text": "reasonPhrase"
  },
  {
-  "offset": 2811023,
-  "data_offset": 2811024,
-  "end": 2811036,
-  "length": 12,
-  "encoding": "latin1",
-  "text": "v2x2_begin_3"
- },
- {
   "offset": 2811036,
   "data_offset": 2811037,
   "end": 2811047,
   "length": 10,
   "encoding": "latin1",
   "text": "handleNext"
- },
- {
-  "offset": 2811047,
-  "data_offset": 2811048,
-  "end": 2811094,
-  "length": 23,
-  "encoding": "utf16le",
-  "text": "Вертолет (Pi-OLL) Левша"
  },
  {
   "offset": 2811094,
@@ -219912,14 +218488,6 @@
   "text": "InstanceManager."
  },
  {
-  "offset": 2845874,
-  "data_offset": 2845875,
-  "end": 2845913,
-  "length": 19,
-  "encoding": "utf16le",
-  "text": "НТВ+ (H-OLL) Инь-Ян"
- },
- {
   "offset": 2845913,
   "data_offset": 2845914,
   "end": 2845954,
@@ -221040,14 +219608,6 @@
   "text": "UpperLeftArrow;"
  },
  {
-  "offset": 2864702,
-  "data_offset": 2864703,
-  "end": 2864745,
-  "length": 21,
-  "encoding": "utf16le",
-  "text": "Ушки (T-OLL) Печенька"
- },
- {
   "offset": 2864745,
   "data_offset": 2864746,
   "end": 2864769,
@@ -222022,14 +220582,6 @@
   "length": 14,
   "encoding": "latin1",
   "text": "LongLeftArrow;"
- },
- {
-  "offset": 2872013,
-  "data_offset": 2872014,
-  "end": 2872022,
-  "length": 8,
-  "encoding": "latin1",
-  "text": "ortega_2"
  },
  {
   "offset": 2872022,
@@ -224088,28 +222640,12 @@
   "text": "done() must not be called more than once on the same "
  },
  {
-  "offset": 2887062,
-  "data_offset": 2887063,
-  "end": 2887069,
-  "length": 6,
-  "encoding": "latin1",
-  "text": "cll_31"
- },
- {
   "offset": 2887069,
   "data_offset": 2887070,
   "end": 2887091,
   "length": 21,
   "encoding": "latin1",
   "text": "_controller@467220820"
- },
- {
-  "offset": 2887091,
-  "data_offset": 2887093,
-  "end": 2888339,
-  "length": 623,
-  "encoding": "utf16le",
-  "text": "        <p>Вертолеты определяются из стандартного положения по цветам\n        <a href=\"rg2://ytplay?time=14:50&link=n06bmpfoTJk\">верхних наклеек.</a>\n        В данном случае правая пара Одинаковая, а левая Противоположная - алгоритм называется\n        <a href=\"rg2://ytplay?time=14:58&link=n06bmpfoTJk\">Якудза или двойной Фруруф.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"cll_31.xml\"></p>\n\n        <p><a href=\"rg2://ytplay?time=15:07&link=n06bmpfoTJk&alg=F_(R_U_R'_U')2_F'\">Алгоритм:</a> <b>F (R U R' U')2 F'</b></p>\n\n        <p>Как смоделировать: выполнить алгоритм еще раз. <b>F (R U R' U')2 F'</b></p>\n    "
  },
  {
   "offset": 2888339,

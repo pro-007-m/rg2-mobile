@@ -73,7 +73,7 @@ body:has(.cube-scan[open]) #workspace { overflow: hidden; }
 .scan-view { display: grid; place-items: center; width: 100%; aspect-ratio: 1; position: relative; border-radius: 16px; overflow: hidden; background: #17201f; }
 .scan-view video, .scan-notice { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .scan-notice { background: #17201fe6; display: grid; place-items: center; padding: 10%; color: white; text-align: center; font-size: 16px; line-height: 1.6; }
-.scan-grid { position: absolute; aspect-ratio: 1; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); border-radius: 10px; outline: 2px solid #fff; box-shadow: 0 0 0 400px #0711106b; overflow: hidden; }
+.scan-grid { position: absolute; aspect-ratio: 1; display: grid; grid-template-columns: repeat(var(--scan-size,3),1fr); grid-template-rows: repeat(var(--scan-size,3),1fr); border-radius: 10px; outline: 2px solid #fff; box-shadow: 0 0 0 400px #0711106b; overflow: hidden; }
 .scan-grid span { position: relative; box-shadow: inset 0 0 0 1px #ffffffce, inset 0 0 3px 1px #0005; }
 .scan-grid span::after { content: ''; position: absolute; height: 14%; aspect-ratio: 1; top: 9%; right: 9%; background: var(--reading,transparent); border: 1px solid white; box-shadow: 0 0 4px #0009; border-radius: 30%; }
 .scan-step { color: var(--muted); font-size: 14px; }
@@ -87,13 +87,13 @@ body:has(.cube-scan[open]) #workspace { overflow: hidden; }
 .scan-instructions small { display: block; font-size: 13px; color: var(--muted); margin-top: 16px; line-height: 1.45; }
 .scan-actions { flex-wrap: wrap; }
 .scan-review .scan-actions { justify-content: flex-end; }
-.scan-faces { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px 10px; margin: 16px 0; }
+.scan-faces { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 10px; margin: 16px 0; }
 .scan-side { text-align: center; }
 .scan-side strong { font-size: 14px; font-weight: 550; }
 .scan-side > div:last-child { display: flex; justify-content: center; gap: 4px; }
 .scan-side button { min-height: 36px; padding: 5px 8px; }
 .scan-side button[data-turn] { font-size: 20px; width: 38px; }
-.scan-tiles { background: #223037; border-radius: 8px; padding: 3px; margin: 6px auto; display: grid; max-width: 150px; grid-template-columns: repeat(3,1fr); gap: 3px; }
+.scan-tiles { background: #223037; border-radius: 8px; padding: 3px; margin: 6px auto; display: grid; max-width: 150px; grid-template-columns: repeat(var(--scan-size,3),1fr); gap: 3px; }
 .scan-tiles [data-tile] { padding: 0; aspect-ratio: 1; background: var(--swatch); position: relative; border: 0; border-radius: 4px; min-height: 0; opacity: 1; color: #141818; font-weight: 600; }
 .scan-tiles .check::after { content: ''; width: 28%; aspect-ratio: 1; background: #16191c; border-radius: 50%; border: 2px solid white; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
 .scan-report { background: var(--soft); border-radius: 9px; padding: 11px 14px; }
@@ -133,4 +133,44 @@ body:has(.cube-scan[open]) #workspace { overflow: hidden; }
   .scan-instructions p { margin: 6px 0; font-size: 14px; }
   .scan-progress { margin: 3px 0 8px; }
   .scan-instructions .scan-feedback { min-height: 1.5em; }
+}
+
+.scan-motion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.scan-motion > span:first-child { font: 600 34px/1 system-ui; }
+.scan-motion b { font-weight: 600; }
+.scan-origin {
+  display: inline-grid;
+  flex: none;
+  vertical-align: middle;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: #223037;
+  padding: 3px;
+  border-radius: 6px;
+}
+.scan-origin i { border-radius: 3px; }
+.scan-help:has(.scan-origin) { display: flex; align-items: center; gap: 10px; }
+.tf-pocket .tf-camera { display: flex; gap: 10px; align-items: center; justify-content: center; width: 100%; margin-bottom: 12px; }
+@media (max-width: 680px), (max-height: 530px) {
+  .scan-motion { padding: 7px 9px; gap: 8px; margin-top: 8px; font-size: 14px; }
+  .scan-motion > span:first-child { font-size: 28px; }
+  .scan-grip { clear: both; flex-wrap: wrap; }
+  .scan-step { font-size: 12px; }
+  .scan-actions button { min-height: 44px; }
+  .scan-side button[data-retake], .scan-side button[data-turn] { min-height: 40px; }
+}
+@media (max-width: 370px) {
+  .cube-scan .scan-heading { font-size: 17px; }
+  .scan-step { float: none; padding: 0 0 3px; }
 }

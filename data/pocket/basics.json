@@ -1,0 +1,394 @@
+[
+  {
+    "id": "P2_LBL_OLL-0",
+    "title": "Sune",
+    "hint": "Один жёлтый угол сверху. У двух соседних углов жёлтые наклейки смотрят по кругу в одном направлении. Проверьте передний ряд по схеме.",
+    "goal": "oll",
+    "setup": "R U2 R' U' R U' R'",
+    "algorithms": [
+      "R U R' U R U2 R'",
+      "U' R' U2 R U R' U R",
+      "F' U2 F U F' U F"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_ORT_OLL-0",
+    "title": "Sune",
+    "hint": "Один жёлтый угол сверху. У двух соседних углов жёлтые наклейки смотрят по кругу в одном направлении. Проверьте передний ряд по схеме.",
+    "goal": "orient",
+    "setup": "R U2 R' U' R U' R'",
+    "algorithms": [
+      "R U R' U R U2 R'",
+      "U' R' U2 R U R' U R",
+      "F' U2 F U F' U F"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_LBL_OLL-1",
+    "title": "Anti-Sune",
+    "hint": "Один жёлтый угол уже развёрнут. У остальных жёлтые наклейки идут в обратном направлении по сравнению с Sune.",
+    "goal": "oll",
+    "setup": "R' U2 R U R' U R",
+    "algorithms": [
+      "R' U' R U' R' U2 R",
+      "U R U2 R' U' R U' R'",
+      "U F' U' F U' F' U2 F"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_ORT_OLL-1",
+    "title": "Anti-Sune",
+    "hint": "Один жёлтый угол уже развёрнут. У остальных жёлтые наклейки идут в обратном направлении по сравнению с Sune.",
+    "goal": "orient",
+    "setup": "R' U2 R U R' U R",
+    "algorithms": [
+      "R' U' R U' R' U2 R",
+      "U R U2 R' U' R U' R'",
+      "U F' U' F U' F' U2 F"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_LBL_OLL-2",
+    "title": "T",
+    "hint": "Два жёлтых угла рядом. У двух других жёлтые наклейки смотрят в противоположные стороны.",
+    "goal": "oll",
+    "setup": "F' U F U R U' R'",
+    "algorithms": [
+      "R U R' U' F' U' F",
+      "F' U F U2 R U2 R'",
+      "U' F' U' F U R U R'"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_ORT_OLL-2",
+    "title": "T",
+    "hint": "Два жёлтых угла рядом. У двух других жёлтые наклейки смотрят в противоположные стороны.",
+    "goal": "orient",
+    "setup": "F' U F U R U' R'",
+    "algorithms": [
+      "R U R' U' F' U' F",
+      "F' U F U2 R U2 R'",
+      "U' F' U' F U R U R'"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_LBL_OLL-3",
+    "title": "L",
+    "hint": "Две жёлтые наклейки на U расположены по диагонали. Сверьте боковые наклейки перед началом.",
+    "goal": "oll",
+    "setup": "F' U F U2 R U2 R'",
+    "algorithms": [
+      "R U' R' U' F' U F",
+      "R U2 R' U2 F' U' F",
+      "U2 F' U F U R U' R'"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_ORT_OLL-3",
+    "title": "L",
+    "hint": "Две жёлтые наклейки на U расположены по диагонали. Сверьте боковые наклейки перед началом.",
+    "goal": "orient",
+    "setup": "F' U F U2 R U2 R'",
+    "algorithms": [
+      "R U' R' U' F' U F",
+      "R U2 R' U2 F' U' F",
+      "U2 F' U F U R U' R'"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_LBL_OLL-4",
+    "title": "U",
+    "hint": "Два жёлтых угла рядом, ещё две жёлтые наклейки образуют пару на одной боковой грани.",
+    "goal": "oll",
+    "setup": "F U R U' R' F'",
+    "algorithms": [
+      "F R U R' U' F'",
+      "U R' F' U' F U R",
+      "U' R' U' F' U F R"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_ORT_OLL-4",
+    "title": "U",
+    "hint": "Два жёлтых угла рядом, ещё две жёлтые наклейки образуют пару на одной боковой грани.",
+    "goal": "orient",
+    "setup": "F U R U' R' F'",
+    "algorithms": [
+      "F R U R' U' F'",
+      "U R' F' U' F U R",
+      "U' R' U' F' U F R"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_LBL_OLL-5",
+    "title": "Pi",
+    "hint": "Сверху нет жёлтых наклеек. Одна жёлтая пара находится сбоку, две другие наклейки смотрят в разные стороны.",
+    "goal": "oll",
+    "setup": "F U R U' R' U R U' R' F'",
+    "algorithms": [
+      "F R U R' U' R U R' U' F'",
+      "U2 F U R U' R' U R U' R' F'",
+      "B' R' U' R U R' U' R U B"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_ORT_OLL-5",
+    "title": "Pi",
+    "hint": "Сверху нет жёлтых наклеек. Одна жёлтая пара находится сбоку, две другие наклейки смотрят в разные стороны.",
+    "goal": "orient",
+    "setup": "F U R U' R' U R U' R' F'",
+    "algorithms": [
+      "F R U R' U' R U R' U' F'",
+      "U2 F U R U' R' U R U' R' F'",
+      "B' R' U' R U R' U' R U B"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_LBL_OLL-6",
+    "title": "H",
+    "hint": "Сверху нет жёлтых наклеек. Две жёлтые пары расположены на противоположных боковых гранях.",
+    "goal": "oll",
+    "setup": "R2 U2 R' U2 R2",
+    "algorithms": [
+      "R2 U2 R U2 R2",
+      "R2 U2 R' U2 R2",
+      "U2 R2 U2 R U2 R2"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "P2_ORT_OLL-6",
+    "title": "H",
+    "hint": "Сверху нет жёлтых наклеек. Две жёлтые пары расположены на противоположных боковых гранях.",
+    "goal": "orient",
+    "setup": "R2 U2 R' U2 R2",
+    "algorithms": [
+      "R2 U2 R U2 R2",
+      "R2 U2 R' U2 R2",
+      "U2 R2 U2 R U2 R2"
+    ],
+    "family": "OLL"
+  },
+  {
+    "id": "BEGIN_2X2-0",
+    "title": "Первый слой",
+    "hint": "Оставьте свободное место спереди справа. Поставьте нужный угол над ним. Поднимите правую грань, подведите угол и верните грань.",
+    "goal": "layer",
+    "setup": "R U' R'",
+    "algorithms": [
+      "R U R'",
+      "U' F' U F",
+      "F R' F' R"
+    ],
+    "family": "Слой"
+  },
+  {
+    "id": "ADVANCED_2X2-1",
+    "title": "Два последних угла",
+    "hint": "Проследите, как первый угол освобождает место для второго. Ищите второй угол до конца первой вставки.",
+    "goal": "layer",
+    "setup": "F U F' R U2 R'",
+    "algorithms": [
+      "R U2 R' F U' F'",
+      "R U2 F U' F' R'",
+      "U F' R' F2 R F'"
+    ],
+    "family": "Слой"
+  },
+  {
+    "id": "ADVANCED_2X2-4",
+    "title": "Планирование слоя",
+    "hint": "Сначала найдите белую пару. Удерживайте её слева или сзади и проследите за двумя оставшимися белыми углами.",
+    "goal": "layer",
+    "setup": "F2 R' U F U R2",
+    "algorithms": [
+      "R2 U' F' U' R F2",
+      "U' F2 U F' U R2",
+      "U2 F U' R U2 F'"
+    ],
+    "family": "Слой"
+  },
+  {
+    "id": "ORTEGA-0",
+    "title": "Первая сторона",
+    "hint": "Следите только за белыми наклейками. Боковые цвета можно переставить на последнем этапе.",
+    "goal": "face",
+    "setup": "F U F' R U2 R'",
+    "algorithms": [
+      "F U' F'",
+      "F D' L'",
+      "B L' B'"
+    ],
+    "family": "Сторона"
+  },
+  {
+    "id": "P2_PBL-0",
+    "title": "PBL 1 · диагональ",
+    "hint": "Сверху — диагональ, нижний слой собран. Верх одноцветный. Ни в одном верхнем боковом ряду нет одинаковой пары. Обмен верхних углов диагональный.",
+    "goal": "solved",
+    "setup": "F2 U' R U' R' U F2 U R U R'",
+    "algorithms": [
+      "R U' R' U' F2 U' R U R' U F2",
+      "F2 U' R U' R' U F2 U R U R'",
+      "R U' R' U R U2 F2 U R U R U2 F2"
+    ],
+    "family": "PBL"
+  },
+  {
+    "id": "P2_LBL_PLL-0",
+    "title": "Диагональная перестановка",
+    "hint": "Верх одноцветный. Ни в одном верхнем боковом ряду нет одинаковой пары. Обмен верхних углов диагональный.",
+    "goal": "solved",
+    "setup": "F2 U' R U' R' U F2 U R U R'",
+    "algorithms": [
+      "R U' R' U' F2 U' R U R' U F2",
+      "F2 U' R U' R' U F2 U R U R'",
+      "R U' R' U R U2 F2 U R U R U2 F2"
+    ],
+    "family": "PLL"
+  },
+  {
+    "id": "P2_PBL-1",
+    "title": "PBL 2 · соседние углы",
+    "hint": "Сверху — соседние углы, нижний слой собран. Верх одноцветный. В верхних боковых рядах ровно одна одинаковая пара. Обмен верхних углов смежный.",
+    "goal": "solved",
+    "setup": "R2 F2 R' U' R F2 R' U R'",
+    "algorithms": [
+      "R U' R F2 R' U R F2 R2",
+      "R U2 R U F' U F R U' R2",
+      "R2 F2 U R2 U' F2 U R2 U' R2"
+    ],
+    "family": "PBL"
+  },
+  {
+    "id": "P2_LBL_PLL-1",
+    "title": "Соседние углы",
+    "hint": "Верх одноцветный. В верхних боковых рядах ровно одна одинаковая пара. Обмен верхних углов смежный.",
+    "goal": "solved",
+    "setup": "R2 F2 R' U' R F2 R' U R'",
+    "algorithms": [
+      "R U' R F2 R' U R F2 R2",
+      "R U2 R U F' U F R U' R2",
+      "R2 F2 U R2 U' F2 U R2 U' R2"
+    ],
+    "family": "PLL"
+  },
+  {
+    "id": "P2_PBL-2",
+    "title": "PBL 3 · диагональ",
+    "hint": "Сверху — диагональ, снизу одна пара. Верх одноцветный. Ни в одном верхнем боковом ряду нет одинаковой пары. Обмен верхних углов диагональный.",
+    "goal": "solved",
+    "setup": "R U' F U2 F' U R'",
+    "algorithms": [
+      "R U' F U2 F' U R'",
+      "R' F U' R2 U F' R U2",
+      "F2 U' F2 U F2 U' F2 U F2"
+    ],
+    "family": "PBL"
+  },
+  {
+    "id": "P2_PBL-3",
+    "title": "PBL 4 · соседние углы",
+    "hint": "Сверху — соседние углы, снизу одна пара. Верх одноцветный. В верхних боковых рядах ровно одна одинаковая пара. Обмен верхних углов смежный.",
+    "goal": "solved",
+    "setup": "R2 U' R2 U2 F2 U' R2",
+    "algorithms": [
+      "R2 U F2 U2 R2 U R2",
+      "R2 U' R2 U2 F2 U' R2",
+      "R2 U R2 U2 R2 F2 U' R2"
+    ],
+    "family": "PBL"
+  },
+  {
+    "id": "P2_PBL-4",
+    "title": "PBL 5 · верх собран",
+    "hint": "Сверху — верх собран, снизу одна пара. Все четыре верхних боковых ряда одноцветные. Требуется исправить только нижнюю перестановку.",
+    "goal": "solved",
+    "setup": "F2 R2 F R F' R2 F U' R",
+    "algorithms": [
+      "R' U F' R2 F R' F' R2 F2",
+      "R' U2 F' U' R U' R U R F' R'",
+      "F R U R' U F U2 F U F2"
+    ],
+    "family": "PBL"
+  },
+  {
+    "id": "P2_PBL-5",
+    "title": "PBL 6 · диагональ",
+    "hint": "Сверху — диагональ, снизу нет пар. Верх одноцветный. Ни в одном верхнем боковом ряду нет одинаковой пары. Обмен верхних углов диагональный.",
+    "goal": "solved",
+    "setup": "R2 F2 R2",
+    "algorithms": [
+      "R2 F2 R2",
+      "F2 R2 F2",
+      "U R2 F2 R2 U"
+    ],
+    "family": "PBL"
+  },
+  {
+    "id": "P2_PBL-6",
+    "title": "PBL 7 · соседние углы",
+    "hint": "Сверху — соседние углы, снизу нет пар. Верх одноцветный. В верхних боковых рядах ровно одна одинаковая пара. Обмен верхних углов смежный.",
+    "goal": "solved",
+    "setup": "F' R U' R2 U R' F",
+    "algorithms": [
+      "F' R U' R2 U R' F",
+      "F' U' R' U R2 U' R U F",
+      "R2 U F2 U' R2 U F2 U' R2"
+    ],
+    "family": "PBL"
+  },
+  {
+    "id": "P2_PBL-7",
+    "title": "PBL 8 · верх собран",
+    "hint": "Сверху — верх собран, снизу нет пар. Все четыре верхних боковых ряда одноцветные. Требуется исправить только нижнюю перестановку.",
+    "goal": "solved",
+    "setup": "F2 U R' U R U' F2 U' F' U' R",
+    "algorithms": [
+      "R' U F U F2 U R' U' R U' F2",
+      "R2 U' F U' F' U R2 U R U F'",
+      "F U2 R U R U2 R U2 R U R U2 F'"
+    ],
+    "family": "PBL"
+  },
+  {
+    "id": "BEGIN_2X2-2",
+    "title": "Жёлтая сторона",
+    "hint": "В этом примере один жёлтый угол смотрит вверх. Для любой другой позиции тренируйтесь с пошаговым решателем для начинающих.",
+    "goal": "oll",
+    "setup": "R U2 R' U' R U' R'",
+    "algorithms": [
+      "R U R' U R U2 R'",
+      "U' R' U2 R U R' U R",
+      "F' U2 F U F' U F"
+    ],
+    "family": "OLL",
+    "basic": "R U R' U R U2 R'"
+  },
+  {
+    "id": "BEGIN_2X2-1",
+    "title": "Порядок углов",
+    "hint": "На одной боковой грани есть одноцветная пара. После обмена совместите верхний и нижний ряды поворотом U.",
+    "goal": "solved",
+    "setup": "R2 F2 R' U' R F2 R' U R'",
+    "algorithms": [
+      "R U' R F2 R' U R F2 R2",
+      "R U2 R U F' U F R U' R2",
+      "R2 F2 U R2 U' F2 U R2 U' R2"
+    ],
+    "family": "PLL",
+    "basic": "U' R U R' U' R' F R2 U' R' U' R U R' F'"
+  }
+]

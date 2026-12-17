@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "CLL-1",
+    "group": "CLL",
+    "family": "Sune",
+    "number": 1,
+    "title": "CLL · Sune 1",
+    "hint": "На U по диагонали ↘ цвета противоположны. Цвета R у переднего края и F слева совпадают.",
+    "setup": "R' U' R2 U R2 U' R'",
+    "setupHTM": 7,
+    "algorithms": [
+      "R U R2 U' R2 U R",
+      "R U R' U R U2 R' U'",
+      "U' R' U2 R U R' U R"
+    ]
+  },
+  {
+    "id": "CLL-2",
+    "group": "CLL",
+    "family": "Sune",
+    "number": 2,
+    "title": "CLL · Sune 2",
+    "hint": "На U по диагонали ↙ цвета противоположны. Цвета U сзади справа и F справа совпадают.",
+    "setup": "R U' R2 U F' U2 F U R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 U' F' U2 F U' R2 U R'",
+      "R U' R U' F' U' F U2 R' U R'",
+      "R' F R2 F' R U2 R' U' R2"
+    ]
+  },
+  {
+    "id": "CLL-3",
+    "group": "CLL",
+    "family": "Sune",
+    "number": 3,
+    "title": "CLL · Sune 3",
+    "hint": "Цвета U сзади слева и F слева совпадают. На U у переднего края цвета противоположны.",
+    "setup": "R' U R F' U F R'",
+    "setupHTM": 7,
+    "algorithms": [
+      "R F' U' F R' U' R",
+      "R2 F U2 R U' R U F U",
+      "R' U F U R U R2 F R2"
+    ]
+  },
+  {
+    "id": "CLL-4",
+    "group": "CLL",
+    "family": "Sune",
+    "number": 4,
+    "title": "CLL · Sune 4",
+    "hint": "На U слева цвета противоположны. Цвета U спереди справа и F слева совпадают.",
+    "setup": "F' U F R' U2 R' U2 R",
+    "setupHTM": 8,
+    "algorithms": [
+      "R' U2 R U2 R F' U' F",
+      "F U' R' U2 R U2 R U' F' U",
+      "R U2 R2 U2 R' U2 R F' U' F"
+    ]
+  },
+  {
+    "id": "CLL-5",
+    "group": "CLL",
+    "family": "Sune",
+    "number": 5,
+    "title": "CLL · Sune 5",
+    "hint": "На U у заднего края цвета противоположны. Цвета U сзади справа и R у переднего края совпадают.",
+    "setup": "R U2 R' U2 R' F R F'",
+    "setupHTM": 8,
+    "algorithms": [
+      "F R' F' R U2 R U2 R'",
+      "F' U R U' R' F2 U R U2 R'",
+      "U R U' R' F U2 F U2 F' U'"
+    ]
+  },
+  {
+    "id": "CLL-6",
+    "group": "CLL",
+    "family": "Sune",
+    "number": 6,
+    "title": "CLL · Sune 6",
+    "hint": "На U справа цвета противоположны. Цвета R у переднего края и F слева противоположны.",
+    "setup": "R2 F R U2 F' U2 R' F' R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 F R U2 F U2 R' F' R2",
+      "R' U F2 U' R U R' U F2 U' R",
+      "R2 F R' U2 F' U2 R F' R2"
+    ]
+  },
+  {
+    "id": "CLL-7",
+    "group": "CLL",
+    "family": "Anti-Sune",
+    "number": 1,
+    "title": "CLL · Anti-Sune 1",
+    "hint": "На U по диагонали ↙ цвета противоположны. Цвета U сзади справа и F справа совпадают.",
+    "setup": "R U R2 U' R2 U R",
+    "setupHTM": 7,
+    "algorithms": [
+      "R' U' R2 U R2 U' R'",
+      "R' U' R U' R' U2 R U",
+      "U R U2 R' U' R U' R'"
+    ]
+  },
+  {
+    "id": "CLL-8",
+    "group": "CLL",
+    "family": "Anti-Sune",
+    "number": 2,
+    "title": "CLL · Anti-Sune 2",
+    "hint": "На U по диагонали ↘ цвета противоположны. Цвета U сзади слева и F слева совпадают.",
+    "setup": "R2 U' F' U2 F U' R2 U R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U' R2 U F' U2 F U R2",
+      "R U' R U2 F' U F U R' U R'",
+      "R2 U R U2 R' F R2 F' R"
+    ]
+  },
+  {
+    "id": "CLL-9",
+    "group": "CLL",
+    "family": "Anti-Sune",
+    "number": 3,
+    "title": "CLL · Anti-Sune 3",
+    "hint": "Цвета U сзади справа и F справа совпадают. На U у переднего края цвета противоположны.",
+    "setup": "R F' U' F R' U' R",
+    "setupHTM": 7,
+    "algorithms": [
+      "R' U R F' U F R'",
+      "U' F' U' R' U R' U2 F' R2",
+      "R' U R2 F U R U' F' R2"
+    ]
+  },
+  {
+    "id": "CLL-10",
+    "group": "CLL",
+    "family": "Anti-Sune",
+    "number": 4,
+    "title": "CLL · Anti-Sune 4",
+    "hint": "На U слева цвета противоположны. Цвета U сзади слева и R у переднего края совпадают.",
+    "setup": "F R' F' R U2 R U2 R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R U2 R' U2 R' F R F'",
+      "R U2 R' U' F2 R U R' U' F",
+      "R' U R' U2 F2 U' F R' U F'"
+    ]
+  },
+  {
+    "id": "CLL-11",
+    "group": "CLL",
+    "family": "Anti-Sune",
+    "number": 5,
+    "title": "CLL · Anti-Sune 5",
+    "hint": "Цвета U сзади справа и F справа противоположны. На U у переднего края цвета противоположны.",
+    "setup": "R' U2 R U2 R F' U' F",
+    "setupHTM": 8,
+    "algorithms": [
+      "F' U F R' U2 R' U2 R",
+      "U' F U R' U2 R' U2 R U F'",
+      "F' U F R U2 R2 U2 R U2 R"
+    ]
+  },
+  {
+    "id": "CLL-12",
+    "group": "CLL",
+    "family": "Anti-Sune",
+    "number": 6,
+    "title": "CLL · Anti-Sune 6",
+    "hint": "На U справа цвета противоположны. Цвета U спереди слева и F справа противоположны.",
+    "setup": "R2 F R U2 F U2 R' F' R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 F R U2 F' U2 R' F' R2",
+      "R' U F2 U' R U' R' U F2 U' R",
+      "R2 F R' U2 F U2 R F' R2"
+    ]
+  },
+  {
+    "id": "CLL-13",
+    "group": "CLL",
+    "family": "L",
+    "number": 1,
+    "title": "CLL · L 1",
+    "hint": "Цвета U сзади справа и F слева противоположны. Цвета U спереди слева и F справа совпадают.",
+    "setup": "R2 U' R U2 R' U2 R U' R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 U R' U2 R U2 R' U R2",
+      "R U' R U2 R2 U' R' U R U2 R2",
+      "R U' R U2 R' U R U' R' U R2"
+    ]
+  },
+  {
+    "id": "CLL-14",
+    "group": "CLL",
+    "family": "L",
+    "number": 2,
+    "title": "CLL · L 2",
+    "hint": "Цвета U сзади справа и F справа совпадают. Цвета U спереди слева и R у переднего края совпадают.",
+    "setup": "R' U2 R2 F' U' F R' U2 R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' U2 R F' U F R2 U2 R",
+      "R U F' U R' U R U2 F U' R'",
+      "R' U2 R F' U' R2 U2 F' R'"
+    ]
+  },
+  {
+    "id": "CLL-15",
+    "group": "CLL",
+    "family": "L",
+    "number": 3,
+    "title": "CLL · L 3",
+    "hint": "На U по диагонали ↙ цвета совпадают. Цвета U сзади справа и R у переднего края противоположны.",
+    "setup": "R2 U F' U2 F U' R' U2 R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U2 R U F' U2 F U' R2",
+      "F' U2 F U R2 U R U' R2",
+      "R F' U F U R' U R U2 R2"
+    ]
+  },
+  {
+    "id": "CLL-16",
+    "group": "CLL",
+    "family": "L",
+    "number": 4,
+    "title": "CLL · L 4",
+    "hint": "На U по диагонали ↘ цвета совпадают. В верхнем ряду справа цвета противоположны.",
+    "setup": "R2 U' F U R2 U F U2 F'",
+    "setupHTM": 9,
+    "algorithms": [
+      "F U2 F' U' R2 U' F' U R2",
+      "R' U R2 U' F2 U R2 U' F2 R",
+      "R' U R' F' U' F U' R' U2 R2"
+    ]
+  },
+  {
+    "id": "CLL-17",
+    "group": "CLL",
+    "family": "L",
+    "number": 5,
+    "title": "CLL · L 5",
+    "hint": "На U по диагонали ↙ цвета противоположны. В верхнем ряду спереди цвета противоположны.",
+    "setup": "R' U2 F' U' F U2 R",
+    "setupHTM": 7,
+    "algorithms": [
+      "R' U2 F' U F U2 R",
+      "U' R U' R' U' F' U F U'",
+      "R' U2 R U2 F R F'"
+    ]
+  },
+  {
+    "id": "CLL-18",
+    "group": "CLL",
+    "family": "L",
+    "number": 6,
+    "title": "CLL · L 6",
+    "hint": "На U по диагонали ↘ цвета противоположны. Цвета U сзади слева и F слева совпадают.",
+    "setup": "F' U F U2 R U2 R'",
+    "setupHTM": 7,
+    "algorithms": [
+      "R U2 R' U2 F' U' F",
+      "U2 F' U F U R U' R'",
+      "R U2 F R' F' U2 R'"
+    ]
+  },
+  {
+    "id": "CLL-19",
+    "group": "CLL",
+    "family": "U",
+    "number": 1,
+    "title": "CLL · U 1",
+    "hint": "Цвета U спереди слева и R у переднего края противоположны. Цвета U спереди справа и R у заднего края совпадают.",
+    "setup": "F' U2 F U R2 U R U' R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 U R' U' R2 U' F' U2 F",
+      "R2 U F' U2 F U' R' U2 R'",
+      "R2 U2 R' U' R U' F' U' F R'"
+    ]
+  },
+  {
+    "id": "CLL-20",
+    "group": "CLL",
+    "family": "U",
+    "number": 2,
+    "title": "CLL · U 2",
+    "hint": "Цвета U спереди слева и R у переднего края противоположны. Цвета U спереди справа и R у заднего края противоположны.",
+    "setup": "F U2 F' U' R2 U' F' U R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 U' F U R2 U F U2 F'",
+      "R' F2 U R2 U' F2 U R2 U' R",
+      "R2 U2 R U F' U F R U' R"
+    ]
+  },
+  {
+    "id": "CLL-21",
+    "group": "CLL",
+    "family": "U",
+    "number": 3,
+    "title": "CLL · U 3",
+    "hint": "На U справа цвета противоположны. Цвета U спереди справа и F слева совпадают.",
+    "setup": "F' R U' R U' F U R2 F2",
+    "setupHTM": 9,
+    "algorithms": [
+      "F2 R2 U' F' U R' U R' F",
+      "R U' R U' R2 U' R2 U2 R U' R2",
+      "R U' R U' R U' R' U R' U R'"
+    ]
+  },
+  {
+    "id": "CLL-22",
+    "group": "CLL",
+    "family": "U",
+    "number": 4,
+    "title": "CLL · U 4",
+    "hint": "На U у переднего края цвета противоположны. В верхнем ряду справа цвета противоположны.",
+    "setup": "F' R F U' R U F' U R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U' F U' R' U F' R' F",
+      "R U' R' U2 R U' R' U2 F' U F",
+      "R U2 R' U' R U2 R' U' F' U F"
+    ]
+  },
+  {
+    "id": "CLL-23",
+    "group": "CLL",
+    "family": "U",
+    "number": 5,
+    "title": "CLL · U 5",
+    "hint": "На U слева цвета совпадают. В верхнем ряду справа цвета совпадают.",
+    "setup": "R' F' U2 F' U' R' U F' U' R'",
+    "setupHTM": 10,
+    "algorithms": [
+      "R U F U' R U F U2 F R",
+      "U' R' U2 F' U R' U2 F' U R' U2 F'",
+      "R2 U F U R2 U R2 U F R"
+    ]
+  },
+  {
+    "id": "CLL-24",
+    "group": "CLL",
+    "family": "U",
+    "number": 6,
+    "title": "CLL · U 6",
+    "hint": "На U слева цвета совпадают. В верхнем ряду справа цвета противоположны.",
+    "setup": "F U R U' R' F'",
+    "setupHTM": 6,
+    "algorithms": [
+      "F R U R' U' F'",
+      "R U F' U F R' U' R'",
+      "F' U' R' F R F"
+    ]
+  },
+  {
+    "id": "CLL-25",
+    "group": "CLL",
+    "family": "T",
+    "number": 1,
+    "title": "CLL · T 1",
+    "hint": "Цвета U спереди слева и F справа противоположны. Цвета R у заднего края и F справа противоположны.",
+    "setup": "R' U2 F' U F U2 R",
+    "setupHTM": 7,
+    "algorithms": [
+      "R' U2 F' U' F U2 R",
+      "U F' U' F U R U R' U",
+      "F R' F' U2 R' U2 R"
+    ]
+  },
+  {
+    "id": "CLL-26",
+    "group": "CLL",
+    "family": "T",
+    "number": 2,
+    "title": "CLL · T 2",
+    "hint": "Цвета U сзади слева и F слева противоположны. Цвета U сзади справа и F справа совпадают.",
+    "setup": "R U2 R' U2 F' U' F",
+    "setupHTM": 7,
+    "algorithms": [
+      "F' U F U2 R U2 R'",
+      "R U R' U' F' U' F U2",
+      "R U2 F R F' U2 R'"
+    ]
+  },
+  {
+    "id": "CLL-27",
+    "group": "CLL",
+    "family": "T",
+    "number": 3,
+    "title": "CLL · T 3",
+    "hint": "На U у заднего края цвета совпадают. В верхнем ряду спереди цвета совпадают.",
+    "setup": "F2 R2 U' F' U R' U R' F",
+    "setupHTM": 9,
+    "algorithms": [
+      "F' R U' R U' F U R2 F2",
+      "R U' R U2 R U2 R2 U' R U2 R'",
+      "R U' R U' R U R' U R' U R'"
+    ]
+  },
+  {
+    "id": "CLL-28",
+    "group": "CLL",
+    "family": "T",
+    "number": 4,
+    "title": "CLL · T 4",
+    "hint": "На U у заднего края цвета совпадают. В верхнем ряду спереди цвета противоположны.",
+    "setup": "R U' F U' R' U F' R' F",
+    "setupHTM": 9,
+    "algorithms": [
+      "F' R F U' R U F' U R'",
+      "F U R U' R' U2 R U' R' U2 F'",
+      "F U R U2 R' U' R U2 R' U' F'"
+    ]
+  },
+  {
+    "id": "CLL-29",
+    "group": "CLL",
+    "family": "T",
+    "number": 5,
+    "title": "CLL · T 5",
+    "hint": "На U у заднего края цвета противоположны. В верхнем ряду спереди цвета совпадают.",
+    "setup": "F' U' F U' R2 U R' U' R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 U R U' R2 U F' U F",
+      "R U R' U R U R' U' F' U F",
+      "R2 U' F' U R2 U' F U' F'"
+    ]
+  },
+  {
+    "id": "CLL-30",
+    "group": "CLL",
+    "family": "T",
+    "number": 6,
+    "title": "CLL · T 6",
+    "hint": "На U у заднего края цвета противоположны. Цвета U сзади слева и F слева совпадают.",
+    "setup": "F U' R U2 R' U' F2 R U R'",
+    "setupHTM": 10,
+    "algorithms": [
+      "R U' R' F2 U R U2 R' U F'",
+      "R' U' R' U R' U F' U F U' R2",
+      "F U' R U2 R' U' F2 R U R'"
+    ]
+  },
+  {
+    "id": "CLL-31",
+    "group": "CLL",
+    "family": "Pi",
+    "number": 1,
+    "title": "CLL · Pi 1",
+    "hint": "На U слева цвета противоположны. На U справа цвета совпадают.",
+    "setup": "R' U R2 U' R2 U' R2 U R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U' R2 U R2 U R2 U' R",
+      "R U2 R2 U R2 U2 R2 U R2 U2 R",
+      "R' U R2 U' R2 U' R2 U R'"
+    ]
+  },
+  {
+    "id": "CLL-32",
+    "group": "CLL",
+    "family": "Pi",
+    "number": 2,
+    "title": "CLL · Pi 2",
+    "hint": "На U слева цвета совпадают. На U справа цвета противоположны.",
+    "setup": "R2 U F2 R' U2 R F2 U' R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 U F2 R' U2 R F2 U' R2",
+      "R2 U2 F' R' U' R U' R2 U2 F'",
+      "F U2 R2 U R' U R F U2 R2"
+    ]
+  },
+  {
+    "id": "CLL-33",
+    "group": "CLL",
+    "family": "Pi",
+    "number": 3,
+    "title": "CLL · Pi 3",
+    "hint": "На U по диагонали ↘ цвета противоположны. На U по диагонали ↙ цвета совпадают.",
+    "setup": "F2 U R U R' U2 F2 R U2 R'",
+    "setupHTM": 10,
+    "algorithms": [
+      "R U2 R' F2 U2 R U' R' U' F2",
+      "R U2 R' U2 R' U2 F2 U R' U' F2",
+      "R U2 R' F U2 R' F R U F'"
+    ]
+  },
+  {
+    "id": "CLL-34",
+    "group": "CLL",
+    "family": "Pi",
+    "number": 4,
+    "title": "CLL · Pi 4",
+    "hint": "На U по диагонали ↘ цвета противоположны. На U по диагонали ↙ цвета совпадают.",
+    "setup": "R U2 R' F2 U2 R U' R' U' F2",
+    "setupHTM": 10,
+    "algorithms": [
+      "F2 U R U R' U2 F2 R U2 R'",
+      "R' U2 F' U F U2 R' U2 R U2 R2",
+      "F U' R' F' R U2 F' R U2 R'"
+    ]
+  },
+  {
+    "id": "CLL-35",
+    "group": "CLL",
+    "family": "Pi",
+    "number": 5,
+    "title": "CLL · Pi 5",
+    "hint": "На U слева цвета совпадают. На U справа цвета совпадают.",
+    "setup": "R2 U' R' U' F U2 R2 U' F R'",
+    "setupHTM": 10,
+    "algorithms": [
+      "R F' U R2 U2 F' U R U R2",
+      "R F' U' F R' U R U R' U R",
+      "R F' U' F U2 R2 U' R U R2"
+    ]
+  },
+  {
+    "id": "CLL-36",
+    "group": "CLL",
+    "family": "Pi",
+    "number": 6,
+    "title": "CLL · Pi 6",
+    "hint": "На U слева цвета противоположны. На U по диагонали ↘ цвета совпадают.",
+    "setup": "F U R2 U R2 U' R2 U2 F'",
+    "setupHTM": 9,
+    "algorithms": [
+      "F U2 R2 U R2 U' R2 U' F'",
+      "F U2 R2 U R2 U R2 U2 R2 U F'",
+      "F' U2 R2 U' F2 U R2 U F"
+    ]
+  },
+  {
+    "id": "CLL-37",
+    "group": "CLL",
+    "family": "H",
+    "number": 1,
+    "title": "CLL · H 1",
+    "hint": "Цвета U спереди слева и F справа противоположны.",
+    "setup": "R F' U' F U2 R2 U' R U R2",
+    "setupHTM": 10,
+    "algorithms": [
+      "R2 U' R' U R2 U2 F' U F R'",
+      "R' U' R U' R' U' R F' U F R'",
+      "R2 U' R' U' F U2 R2 U' F R'"
+    ]
+  },
+  {
+    "id": "CLL-38",
+    "group": "CLL",
+    "family": "H",
+    "number": 2,
+    "title": "CLL · H 2",
+    "hint": "Цвета U сзади слева и F слева противоположны.",
+    "setup": "R2 U2 F' U' R2 U' R2 U' F'",
+    "setupHTM": 9,
+    "algorithms": [
+      "F U R2 U R2 U F U2 R2",
+      "R2 U2 F' U2 R U2 R' U2 R U2 F'",
+      "F' U' R2 U' F2 U' F' U2 R2"
+    ]
+  },
+  {
+    "id": "CLL-39",
+    "group": "CLL",
+    "family": "H",
+    "number": 3,
+    "title": "CLL · H 3",
+    "hint": "На U слева цвета совпадают. На U справа цвета совпадают.",
+    "setup": "R2 U2 R U2 R2",
+    "setupHTM": 5,
+    "algorithms": [
+      "R2 U2 R' U2 R2",
+      "U2 R2 U2 R' U2 R2 U2",
+      "R2 U2 R U2 R2 U2"
+    ]
+  },
+  {
+    "id": "CLL-40",
+    "group": "CLL",
+    "family": "H",
+    "number": 4,
+    "title": "CLL · H 4",
+    "hint": "На U слева цвета совпадают. На U справа цвета совпадают.",
+    "setup": "R2 F' U2 F2 R2 F' R2",
+    "setupHTM": 7,
+    "algorithms": [
+      "R2 F R2 F2 U2 F R2",
+      "R2 F' U2 F2 R2 F' R2",
+      "R2 F R2 U2 F2 U2 F' R2"
+    ]
+  },
+  {
+    "id": "CLL-41",
+    "group": "CLL",
+    "family": "PLL",
+    "number": 1,
+    "title": "CLL · PLL 1",
+    "hint": "Верх одноцветный. Ни в одном верхнем боковом ряду нет одинаковой пары. Обмен верхних углов диагональный.",
+    "setup": "F2 U' R U' R' U F2 U R U R'",
+    "setupHTM": 11,
+    "algorithms": [
+      "R U' R' U' F2 U' R U R' U F2",
+      "R U' R' U R U2 F2 U R U R U2 F2",
+      "F2 U' R U' R' U F2 U R U R'"
+    ]
+  },
+  {
+    "id": "CLL-42",
+    "group": "CLL",
+    "family": "PLL",
+    "number": 2,
+    "title": "CLL · PLL 2",
+    "hint": "Верх одноцветный. В верхних боковых рядах ровно одна одинаковая пара. Обмен верхних углов смежный.",
+    "setup": "R2 F2 R' U' R F2 R' U R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U' R F2 R' U R F2 R2",
+      "R2 F2 U R2 U' F2 U R2 U' R2",
+      "R U2 R U F' U F R U' R2"
+    ]
+  },
+  {
+    "id": "EG1-1",
+    "group": "EG1",
+    "family": "Sune",
+    "number": 1,
+    "title": "EG-1 · Sune 1",
+    "hint": "Цвета U сзади слева и F слева совпадают. На U по диагонали ↙ цвета противоположны.",
+    "setup": "F R' U2 F2 R' F",
+    "setupHTM": 6,
+    "algorithms": [
+      "F' R F2 U2 R F'",
+      "F' R U2 R' F2 U2 F",
+      "F' R U2 R' U2 F2 U2 F'"
+    ]
+  },
+  {
+    "id": "EG1-2",
+    "group": "EG1",
+    "family": "Sune",
+    "number": 2,
+    "title": "EG-1 · Sune 2",
+    "hint": "На U по диагонали ↙ цвета противоположны. Цвета U сзади справа и F справа совпадают.",
+    "setup": "R U' F2 R U2 R U' F",
+    "setupHTM": 8,
+    "algorithms": [
+      "F' U R' U2 R' F2 U R'",
+      "F' U R U2 R2 U2 R F2 U R'",
+      "F' U R' F2 U2 R F2 U' R'"
+    ]
+  },
+  {
+    "id": "EG1-3",
+    "group": "EG1",
+    "family": "Sune",
+    "number": 3,
+    "title": "EG-1 · Sune 3",
+    "hint": "На U слева цвета противоположны. Цвета U сзади слева и F справа совпадают.",
+    "setup": "R U2 R2 F2 U' R F' U R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' U' F R' U F2 R2 U2 R'",
+      "R2 U F2 R2 U' R U' R U' R2",
+      "R' U' F R' U' R2 U2 F2 R"
+    ]
+  },
+  {
+    "id": "EG1-4",
+    "group": "EG1",
+    "family": "Sune",
+    "number": 4,
+    "title": "EG-1 · Sune 4",
+    "hint": "На U у заднего края цвета противоположны. Цвета U сзади слева и F справа совпадают.",
+    "setup": "F2 R U R' U F' U F2",
+    "setupHTM": 8,
+    "algorithms": [
+      "F2 U' F U' R U' R' F2",
+      "U F U2 F U' F2 R U2 R'",
+      "U2 R' F U R2 U R2 F' U' R2"
+    ]
+  },
+  {
+    "id": "EG1-5",
+    "group": "EG1",
+    "family": "Sune",
+    "number": 5,
+    "title": "EG-1 · Sune 5",
+    "hint": "На U слева цвета противоположны. Цвета U сзади справа и F слева совпадают.",
+    "setup": "F2 U F R' U2 F2 U' R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R U F2 U2 R F' U' F2",
+      "R2 U' R U' R U' F2 U' R2 U'",
+      "R U' R' F2 U2 F U' F2"
+    ]
+  },
+  {
+    "id": "EG1-6",
+    "group": "EG1",
+    "family": "Sune",
+    "number": 6,
+    "title": "EG-1 · Sune 6",
+    "hint": "На U у заднего края цвета противоположны. Цвета U сзади слева и F слева совпадают.",
+    "setup": "F2 U R' U R' U F' R2",
+    "setupHTM": 8,
+    "algorithms": [
+      "R2 F U' R U' R U' F2",
+      "U R U R2 F2 U' F R U R",
+      "U R' U' R2 U' R U2 F' R F"
+    ]
+  },
+  {
+    "id": "EG1-7",
+    "group": "EG1",
+    "family": "Anti-Sune",
+    "number": 1,
+    "title": "EG-1 · Anti-Sune 1",
+    "hint": "На U по диагонали ↘ цвета противоположны. Цвета U сзади справа и F справа совпадают.",
+    "setup": "F' R F2 U2 R F'",
+    "setupHTM": 6,
+    "algorithms": [
+      "F R' U2 F2 R' F",
+      "F' U2 F2 R U2 R' F",
+      "F U2 F2 U2 R U2 R' F"
+    ]
+  },
+  {
+    "id": "EG1-8",
+    "group": "EG1",
+    "family": "Anti-Sune",
+    "number": 2,
+    "title": "EG-1 · Anti-Sune 2",
+    "hint": "На U по диагонали ↙ цвета противоположны. Цвета U спереди слева и F справа совпадают.",
+    "setup": "F' U R' U2 R' F2 U R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R U' F2 R U2 R U' F",
+      "R U' F2 R' U2 R2 U2 R' U' F",
+      "R U F2 R' U2 F2 R U' F"
+    ]
+  },
+  {
+    "id": "EG1-9",
+    "group": "EG1",
+    "family": "Anti-Sune",
+    "number": 3,
+    "title": "EG-1 · Anti-Sune 3",
+    "hint": "На U слева цвета противоположны. Цвета U сзади слева и F справа совпадают.",
+    "setup": "R' U' F R' U F2 R2 U2 R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U2 R2 F2 U' R F' U R",
+      "R2 U R' U R' U R2 F2 U' R2",
+      "R' F2 U2 R2 U R F' U R"
+    ]
+  },
+  {
+    "id": "EG1-10",
+    "group": "EG1",
+    "family": "Anti-Sune",
+    "number": 4,
+    "title": "EG-1 · Anti-Sune 4",
+    "hint": "На U у заднего края цвета противоположны. Цвета U сзади слева и F справа совпадают.",
+    "setup": "R U F2 U2 R F' U' F2",
+    "setupHTM": 8,
+    "algorithms": [
+      "F2 U F R' U2 F2 U' R'",
+      "U R2 U F2 U R' U R' U R2",
+      "F2 U F' U2 F2 R U R'"
+    ]
+  },
+  {
+    "id": "EG1-11",
+    "group": "EG1",
+    "family": "Anti-Sune",
+    "number": 5,
+    "title": "EG-1 · Anti-Sune 5",
+    "hint": "Цвета U сзади справа и F справа противоположны. На U у переднего края цвета противоположны.",
+    "setup": "F2 U' F U' R U' R' F2",
+    "setupHTM": 8,
+    "algorithms": [
+      "F2 R U R' U F' U F2",
+      "R U2 R' F2 U F' U2 F' U'",
+      "R2 U F R2 U' R2 U' F' R U2"
+    ]
+  },
+  {
+    "id": "EG1-12",
+    "group": "EG1",
+    "family": "Anti-Sune",
+    "number": 6,
+    "title": "EG-1 · Anti-Sune 6",
+    "hint": "Цвета U сзади слева и F справа совпадают. На U у переднего края цвета противоположны.",
+    "setup": "R2 F U' R U' R U' F2",
+    "setupHTM": 8,
+    "algorithms": [
+      "F2 U R' U R' U F' R2",
+      "R' U' R' F' U F2 R2 U' R' U'",
+      "F' R' F U' R U R2 U R' U2"
+    ]
+  },
+  {
+    "id": "EG1-13",
+    "group": "EG1",
+    "family": "L",
+    "number": 1,
+    "title": "EG-1 · L 1",
+    "hint": "Цвета U спереди справа и F слева совпадают. Цвета R у заднего края и F справа совпадают.",
+    "setup": "F' U R' U' R U2 F' U' R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 U F U2 R' U R U' F",
+      "F' U R' U' R U2 F' U' R2",
+      "F' U2 R U2 R2 F R U2 F"
+    ]
+  },
+  {
+    "id": "EG1-14",
+    "group": "EG1",
+    "family": "L",
+    "number": 2,
+    "title": "EG-1 · L 2",
+    "hint": "Цвета R у переднего края и F слева совпадают. Цвета R у заднего края и F справа совпадают.",
+    "setup": "R2 U' R2 U F' U F2 U' R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U F2 U' F U' R2 U R2",
+      "R U2 F' U R2 U' F U2 R'",
+      "R2 U' R2 U F' U F2 U' R'"
+    ]
+  },
+  {
+    "id": "EG1-15",
+    "group": "EG1",
+    "family": "L",
+    "number": 3,
+    "title": "EG-1 · L 3",
+    "hint": "На U по диагонали ↘ цвета совпадают. Цвета R у заднего края и F слева совпадают.",
+    "setup": "R' F2 U F' U' R2 U F'",
+    "setupHTM": 8,
+    "algorithms": [
+      "F U' R2 U F U' F2 R",
+      "F2 U R U2 F2 R U2 R",
+      "F2 U' F2 U2 R' U2 R U2 R"
+    ]
+  },
+  {
+    "id": "EG1-16",
+    "group": "EG1",
+    "family": "L",
+    "number": 4,
+    "title": "EG-1 · L 4",
+    "hint": "На U по диагонали ↙ цвета совпадают. Цвета U сзади справа и F справа противоположны.",
+    "setup": "R U2 F' R U R2 U' F",
+    "setupHTM": 8,
+    "algorithms": [
+      "F' U R2 U' R' F U2 R'",
+      "F2 U' R' U2 R F2 U2 R'",
+      "F' R' U' F R U R2 U R'"
+    ]
+  },
+  {
+    "id": "EG1-17",
+    "group": "EG1",
+    "family": "L",
+    "number": 5,
+    "title": "EG-1 · L 5",
+    "hint": "На U по диагонали ↘ цвета противоположны. Цвета U спереди справа и F слева совпадают.",
+    "setup": "F R' U' F2 U' R' F2 R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R F2 R U F2 U R F'",
+      "R U' F U' F U2 R U F2 U",
+      "R2 F R' U F' U2 R2 U' R"
+    ]
+  },
+  {
+    "id": "EG1-18",
+    "group": "EG1",
+    "family": "L",
+    "number": 6,
+    "title": "EG-1 · L 6",
+    "hint": "На U по диагонали ↙ цвета противоположны. Цвета U спереди слева и F справа совпадают.",
+    "setup": "R2 F' U F U2 F U' R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R U F' U2 F' U' F R2",
+      "R2 F U' R' U R' U F' U2 R",
+      "U' F2 U F' U' R U2 R' U F'"
+    ]
+  },
+  {
+    "id": "EG1-19",
+    "group": "EG1",
+    "family": "U",
+    "number": 1,
+    "title": "EG-1 · U 1",
+    "hint": "Цвета U спереди слева и R у переднего края противоположны. Цвета U спереди справа и R у заднего края совпадают.",
+    "setup": "F U' R2 U F U' F2 R",
+    "setupHTM": 8,
+    "algorithms": [
+      "R' F2 U F' U' R2 U F'",
+      "R' U2 R' F2 U2 R' U' F2",
+      "R' U2 R' U2 R U2 F2 U F2"
+    ]
+  },
+  {
+    "id": "EG1-20",
+    "group": "EG1",
+    "family": "U",
+    "number": 2,
+    "title": "EG-1 · U 2",
+    "hint": "Цвета U спереди слева и R у переднего края противоположны. Цвета U спереди справа и R у заднего края противоположны.",
+    "setup": "F' U R2 U' R' F U2 R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R U2 F' R U R2 U' F",
+      "R U2 F2 R' U2 R U F2",
+      "R U' R2 U' R' F' U R F"
+    ]
+  },
+  {
+    "id": "EG1-21",
+    "group": "EG1",
+    "family": "U",
+    "number": 3,
+    "title": "EG-1 · U 3",
+    "hint": "На U слева цвета противоположны. В верхнем ряду справа цвета совпадают.",
+    "setup": "R2 F2 U' F' U2 F' R2 F'",
+    "setupHTM": 8,
+    "algorithms": [
+      "F R2 F U2 F U F2 R2",
+      "R' U' F2 U' R2 U R' F' U R",
+      "R2 F' U2 F' U2 F R2 U' F2"
+    ]
+  },
+  {
+    "id": "EG1-22",
+    "group": "EG1",
+    "family": "U",
+    "number": 4,
+    "title": "EG-1 · U 4",
+    "hint": "На U у переднего края цвета противоположны. В верхнем ряду справа цвета противоположны.",
+    "setup": "R U R F' U F' U' F R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 F' U F U' F R' U' R'",
+      "R U' R2 U F2 U' R U F2 U' R",
+      "R U' R' U F U' R2 U F U' R"
+    ]
+  },
+  {
+    "id": "EG1-23",
+    "group": "EG1",
+    "family": "U",
+    "number": 5,
+    "title": "EG-1 · U 5",
+    "hint": "На U у заднего края цвета совпадают. В верхнем ряду спереди цвета совпадают.",
+    "setup": "F' U2 R U2 R' U2 F",
+    "setupHTM": 7,
+    "algorithms": [
+      "F' U2 R U2 R' U2 F",
+      "F' U R' U' R2 U R U' F",
+      "F U2 R' F2 R U2 F'"
+    ]
+  },
+  {
+    "id": "EG1-24",
+    "group": "EG1",
+    "family": "U",
+    "number": 6,
+    "title": "EG-1 · U 6",
+    "hint": "На U у заднего края цвета совпадают. Цвета R у заднего края и F справа совпадают.",
+    "setup": "F' U2 F' U2 F' U' F2",
+    "setupHTM": 7,
+    "algorithms": [
+      "F2 U F U2 F U2 F",
+      "F U' F U2 F U F U' F",
+      "F2 U' F' U2 F' U2 F' U2"
+    ]
+  },
+  {
+    "id": "EG1-25",
+    "group": "EG1",
+    "family": "T",
+    "number": 1,
+    "title": "EG-1 · T 1",
+    "hint": "Цвета U сзади справа и F слева противоположны. Цвета R у переднего края и F слева совпадают.",
+    "setup": "R F2 R U F2 U R F'",
+    "setupHTM": 8,
+    "algorithms": [
+      "F R' U' F2 U' R' F2 R'",
+      "U' F2 U' R' U2 F' U F' U R'",
+      "R' U R2 U2 F U' R F' R2"
+    ]
+  },
+  {
+    "id": "EG1-26",
+    "group": "EG1",
+    "family": "T",
+    "number": 2,
+    "title": "EG-1 · T 2",
+    "hint": "Цвета U сзади справа и F слева совпадают. Цвета R у переднего края и F слева противоположны.",
+    "setup": "R U F' U2 F' U' F R2",
+    "setupHTM": 8,
+    "algorithms": [
+      "R2 F' U F U2 F U' R'",
+      "R' U2 F U' R U' R U F' R2",
+      "F U' R U2 R' U F U' F2 U"
+    ]
+  },
+  {
+    "id": "EG1-27",
+    "group": "EG1",
+    "family": "T",
+    "number": 3,
+    "title": "EG-1 · T 3",
+    "hint": "На U у переднего края цвета совпадают. Цвета R у заднего края и F справа совпадают.",
+    "setup": "F R2 F U2 F U F2 R2",
+    "setupHTM": 8,
+    "algorithms": [
+      "R2 F2 U' F' U2 F' R2 F'",
+      "R' U' F R U' R2 U F2 U R",
+      "F2 U R2 F' U2 F U2 F R2"
+    ]
+  },
+  {
+    "id": "EG1-28",
+    "group": "EG1",
+    "family": "T",
+    "number": 4,
+    "title": "EG-1 · T 4",
+    "hint": "На U у заднего края цвета совпадают. В верхнем ряду спереди цвета противоположны.",
+    "setup": "R2 F' U F U' F R' U' R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U R F' U F' U' F R2",
+      "R' U F2 U' R' U F2 U' R2 U R'",
+      "R' U F' U' R2 U F' U' R U R'"
+    ]
+  },
+  {
+    "id": "EG1-29",
+    "group": "EG1",
+    "family": "T",
+    "number": 5,
+    "title": "EG-1 · T 5",
+    "hint": "На U у заднего края цвета противоположны. В верхнем ряду спереди цвета совпадают.",
+    "setup": "R U' F U R' U F' R' F",
+    "setupHTM": 9,
+    "algorithms": [
+      "F' R F U' R U' F' U R'",
+      "R U' R' U F' U F' U F' U F'",
+      "R U2 R2 U' R F' U R2 U R'"
+    ]
+  },
+  {
+    "id": "EG1-30",
+    "group": "EG1",
+    "family": "T",
+    "number": 6,
+    "title": "EG-1 · T 6",
+    "hint": "На U у заднего края цвета противоположны. Цвета U сзади слева и F слева совпадают.",
+    "setup": "R U' R2 F U' R2 U R",
+    "setupHTM": 8,
+    "algorithms": [
+      "R' U' R2 U F' R2 U R'",
+      "U R U' R2 F U' R2 U R U",
+      "R' U R2 U2 R2 U' F' R2 U R'"
+    ]
+  },
+  {
+    "id": "EG1-31",
+    "group": "EG1",
+    "family": "Pi",
+    "number": 1,
+    "title": "EG-1 · Pi 1",
+    "hint": "На U у заднего края цвета совпадают. На U у переднего края цвета противоположны.",
+    "setup": "F' R' F2 U2 R U2 R F",
+    "setupHTM": 8,
+    "algorithms": [
+      "F' R' U2 R' U2 F2 R F",
+      "F' R' F2 U2 R U2 R F",
+      "F U2 R' U2 R' F2 R' U2 F"
+    ]
+  },
+  {
+    "id": "EG1-32",
+    "group": "EG1",
+    "family": "Pi",
+    "number": 2,
+    "title": "EG-1 · Pi 2",
+    "hint": "На U у заднего края цвета противоположны. На U у переднего края цвета совпадают.",
+    "setup": "R U' R2 F R2 U' R'",
+    "setupHTM": 7,
+    "algorithms": [
+      "R U R2 F' R2 U R'",
+      "R U' R2 F R2 U' R'",
+      "R' F R2 U' R2 F R"
+    ]
+  },
+  {
+    "id": "EG1-33",
+    "group": "EG1",
+    "family": "Pi",
+    "number": 3,
+    "title": "EG-1 · Pi 3",
+    "hint": "На U по диагонали ↘ цвета противоположны. На U по диагонали ↙ цвета совпадают.",
+    "setup": "R' F2 U2 R' U F2 R U R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' U' R' F2 U' R U2 F2 R",
+      "U2 F2 U' R U R' U2 F R U R'",
+      "R U2 F2 R2 U' F' R2 U' R2"
+    ]
+  },
+  {
+    "id": "EG1-34",
+    "group": "EG1",
+    "family": "Pi",
+    "number": 4,
+    "title": "EG-1 · Pi 4",
+    "hint": "На U по диагонали ↘ цвета совпадают. На U по диагонали ↙ цвета противоположны.",
+    "setup": "R' U' R' F2 U' R U2 F2 R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' F2 U2 R' U F2 R U R",
+      "R U' R' F' U2 R U' R' U F2 U2",
+      "R2 U R2 F U R2 F2 U2 R'"
+    ]
+  },
+  {
+    "id": "EG1-35",
+    "group": "EG1",
+    "family": "Pi",
+    "number": 5,
+    "title": "EG-1 · Pi 5",
+    "hint": "На U у заднего края цвета совпадают. На U слева цвета противоположны.",
+    "setup": "R F U R2 F' U R' F",
+    "setupHTM": 8,
+    "algorithms": [
+      "F' R U' F R2 U' F' R'",
+      "R2 U' R' F' U2 F2 R2 U' R'",
+      "R2 U' R' F R2 U2 F2 U R'"
+    ]
+  },
+  {
+    "id": "EG1-36",
+    "group": "EG1",
+    "family": "Pi",
+    "number": 6,
+    "title": "EG-1 · Pi 6",
+    "hint": "На U слева цвета противоположны. На U справа цвета противоположны.",
+    "setup": "F U2 F U' R U R' F",
+    "setupHTM": 8,
+    "algorithms": [
+      "F' R U' R' U F' U2 F'",
+      "F2 U F' R U R' U F'",
+      "R' U F' R' U F' U2 R2 F"
+    ]
+  },
+  {
+    "id": "EG1-37",
+    "group": "EG1",
+    "family": "H",
+    "number": 1,
+    "title": "EG-1 · H 1",
+    "hint": "Цвета U спереди слева и F справа противоположны.",
+    "setup": "F' R U' F R2 U' F' R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R F U R2 F' U R' F",
+      "R U R2 F2 U2 F R U R2",
+      "R U' F2 U2 R2 F' R U R2"
+    ]
+  },
+  {
+    "id": "EG1-38",
+    "group": "EG1",
+    "family": "H",
+    "number": 2,
+    "title": "EG-1 · H 2",
+    "hint": "Цвета U сзади слева и F слева противоположны.",
+    "setup": "F2 U F' R U R' U F'",
+    "setupHTM": 8,
+    "algorithms": [
+      "F U' R U' R' F U' F2",
+      "F U2 F U' R U R' F",
+      "F' R2 U2 F U' R F U' R"
+    ]
+  },
+  {
+    "id": "EG1-39",
+    "group": "EG1",
+    "family": "H",
+    "number": 3,
+    "title": "EG-1 · H 3",
+    "hint": "На U слева цвета противоположны. На U справа цвета противоположны.",
+    "setup": "R U' R F' R' F R2 F",
+    "setupHTM": 8,
+    "algorithms": [
+      "F' R2 F' R F R' U R'",
+      "R' U' F' U R2 U R2 F' R",
+      "F R2 F U' F' R F' R"
+    ]
+  },
+  {
+    "id": "EG1-40",
+    "group": "EG1",
+    "family": "H",
+    "number": 4,
+    "title": "EG-1 · H 4",
+    "hint": "На U слева цвета совпадают. На U справа цвета совпадают.",
+    "setup": "F R U' R2 F U' F2 U R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' U' F2 U F' R2 U R' F'",
+      "R' U' R' U F2 R' U R U' R2 U'",
+      "F R U' R2 F U' F2 U R"
+    ]
+  },
+  {
+    "id": "EG1-41",
+    "group": "EG1",
+    "family": "PLL",
+    "number": 1,
+    "title": "EG-1 · PLL 1",
+    "hint": "Верх одноцветный. Ни в одном верхнем боковом ряду нет одинаковой пары. Обмен верхних углов диагональный.",
+    "setup": "R U' F U2 F' U R'",
+    "setupHTM": 7,
+    "algorithms": [
+      "R U' F U2 F' U R'",
+      "F2 U' F2 U F2 U' F2 U F2",
+      "R' F U' R2 U F' R U2"
+    ]
+  },
+  {
+    "id": "EG1-42",
+    "group": "EG1",
+    "family": "PLL",
+    "number": 2,
+    "title": "EG-1 · PLL 2",
+    "hint": "Верх одноцветный. В верхних боковых рядах ровно одна одинаковая пара. Обмен верхних углов смежный.",
+    "setup": "R2 U' R2 U2 F2 U' R2",
+    "setupHTM": 7,
+    "algorithms": [
+      "R2 U F2 U2 R2 U R2",
+      "R2 U' R2 U2 F2 U' R2",
+      "R2 U R2 U2 R2 F2 U' R2"
+    ]
+  },
+  {
+    "id": "EG1-43",
+    "group": "EG1",
+    "family": "PLL",
+    "number": 3,
+    "title": "EG-1 · PLL 3",
+    "hint": "Все четыре верхних боковых ряда одноцветные. Требуется исправить только нижнюю перестановку.",
+    "setup": "F2 R2 F R F' R2 F U' R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' U F' R2 F R' F' R2 F2",
+      "R' U2 F' U' R U' R U R F' R'",
+      "F R U R' U F U2 F U F2"
+    ]
+  },
+  {
+    "id": "EG2-1",
+    "group": "EG2",
+    "family": "Sune",
+    "number": 1,
+    "title": "EG-2 · Sune 1",
+    "hint": "На U по диагонали ↘ цвета противоположны. Цвета U сзади слева и F слева совпадают.",
+    "setup": "F2 U2 R' U' R U2 R' F U R'",
+    "setupHTM": 10,
+    "algorithms": [
+      "R U' F' R U2 R' U R U2 F2",
+      "R U' R U F R U' R U R2 U' F",
+      "F R2 U' R2 U R' U R2 U F'"
+    ]
+  },
+  {
+    "id": "EG2-2",
+    "group": "EG2",
+    "family": "Sune",
+    "number": 2,
+    "title": "EG-2 · Sune 2",
+    "hint": "На U по диагонали ↙ цвета противоположны. Цвета U сзади справа и F справа совпадают.",
+    "setup": "R2 F2 R U' R U' R' U2 R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' U2 R U R' U R' F2 R2",
+      "R2 F2 R U2 R U R' U R",
+      "R' U R U2 R2 U' R U F2 R2"
+    ]
+  },
+  {
+    "id": "EG2-3",
+    "group": "EG2",
+    "family": "Sune",
+    "number": 3,
+    "title": "EG-2 · Sune 3",
+    "hint": "Цвета U сзади слева и F слева совпадают. На U у переднего края цвета противоположны.",
+    "setup": "F' R U' R F2 R U2 R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R U2 R' F2 R' U R' F",
+      "R F2 U2 R F2 U2 R' U R' F",
+      "F' U' R U2 F' U R F2 U' F"
+    ]
+  },
+  {
+    "id": "EG2-4",
+    "group": "EG2",
+    "family": "Sune",
+    "number": 4,
+    "title": "EG-2 · Sune 4",
+    "hint": "На U слева цвета противоположны. Цвета U спереди справа и F слева совпадают.",
+    "setup": "F' U' R' U R U2 F' R2",
+    "setupHTM": 8,
+    "algorithms": [
+      "R2 F U2 R' U' R U F",
+      "U2 R2 F' U2 R U' R U F",
+      "R2 F U' R U R' U' R' F"
+    ]
+  },
+  {
+    "id": "EG2-5",
+    "group": "EG2",
+    "family": "Sune",
+    "number": 5,
+    "title": "EG-2 · Sune 5",
+    "hint": "Цвета U сзади слева и F слева противоположны. На U у переднего края цвета противоположны.",
+    "setup": "F2 R' U2 F U F' U' R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R U F U' F' U2 R F2",
+      "R' F' U' R U R2 U2 R F2",
+      "R' F' U' R U' R2 U2 R' F2"
+    ]
+  },
+  {
+    "id": "EG2-6",
+    "group": "EG2",
+    "family": "Sune",
+    "number": 6,
+    "title": "EG-2 · Sune 6",
+    "hint": "На U справа цвета противоположны. Цвета R у переднего края и F слева противоположны.",
+    "setup": "R U' R F' U2 R U' R F",
+    "setupHTM": 9,
+    "algorithms": [
+      "F' R' U R' U2 F R' U R'",
+      "R U2 R U R U' F2 R' U R'",
+      "R2 U R U R2 U2 F2 R' U R'"
+    ]
+  },
+  {
+    "id": "EG2-7",
+    "group": "EG2",
+    "family": "Anti-Sune",
+    "number": 1,
+    "title": "EG-2 · Anti-Sune 1",
+    "hint": "На U по диагонали ↘ цвета противоположны. Цвета U сзади справа и F справа совпадают.",
+    "setup": "F R2 U' R2 U R' U R2 U F'",
+    "setupHTM": 10,
+    "algorithms": [
+      "F U' R2 U' R U' R2 U R2 F'",
+      "F' U R2 U' R' U R' F' U' R' U R'",
+      "F2 U2 R' U' R U2 R' F U R'"
+    ]
+  },
+  {
+    "id": "EG2-8",
+    "group": "EG2",
+    "family": "Anti-Sune",
+    "number": 2,
+    "title": "EG-2 · Anti-Sune 2",
+    "hint": "На U по диагонали ↙ цвета противоположны. Цвета U спереди слева и F справа совпадают.",
+    "setup": "R2 F2 R U2 R U R' U R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' U' R U' R' U2 R' F2 R2",
+      "R2 F2 R U' R U' R' U2 R",
+      "R2 U' R2 U' R' U R' U F2 R2"
+    ]
+  },
+  {
+    "id": "EG2-9",
+    "group": "EG2",
+    "family": "Anti-Sune",
+    "number": 3,
+    "title": "EG-2 · Anti-Sune 3",
+    "hint": "На U у заднего края цвета противоположны. Цвета R у заднего края и F справа совпадают.",
+    "setup": "R U2 R' F2 R' U R' F",
+    "setupHTM": 8,
+    "algorithms": [
+      "F' R U' R F2 R U2 R'",
+      "F' R U' R U2 F2 R' U2 F2 R'",
+      "F' U F2 R' U' F U2 R' U F"
+    ]
+  },
+  {
+    "id": "EG2-10",
+    "group": "EG2",
+    "family": "Anti-Sune",
+    "number": 4,
+    "title": "EG-2 · Anti-Sune 4",
+    "hint": "На U у заднего края цвета противоположны. Цвета U сзади слева и F справа совпадают.",
+    "setup": "R U F U' F' U2 R F2",
+    "setupHTM": 8,
+    "algorithms": [
+      "F2 R' U2 F U F' U' R'",
+      "F2 R U2 R2 U R' U F R",
+      "F2 R' U2 R2 U' R' U F R"
+    ]
+  },
+  {
+    "id": "EG2-11",
+    "group": "EG2",
+    "family": "Anti-Sune",
+    "number": 5,
+    "title": "EG-2 · Anti-Sune 5",
+    "hint": "Цвета U сзади слева и F справа совпадают. На U справа цвета противоположны.",
+    "setup": "R2 F U2 R' U' R U F",
+    "setupHTM": 8,
+    "algorithms": [
+      "F' U' R' U R U2 F' R2",
+      "F' U' R' U R' U2 F R2 U2",
+      "F' R U R U' R' U F' R2"
+    ]
+  },
+  {
+    "id": "EG2-12",
+    "group": "EG2",
+    "family": "Anti-Sune",
+    "number": 6,
+    "title": "EG-2 · Anti-Sune 6",
+    "hint": "На U справа цвета противоположны. Цвета U спереди слева и F справа противоположны.",
+    "setup": "F' R' U R' U2 F R' U R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U' R F' U2 R U' R F",
+      "R U' R F2 U R' U' R' U2 R'",
+      "R U' R F2 U2 R2 U' R' U' R2"
+    ]
+  },
+  {
+    "id": "EG2-13",
+    "group": "EG2",
+    "family": "L",
+    "number": 1,
+    "title": "EG-2 · L 1",
+    "hint": "Цвета U сзади справа и F слева противоположны. Цвета U спереди слева и F справа совпадают.",
+    "setup": "F' U' R U' R F2 U' R U R'",
+    "setupHTM": 10,
+    "algorithms": [
+      "R U' R' U F2 R' U R' U F",
+      "F' U' R U' R F2 U' R U R'",
+      "R U F' U F' R2 U F' U' F"
+    ]
+  },
+  {
+    "id": "EG2-14",
+    "group": "EG2",
+    "family": "L",
+    "number": 2,
+    "title": "EG-2 · L 2",
+    "hint": "Цвета U сзади справа и F справа совпадают. Цвета U спереди слева и R у переднего края совпадают.",
+    "setup": "F' R2 U2 F R U2 F2 U' R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U F2 U2 R' F' U2 R2 F",
+      "R' U F' U R U R' U F' U R",
+      "R U' R F2 R2 U2 F' U2 F"
+    ]
+  },
+  {
+    "id": "EG2-15",
+    "group": "EG2",
+    "family": "L",
+    "number": 3,
+    "title": "EG-2 · L 3",
+    "hint": "На U по диагонали ↙ цвета совпадают. В верхнем ряду справа цвета противоположны.",
+    "setup": "R2 F2 U' F' U F R U' R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' U R' F' U' F U F2 R2",
+      "R' U' R U2 R' F R U2 R' U' R",
+      "R' U F2 R' U' R' F U' F2"
+    ]
+  },
+  {
+    "id": "EG2-16",
+    "group": "EG2",
+    "family": "L",
+    "number": 4,
+    "title": "EG-2 · L 4",
+    "hint": "На U по диагонали ↙ цвета совпадают. Цвета U сзади справа и F справа противоположны.",
+    "setup": "R2 U' F R' U' F' U2 R F'",
+    "setupHTM": 9,
+    "algorithms": [
+      "F R' U2 F U R F' U R2",
+      "U' F U R2 U' F U R2 U' R2 F2",
+      "F R' U R' U F U R U R2"
+    ]
+  },
+  {
+    "id": "EG2-17",
+    "group": "EG2",
+    "family": "L",
+    "number": 5,
+    "title": "EG-2 · L 5",
+    "hint": "На U по диагонали ↙ цвета противоположны. Цвета U сзади справа и F справа совпадают.",
+    "setup": "R' F U2 F U F' U2 R",
+    "setupHTM": 8,
+    "algorithms": [
+      "R' U2 F U' F' U2 F' R",
+      "R' U R F' U2 F' U R' U' R2",
+      "R2 F' R2 F' R' U' R2 U R'"
+    ]
+  },
+  {
+    "id": "EG2-18",
+    "group": "EG2",
+    "family": "L",
+    "number": 6,
+    "title": "EG-2 · L 6",
+    "hint": "На U по диагонали ↘ цвета противоположны. Цвета R у заднего края и F слева совпадают.",
+    "setup": "R U' F2 U' R' F U2 R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R U2 F' R U F2 U R'",
+      "R U2 R F2 U R U' R' U R'",
+      "R2 F U2 R' U2 R F U R"
+    ]
+  },
+  {
+    "id": "EG2-19",
+    "group": "EG2",
+    "family": "U",
+    "number": 1,
+    "title": "EG-2 · U 1",
+    "hint": "Цвета U сзади справа и F слева совпадают. Цвета R у заднего края и F справа совпадают.",
+    "setup": "R' U R' F' U' F U F2 R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 F2 U' F' U F R U' R",
+      "R' U R U2 R' F' R U2 R' U R",
+      "F2 U F' R U R F2 U' R"
+    ]
+  },
+  {
+    "id": "EG2-20",
+    "group": "EG2",
+    "family": "U",
+    "number": 2,
+    "title": "EG-2 · U 2",
+    "hint": "Цвета U сзади справа и F справа противоположны. Цвета U спереди справа и F слева совпадают.",
+    "setup": "F R' U2 F U R F' U R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 U' F R' U' F' U2 R F'",
+      "F2 R2 U R2 U' F' U R2 U' F' U",
+      "R2 U' R' U' F' U' R U' R F'"
+    ]
+  },
+  {
+    "id": "EG2-21",
+    "group": "EG2",
+    "family": "U",
+    "number": 3,
+    "title": "EG-2 · U 3",
+    "hint": "На U у переднего края цвета противоположны. Цвета U спереди справа и R у заднего края совпадают.",
+    "setup": "R2 F2 R F' U' F U R",
+    "setupHTM": 8,
+    "algorithms": [
+      "R' U' F' U F R' F2 R2",
+      "R' U' F2 R U2 R' U F U R",
+      "R F R2 U' F U' R' U' F"
+    ]
+  },
+  {
+    "id": "EG2-22",
+    "group": "EG2",
+    "family": "U",
+    "number": 4,
+    "title": "EG-2 · U 4",
+    "hint": "На U у заднего края цвета противоположны. Цвета U сзади слева и F справа совпадают.",
+    "setup": "R' U' R U' F U2 R' U' R F'",
+    "setupHTM": 10,
+    "algorithms": [
+      "F R' U R U2 F' U R' U R",
+      "R2 U R U' F2 U R' U R' U2 R2",
+      "F2 R2 U R U' F2 U R' U R"
+    ]
+  },
+  {
+    "id": "EG2-23",
+    "group": "EG2",
+    "family": "U",
+    "number": 5,
+    "title": "EG-2 · U 5",
+    "hint": "На U у переднего края цвета совпадают. В верхнем ряду справа цвета противоположны.",
+    "setup": "R2 U R U' F2 U R' U' R2",
+    "setupHTM": 9,
+    "algorithms": [
+      "R2 U R U' F2 U R' U' R2",
+      "R U' R U R U' F2 R' U' R' U'",
+      "R' U' F' R U2 R' F U R"
+    ]
+  },
+  {
+    "id": "EG2-24",
+    "group": "EG2",
+    "family": "U",
+    "number": 6,
+    "title": "EG-2 · U 6",
+    "hint": "На U слева цвета совпадают. В верхнем ряду справа цвета противоположны.",
+    "setup": "F U' R' U R' F U R' U R2",
+    "setupHTM": 10,
+    "algorithms": [
+      "R2 U' R U' F' R U' R U F'",
+      "F R U' R U R U' R U R U2 F'",
+      "F U' R' U R' F U R' U R2"
+    ]
+  },
+  {
+    "id": "EG2-25",
+    "group": "EG2",
+    "family": "T",
+    "number": 1,
+    "title": "EG-2 · T 1",
+    "hint": "Цвета U спереди слева и F справа противоположны. Цвета R у заднего края и F справа противоположны.",
+    "setup": "R' U2 F U' F' U2 F' R",
+    "setupHTM": 8,
+    "algorithms": [
+      "R' F U2 F U F' U2 R",
+      "R2 U R U' F U2 F R' U' R",
+      "R U' R2 U R F R2 F R2"
+    ]
+  },
+  {
+    "id": "EG2-26",
+    "group": "EG2",
+    "family": "T",
+    "number": 2,
+    "title": "EG-2 · T 2",
+    "hint": "Цвета U спереди слева и F справа противоположны. Цвета R у заднего края и F справа совпадают.",
+    "setup": "R U2 F' R U F2 U R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R U' F2 U' R' F U2 R'",
+      "R U' R U R' U' F2 R' U2 R'",
+      "R' U' F' R' U2 R U2 F' R2"
+    ]
+  },
+  {
+    "id": "EG2-27",
+    "group": "EG2",
+    "family": "T",
+    "number": 3,
+    "title": "EG-2 · T 3",
+    "hint": "На U слева цвета совпадают. В верхнем ряду справа цвета совпадают.",
+    "setup": "R' U' F' U F R' F2 R2",
+    "setupHTM": 8,
+    "algorithms": [
+      "R2 F2 R F' U' F U R",
+      "R' U' F' U' R U2 R' F2 U R",
+      "F R' U' F' U R' F2 U R"
+    ]
+  },
+  {
+    "id": "EG2-28",
+    "group": "EG2",
+    "family": "T",
+    "number": 4,
+    "title": "EG-2 · T 4",
+    "hint": "На U справа цвета совпадают. Цвета U сзади справа и F слева противоположны.",
+    "setup": "F R' U R U2 F' U R' U R",
+    "setupHTM": 10,
+    "algorithms": [
+      "R' U' R U' F U2 R' U' R F'",
+      "R2 U2 R U' R U' F2 U R' U' R2",
+      "R' U' R U' F2 U R' U' R2 F2"
+    ]
+  },
+  {
+    "id": "EG2-29",
+    "group": "EG2",
+    "family": "T",
+    "number": 5,
+    "title": "EG-2 · T 5",
+    "hint": "На U справа цвета противоположны. Цвета U сзади справа и F слева совпадают.",
+    "setup": "R U2 R F2 R' U2 R'",
+    "setupHTM": 7,
+    "algorithms": [
+      "R U2 R F2 R' U2 R'",
+      "R U F' U' R2 U F U' R'",
+      "F' U R' U R2 U' R U' F"
+    ]
+  },
+  {
+    "id": "EG2-30",
+    "group": "EG2",
+    "family": "T",
+    "number": 6,
+    "title": "EG-2 · T 6",
+    "hint": "На U справа цвета противоположны. Цвета R у заднего края и F слева противоположны.",
+    "setup": "R2 U' R' U F' R U' R",
+    "setupHTM": 8,
+    "algorithms": [
+      "R' U R' F U' R U R2",
+      "R2 U' R' U F' R U' R",
+      "R2 U R U' F U' F R' U2"
+    ]
+  },
+  {
+    "id": "EG2-31",
+    "group": "EG2",
+    "family": "Pi",
+    "number": 1,
+    "title": "EG-2 · Pi 1",
+    "hint": "На U слева цвета противоположны. На U справа цвета совпадают.",
+    "setup": "R U' R2 U' F2 R' U2 R' F",
+    "setupHTM": 9,
+    "algorithms": [
+      "F' R U2 R F2 U R2 U R'",
+      "F R U' R U R' U2 R' U F' U'",
+      "R2 U F2 R' U2 R' F2 U F2"
+    ]
+  },
+  {
+    "id": "EG2-32",
+    "group": "EG2",
+    "family": "Pi",
+    "number": 2,
+    "title": "EG-2 · Pi 2",
+    "hint": "На U слева цвета совпадают. На U справа цвета противоположны.",
+    "setup": "F' R2 F2 R' U' R2 U2 R'",
+    "setupHTM": 8,
+    "algorithms": [
+      "R U2 R2 U R F2 R2 F",
+      "R U2 R2 U R' F2 R2 F'",
+      "R' U2 R2 U' R F2 R2 F"
+    ]
+  },
+  {
+    "id": "EG2-33",
+    "group": "EG2",
+    "family": "Pi",
+    "number": 3,
+    "title": "EG-2 · Pi 3",
+    "hint": "На U по диагонали ↘ цвета совпадают. На U по диагонали ↙ цвета противоположны.",
+    "setup": "R U R' U R2 F2 R' U2 R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U2 R F2 R2 U' R U' R'",
+      "R U2 R' U R2 F2 R' U' R'",
+      "R U2 R' U F2 R2 F2 R U' R'"
+    ]
+  },
+  {
+    "id": "EG2-34",
+    "group": "EG2",
+    "family": "Pi",
+    "number": 4,
+    "title": "EG-2 · Pi 4",
+    "hint": "На U по диагонали ↘ цвета противоположны. На U по диагонали ↙ цвета совпадают.",
+    "setup": "R U2 R' U R2 F2 R' U' R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R U R F2 R2 U' R U2 R'",
+      "R U R' U R2 F2 R' U2 R'",
+      "R U R' U F2 R2 F2 R U2 R'"
+    ]
+  },
+  {
+    "id": "EG2-35",
+    "group": "EG2",
+    "family": "Pi",
+    "number": 5,
+    "title": "EG-2 · Pi 5",
+    "hint": "На U слева цвета совпадают. На U справа цвета совпадают.",
+    "setup": "F' R2 F' U R2 U R2 F R'",
+    "setupHTM": 9,
+    "algorithms": [
+      "R F' R2 U' R2 U' F R2 F",
+      "R U F' U F' R2 U2 R U' R'",
+      "R U F' U' R2 U2 F R' U' R'"
+    ]
+  },
+  {
+    "id": "EG2-36",
+    "group": "EG2",
+    "family": "Pi",
+    "number": 6,
+    "title": "EG-2 · Pi 6",
+    "hint": "На U слева цвета противоположны. На U по диагонали ↘ цвета совпадают.",
+    "setup": "R' U2 F2 R U' R' U F' R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' F U' R U R' F2 U2 R",
+      "R' U R U' R' F U' F' U2 R",
+      "R U' F U' F' R F2 U2 R'"
+    ]
+  },
+  {
+    "id": "EG2-37",
+    "group": "EG2",
+    "family": "H",
+    "number": 1,
+    "title": "EG-2 · H 1",
+    "hint": "Цвета U спереди слева и F справа противоположны.",
+    "setup": "R F' R2 U' R2 U' F R2 F",
+    "setupHTM": 9,
+    "algorithms": [
+      "F' R2 F' U R2 U R2 F R'",
+      "R U R F' U2 R2 U F U' R'",
+      "R U R' U2 R2 F U' F U' R'"
+    ]
+  },
+  {
+    "id": "EG2-38",
+    "group": "EG2",
+    "family": "H",
+    "number": 2,
+    "title": "EG-2 · H 2",
+    "hint": "Цвета U сзади слева и R у заднего края противоположны.",
+    "setup": "R' F U' R U R' F2 U2 R",
+    "setupHTM": 9,
+    "algorithms": [
+      "R' U2 F2 R U' R' U F' R",
+      "R' U2 F U F' R U R' U' R",
+      "R U2 F2 R' F U F' U R'"
+    ]
+  },
+  {
+    "id": "EG2-39",
+    "group": "EG2",
+    "family": "H",
+    "number": 3,
+    "title": "EG-2 · H 3",
+    "hint": "На U слева цвета противоположны. На U справа цвета противоположны.",
+    "setup": "R2 F R2 F2 U2 F' R2",
+    "setupHTM": 7,
+    "algorithms": [
+      "R2 F U2 F2 R2 F' R2",
+      "R2 F' R2 F2 U2 F R2",
+      "R2 F' R2 U2 F2 U2 F' R2"
+    ]
+  },
+  {
+    "id": "EG2-40",
+    "group": "EG2",
+    "family": "H",
+    "number": 4,
+    "title": "EG-2 · H 4",
+    "hint": "На U слева цвета противоположны. На U справа цвета противоположны.",
+    "setup": "R2 F2 U2 R U2 R2",
+    "setupHTM": 6,
+    "algorithms": [
+      "R2 U2 R' U2 F2 R2",
+      "R2 F2 U2 R U2 R2",
+      "R2 U2 R U2 F2 R2 U2"
+    ]
+  },
+  {
+    "id": "EG2-41",
+    "group": "EG2",
+    "family": "PLL",
+    "number": 1,
+    "title": "EG-2 · PLL 1",
+    "hint": "Верх одноцветный. Ни в одном верхнем боковом ряду нет одинаковой пары. Обмен верхних углов диагональный.",
+    "setup": "R2 F2 R2",
+    "setupHTM": 3,
+    "algorithms": [
+      "R2 F2 R2",
+      "F2 R2 F2",
+      "U R2 F2 R2 U"
+    ]
+  },
+  {
+    "id": "EG2-42",
+    "group": "EG2",
+    "family": "PLL",
+    "number": 2,
+    "title": "EG-2 · PLL 2",
+    "hint": "Верх одноцветный. В верхних боковых рядах ровно одна одинаковая пара. Обмен верхних углов смежный.",
+    "setup": "F' R U' R2 U R' F",
+    "setupHTM": 7,
+    "algorithms": [
+      "F' R U' R2 U R' F",
+      "R2 U F2 U' R2 U F2 U' R2",
+      "F' U' R' U R2 U' R U F"
+    ]
+  },
+  {
+    "id": "EG2-43",
+    "group": "EG2",
+    "family": "PLL",
+    "number": 3,
+    "title": "EG-2 · PLL 3",
+    "hint": "Все четыре верхних боковых ряда одноцветные. Требуется исправить только нижнюю перестановку.",
+    "setup": "F2 U R' U R U' F2 U' F' U' R",
+    "setupHTM": 11,
+    "algorithms": [
+      "R' U F U F2 U R' U' R U' F2",
+      "F U2 R U R U2 R U2 R U R U2 F'",
+      "R2 U' F U' F' U R2 U R U F'"
+    ]
+  }
+]

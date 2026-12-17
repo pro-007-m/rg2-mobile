@@ -11,9 +11,11 @@ const PRESETS=Array.from({length:19},(_,i)=>i+2);
 const POLY_KEYS=['KeyU','KeyF','KeyR','KeyB','KeyL','KeyD','KeyJ','KeyK','KeyH','KeyN','KeyM','KeyG'];
 const title=spec=>`${FAMILY_NAMES[spec.kind]} ${spec.kind==='cube'?`${spec.size}×${spec.size}`:`· ${spec.size}`}`;
 
-export function mount(container,{initialSpec=null,initialState=null,onOpenSolver=null}={}){
+export function mount(container,{initialSpec=null,initialState=null,lesson=null,onOpenSolver=null}={}){
   if(!document.querySelector('#puzzles-styles')){const css=document.createElement('link');css.id='puzzles-styles';css.rel='stylesheet';css.href=new URL('./view.css',import.meta.url);document.head.append(css);}
   const prefs={speed:1,quality:'auto',crossColor:0,pauseForChoice:true,...read(PREFS,{})};
+  let setup=lesson?.setup;
+  if(lesson){prefs.crossColor=0;prefs.pocketMethod=lesson.method;}
   prefs.speed=Math.max(.25,Math.min(4,Number(prefs.speed)||1));prefs.crossColor=Number.isInteger(Number(prefs.crossColor))&&Number(prefs.crossColor)>=0&&Number(prefs.crossColor)<6?Number(prefs.crossColor):0;
   if(!['auto','high','medium','low'].includes(prefs.quality))prefs.quality='auto';
   let disposed=false,game=null,renderer=null,epoch=0,running=false,paused=false,queue=[],activeToken=null,animationAbort=null,searchAbort=null,searchGeneration=0,autoSolve=false,decision=null,decisionLimit=6,branch=null,saveTimer=null,qualityReport=null,saveFailure=false,fastForwardPending=false,fastForwarding=false;
@@ -32,13 +34,13 @@ export function mount(container,{initialSpec=null,initialState=null,onOpenSolver
   $('[data-action=step]').insertAdjacentHTML('afterend','<button data-action="finish-stage">Выполнить этап сразу</button>');
   function message(text){if(!disposed)$('[data-role=message]').textContent=text;}
   function fullscreenChanged(){if(!disposed)$('[data-action=fullscreen]').textContent=document.fullscreenElement||$('.puz')?.classList.contains('puz-fullscreen')?'Выйти из полного экрана':'Полный экран';}
-  function preference(){try{localStorage.setItem(PREFS,JSON.stringify(prefs));}catch{}}
+  function preference(){if(lesson)return;try{localStorage.setItem(PREFS,JSON.stringify(prefs));}catch{}}
   function nativePost(type,values={}){if(window.RG2Platform?.post?.(type,values))return true;if(window.chrome?.webview?.postMessage){window.chrome.webview.postMessage({type,...values});return true;}return false;}
   let nativeFocused=false;
   function focusChanged(){const enabled=Boolean(renderer&&document.activeElement===renderer.canvas);if(enabled!==nativeFocused){nativeFocused=enabled;window.chrome?.webview?.postMessage?.({type:'puzzle-focus',enabled});}}
   function cancelSearch(){searchGeneration++;searchAbort?.abort();searchAbort=null;decision=null;decisionLimit=6;renderChoices();$('[data-role=progress]').hidden=true;}
   function stopAll(){epoch++;cancelSearch();animationAbort?.abort();animationAbort=null;queue=[];activeToken=null;running=false;autoSolve=false;paused=true;fastForwardPending=false;fastForwarding=false;game?.stop();}
-  async function persist(){if(!game||disposed)return;try{await saveGame(game);saveFailure=false;$('[data-role=save-status]').textContent='Партия сохранена на этом устройстве.';}catch(error){saveFailure=true;$('[data-role=save-status]').textContent=error.message;}}
+  async function persist(){if(lesson){$('[data-role=save-status]').textContent='Учебная сборка. Сохранённая партия не изменится.';return;}if(!game||disposed)return;try{await saveGame(game);saveFailure=false;$('[data-role=save-status]').textContent='Партия сохранена на этом устройстве.';}catch(error){saveFailure=true;$('[data-role=save-status]').textContent=error.message;}}
   function scheduleSave(){if(saveTimer!==null)return;saveTimer=setTimeout(()=>{saveTimer=null;persist();},750);}
   function moveOptions(){return {width:Number($('[data-setting=width]').value)||1,depth:Number($('[data-setting=depth]').value)||1,double:$('[data-setting=double]').checked,tip:false};}
   async function openGame(next,{restore=false}={}){
@@ -47,6 +49,12 @@ export function mount(container,{initialSpec=null,initialState=null,onOpenSolver
     try{
       const replacement=restore?next:await createGame(normalizeSpec(next),{crossColor:prefs.crossColor,...(initialState&&next.kind==='cube'&&Number(next.size)===3?{initialState}:{} )});initialState=null;
       if(disposed||token!==epoch)return;
+      if(setup&&replacement.spec.size===2&&replacement.spec.kind==='cube'){
+        const {normalize}=await import('../pocket/engine.mjs');
+        if(disposed||token!==epoch)return;
+        const moves=replacement.applyInstant(normalize(setup),{source:'scramble',stage:'Установка урока'});
+        replacement.markScramble(moves);setup=null;
+      }
       renderer?.dispose();game=replacement;branch=null;paused=false;
       const spec=game.spec,options={size:spec.size,quality:prefs.quality,mobile:Boolean(window.RG2Platform||matchMedia('(pointer:coarse)').matches),onMove:move=>enqueue([move],{source:'manual'}),onCommand:command=>action(command),getMoveOptions:moveOptions,onStatus:message,onQuality:q=>{qualityReport=q;renderQuality();}};
       if(spec.kind==='cube')renderer=createPuzzleRenderer($('[data-role=scene]'),options);
@@ -57,10 +65,12 @@ export function mount(container,{initialSpec=null,initialState=null,onOpenSolver
       for(const name of ['width','depth']){const field=$(`[data-setting=${name}]`);field.max=depthMax;field.value='1';}
       if(spec.kind==='pyramid'&&spec.size>=3)$('[data-setting=width]').value='2';
       $('[data-setting=depth]').max=depthMax-Number($('[data-setting=width]').value)+1;
-      const methods=spec.kind==='cube'?(spec.size===3?[['cfop','CFOP + COLL']]:spec.size===2?[['ortega','Ortega']]:[['reduction','Редукция + CFOP / COLL'],['constructive','Центры → углы → рёбра']]):[['sgs','Группы деталей']];
-      const field=$('[data-setting=method]');field.innerHTML=methods.map(([value,label])=>`<option value="${value}">${esc(label)}</option>`).join('');if(spec.kind==='cube'&&spec.size>=4&&methods.some(([id])=>id===prefs.nxnMethod))field.value=prefs.nxnMethod;$('[data-role=method-badge]').textContent=field.selectedOptions[0].textContent;
+      const methods=spec.kind==='cube'?(spec.size===3?[['cfop','CFOP + COLL']]:spec.size===2?[['ortega','Ortega'],['beginner','Для начинающих'],['lbl','Послойный метод'],['cll','CLL'],['eg','EG · выбор по стороне']]:[['reduction','Редукция + CFOP / COLL'],['constructive','Центры → углы → рёбра']]):[['sgs','Группы деталей']];
+      const field=$('[data-setting=method]');field.innerHTML=methods.map(([value,label])=>`<option value="${value}">${esc(label)}</option>`).join('');if(spec.kind==='cube'&&spec.size===2&&methods.some(([id])=>id===prefs.pocketMethod))field.value=prefs.pocketMethod;
+      $('[data-role=cross-row]').firstChild.data=spec.size===2?'Цвет снизу':'Цвет креста снизу';
+      if(spec.kind==='cube'&&spec.size>=4&&methods.some(([id])=>id===prefs.nxnMethod))field.value=prefs.nxnMethod;$('[data-role=method-badge]').textContent=field.selectedOptions[0].textContent;
       $('[data-role=cross-row]').hidden=spec.kind!=='cube';$('[data-action=old-solver]').hidden=!(spec.kind==='cube'&&spec.size===3);
-      renderAxes();render();scheduleSave();resolveReady(true);message('Головоломка готова. Перемешай её или начни с собственных ходов.');return true;
+      renderAxes();render();scheduleSave();resolveReady(true);message(lesson&&game.scramble?'Позиция из урока. Решите её самостоятельно или запросите подсказку.':'Головоломка готова. Перемешай её или начни с собственных ходов.');return true;
     }catch(error){if(token!==epoch||disposed)return;$('[data-role=loading]').hidden=true;message('Не удалось открыть головоломку: '+error.message);resolveReady(false);}
   }
   function configureSize(){const kind=$('[data-setting=kind]').value,max=kind==='cube'?50:20,field=$('[data-setting=size]');field.max=max;if(Number(field.value)>max)field.value=max;for(const o of $('[data-setting=preset]').options)if(o.value!=='custom')o.textContent=kind==='cube'?`${o.value} × ${o.value}`:`Размер ${o.value}`;}
@@ -88,7 +98,7 @@ export function mount(container,{initialSpec=null,initialState=null,onOpenSolver
   }
   function renderChoices(){
     const host=$('[data-role=candidates]');if(!host)return;
-    host.innerHTML=decision?.candidates?.slice(0,decisionLimit).map((c,i)=>`<article class="puz-choice ${i===0?'recommended':''}"><small>${i===0?'Рекомендация · ':''}${esc(c.family||decision.stage)}${Number.isFinite(c.htm)?` · ${c.htm} HTM`:''}</small><strong>${esc(c.title||STAGE_NAMES[decision.stage]||decision.stage)}</strong><code>${esc(c.moves.join(' '))||'Без дополнительных ходов'}</code><button data-choice="${i}" class="${i===0?'puz-primary':''}">Выбрать и выполнить</button></article>`).join('')||'';
+    host.innerHTML=decision?.candidates?.slice(0,decisionLimit).map((c,i)=>`<article class="puz-choice ${i===0?'recommended':''}"><small>${i===0?'Рекомендация · ':''}${esc(c.family||decision.stage)}${Number.isFinite(c.htm)?` · ${c.htm} HTM`:''}</small><strong>${esc(c.title||STAGE_NAMES[decision.stage]||decision.stage)}</strong><code>${esc(c.moves.join(' '))||'Без дополнительных ходов'}</code><button data-choice="${i}" class="${i===0?'puz-primary':''}">Выбрать и выполнить</button>${c.lessonId?'<button data-open-item="'+esc(c.lessonId)+'">Открыть урок</button>':''}</article>`).join('')||'';
     $('[data-action=more]').hidden=!decision||decisionLimit>=decision.candidates.length;
   }
   async function enqueue(algorithm,{source='manual',stage=null,append=false}={}){
@@ -146,7 +156,7 @@ export function mount(container,{initialSpec=null,initialState=null,onOpenSolver
       searchAbort=null;decision=result;decisionLimit=6;$('[data-role=progress]').hidden=true;renderChoices();
       if(result.stage==='DONE'||game.solved){autoSolve=false;message('Головоломка уже собрана.');}
       else if(!result.candidates?.length){autoSolve=false;message(result.coverage?.message||'Для этой позиции не найден следующий этап.');}
-      else{message(`${STAGE_NAMES[result.stage]||result.title||result.stage}. ${result.coverage?.message||'Выбери подходящий алгоритм.'}`);if(automatic&&!prefs.pauseForChoice)choose(0);else paused=true;}
+      else{message(`${result.title||STAGE_NAMES[result.stage]||result.stage}. ${result.coverage?.message||'Выбери подходящий алгоритм.'}`);if(automatic&&!prefs.pauseForChoice)choose(0);else paused=true;}
     }catch(error){if(error.name!=='AbortError'&&gen===searchGeneration){autoSolve=false;message(error.message);}}
     finally{if(gen===searchGeneration){searchAbort=null;$('[data-role=progress]').hidden=true;render();}}
   }
@@ -213,7 +223,7 @@ export function mount(container,{initialSpec=null,initialState=null,onOpenSolver
     else if(key==='speed'){prefs.speed=Number(event.target.value);$('[data-role=speed]').textContent=prefs.speed+'×';preference();}
     else if(key==='quality'){prefs.quality=event.target.value;renderer?.setQuality(prefs.quality);preference();}
     else if(key==='pause-choice'){prefs.pauseForChoice=event.target.checked;preference();}
-    else if(key==='method'){prefs.nxnMethod=event.target.value;preference();cancelSearch();autoSolve=false;paused=true;queue=[];branch=null;$('[data-role=method-badge]').textContent=event.target.selectedOptions[0].textContent;message('Метод выбран. Запроси следующий этап из текущей позиции.');render();}
+    else if(key==='method'){if(game?.spec.size===2)prefs.pocketMethod=event.target.value;else prefs.nxnMethod=event.target.value;preference();cancelSearch();autoSolve=false;paused=true;queue=[];branch=null;$('[data-role=method-badge]').textContent=event.target.selectedOptions[0].textContent;message('Метод выбран. Запроси следующий этап из текущей позиции.');render();}
     else if(key==='cross-color'){prefs.crossColor=Number(event.target.value);preference();changeCross(prefs.crossColor).catch(error=>message(error.message));}
     else if(key==='width'||key==='depth'){
       const limit=game?.spec.kind==='cube'?game.spec.size:Math.min(...game.adapter.puzzle.axes.map(a=>a.layerCount)),max=key==='depth'?Math.max(1,limit-(Number($('[data-setting=width]').value)||1)+1):limit;
@@ -232,5 +242,5 @@ export function mount(container,{initialSpec=null,initialState=null,onOpenSolver
   const clock=setInterval(()=>{if(game&&!disposed)$('[data-role=timer]').textContent=CLOCK(game.time);},100);
   const api={ready,newGame:spec=>openGame(spec),dispatch:move=>enqueue(move,{source:'manual'}),action,receiveImport,debug:()=>({spec:game?.spec,state:game?[...game.state]:null,initial:game?[...game.initial]:null,solved:game?.solved,cursor:game?.cursor,history:game?.moves.map(m=>game.adapter.format(m)),scramble:game?.scramble,segments:game?.segments,assisted:game?.assisted,paused,running,queued:queue.length,searching:Boolean(searchAbort),candidates:decision?.candidates||[],visual:renderer?.getVisualState?.(),saveFailure}),export:()=>game?.toJSON()};container.virtualPuzzle=api;
   (async()=>{try{const saved=!initialSpec&&!initialState?await loadGame():null;if(disposed)return;if(saved)await openGame(saved,{restore:true});else await openGame(initialSpec||read('rg2.puzzles.lastSpec',{kind:'cube',size:3}));}catch(error){message(error.message);await openGame({kind:'cube',size:3});}})();
-  return ()=>{if(disposed)return;game?.stop();if(game)saveGame(game).catch(()=>{});disposed=true;stopAll();clearInterval(clock);clearTimeout(saveTimer);renderer?.dispose();container.removeEventListener('click',click);container.removeEventListener('submit',submit);container.removeEventListener('change',change);container.removeEventListener('input',input);window.removeEventListener('rg2:pause',pauseLifecycle);window.removeEventListener('pagehide',pauseLifecycle);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('focusin',focusChanged);document.removeEventListener('focusout',focusChanged);document.removeEventListener('fullscreenchange',fullscreenChanged);document.removeEventListener('rg2:puzzle-fullscreen-change',fullscreenChanged);window.chrome?.webview?.postMessage?.({type:'puzzle-focus',enabled:false});delete container.virtualPuzzle;resolveReady(false);};
+  return ()=>{if(disposed)return;game?.stop();if(game&&!lesson)saveGame(game).catch(()=>{});disposed=true;stopAll();clearInterval(clock);clearTimeout(saveTimer);renderer?.dispose();container.removeEventListener('click',click);container.removeEventListener('submit',submit);container.removeEventListener('change',change);container.removeEventListener('input',input);window.removeEventListener('rg2:pause',pauseLifecycle);window.removeEventListener('pagehide',pauseLifecycle);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('focusin',focusChanged);document.removeEventListener('focusout',focusChanged);document.removeEventListener('fullscreenchange',fullscreenChanged);document.removeEventListener('rg2:puzzle-fullscreen-change',fullscreenChanged);window.chrome?.webview?.postMessage?.({type:'puzzle-focus',enabled:false});delete container.virtualPuzzle;resolveReady(false);};
 }

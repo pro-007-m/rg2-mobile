@@ -64,7 +64,7 @@
     },
     {
       "path": "solver-general-worker.mjs",
-      "sha256": "5b8818040aa94e7bf0ed30a4cd799b198a0078d86259b82511eb57b52e4850db"
+      "sha256": "9eb7aa0f754b932fea22c3afc255364e1ef492bbd58a90e461ea2448c84c349b"
     },
     {
       "path": "solver-general.mjs",
@@ -92,11 +92,11 @@
     },
     {
       "path": "solver-two.mjs",
-      "sha256": "e6e482dc180cba646a8394789a51949148a1276e6d29eeadd850dc681fb279c7"
+      "sha256": "1b4fd03e4e8dec59a39f9d04d5a7c6ee66069fe4b3dcb104d673b19d24ef83a1"
     },
     {
       "path": "tool.mjs",
-      "sha256": "084922069bed8d478605058cad3330c53d5f6841d9029e069f2413356c10218a"
+      "sha256": "c794d56728385d2598fdb6ea081ab531e652e9c1b145e5739d97eab264d59055"
     },
     {
       "path": "vendor/cubing/alg/index.js",

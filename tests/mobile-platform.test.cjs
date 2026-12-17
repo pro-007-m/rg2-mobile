@@ -18,12 +18,12 @@ async function app(){
 }
 test('Android keeps all library data, exposes mobile backup and has no desktop updater',async()=>{
  const a=await app();try{
-  assert.equal(a.w.RG2App.phases.size,60);assert.equal(a.w.RG2App.items.size,560);
+  assert.equal(a.w.RG2App.phases.size,69);assert.equal(a.w.RG2App.items.size,683);
   a.w.RG2App.navigate({type:'settings'});
   const d=a.w.document;
   assert.equal(d.querySelectorAll('input[name=theme]').length,3);
   assert.ok(d.querySelector('#mobile-export'));assert.ok(d.querySelector('#mobile-import'));assert.ok(d.querySelector('#mobile-awake').checked);
-  assert.ok(d.querySelector('#app-version').textContent.includes('Android 1.9.0'));
+  assert.ok(d.querySelector('#app-version').textContent.includes('Android 1.10.0'));
   assert.equal(d.querySelector('#update-install'),null);
   assert.ok(!a.messages.some(m=>m.type.startsWith('update-')));
  }finally{a.w.dispatchEvent(new a.w.Event('pagehide'));a.dom.window.close();}

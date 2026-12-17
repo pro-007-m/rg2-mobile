@@ -313,6 +313,9 @@ body.mobile-device .cfop-tool .cfop-face-grid button{min-height:44px;min-width:4
  body.mobile-device .notation-diagram{min-height:150px;}
  body.mobile-device .cfop-playback{grid-template-columns:repeat(2,minmax(0,1fr));}
  body.mobile-device .cfop-palette{grid-template-columns:1fr;}
+ body.mobile-device .cfop-net{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:14px 6px;}
+ body.mobile-device .cfop-face-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;}
+ body.mobile-device .cfop-tool .cfop-face-grid button{min-width:0;width:100%;aspect-ratio:auto;}
  body.mobile-device .breadcrumbs button{max-width:85px;}
 }
 @media(prefers-reduced-motion:reduce){body.mobile-device .sidebar{transition:none;}}

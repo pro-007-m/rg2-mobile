@@ -1,0 +1,36 @@
+/* Shared by case cards, guided lessons and the blindfold trainer. */
+svg.p2-diagram{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:1;stroke:none;filter:drop-shadow(0 1px 1px #11182733)}
+.p2-player{min-width:0;width:100%;container-type:inline-size;display:flex;flex-direction:column;gap:12px;line-height:1.35;color:var(--ink);font-variant-numeric:tabular-nums}
+.p2-player [hidden]{display:none!important}
+.p2-stage{position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;height:var(--p2-size,clamp(216px,min(81cqw,38vh),370px));isolation:isolate;border-radius:12px;background:var(--surface)}
+.p2-stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none;outline-offset:-3px}
+.p2-stage canvas:active{cursor:grabbing}
+.p2-stage svg{display:block;width:100%;height:100%;max-height:100%;stroke:none}
+.p2-player button,.p2-player select,.p2-player input{font-family:inherit;touch-action:manipulation;cursor:pointer}
+.p2-player button:disabled{opacity:.36;cursor:default}
+.p2-player .p2-moves{display:flex;position:relative;overflow-x:auto;gap:4px;max-width:100%;scrollbar-width:thin;padding:4px 2px 6px;scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
+.p2-player .p2-token{flex:none;padding:5px 8px;min-width:33px;min-height:34px;background:var(--soft);border:1px solid transparent;border-radius:7px;color:var(--ink);font:600 16px/1.2 'Cascadia Mono',Consolas,monospace;outline-offset:-2px}
+.p2-player .p2-token[aria-current=step],.p2-player .p2-btn[data-p2=play]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)}
+.p2-player .p2-progress{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px}
+.p2-player .p2-progress input{width:100%;flex:1;min-width:0;height:22px;accent-color:var(--accent);margin:0}
+.p2-player .p2-progress output{flex:none;font-weight:600;color:var(--ink);text-align:right}
+.p2-player .p2-controls{display:grid;grid-template-columns:repeat(2,minmax(36px,1fr)) minmax(74px,2.1fr) minmax(36px,1fr) minmax(66px,1.8fr);justify-content:center;gap:6px;align-self:center;max-width:380px;width:100%}
+.p2-player .p2-btn{display:inline-flex;justify-content:center;align-items:center;min-height:40px;line-height:1.2;border:1px solid var(--line);border-radius:9px;padding:7px 4px;white-space:nowrap;min-width:0;color:var(--ink);background:var(--surface);font-size:14px;font-weight:600}
+.p2-player .p2-btn:is([data-p2=start],[data-p2=back],[data-p2=next]){font-size:20px;font-family:'Segoe UI Symbol','Segoe UI',sans-serif}
+.p2-player .p2-btn:is([data-p2=speed]){text-align:center;text-align-last:center}
+.p2-player .p2-extras{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}
+.p2-player .p2-extras .p2-btn{font-size:14px;color:var(--accent);border-color:transparent;background:var(--soft);min-height:35px;padding-inline:12px}
+.p2-player .p2-btn:focus-visible,.p2-player .p2-token:focus-visible,.p2-player input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.p2-player .p2-token:focus-visible{outline-offset:-2px}
+@media(hover:hover){
+  .p2-player :is(.p2-btn,.p2-token):not(:disabled):hover{border-color:var(--accent);filter:brightness(.96)}
+}
+@media(pointer:coarse){
+  .p2-player .p2-btn,.p2-player .p2-token,.p2-player .p2-extras .p2-btn{min-height:44px}
+  .p2-player .p2-token{min-width:40px}
+}
+@container(max-width:290px){
+  .p2-player .p2-controls{gap:4px;grid-template-columns:1fr 1fr 2fr 1fr}
+  .p2-player .p2-controls [data-p2=speed]{grid-column:1/-1}
+  .p2-player .p2-extras .p2-btn{padding-inline:7px;font-size:13px}
+}

@@ -206,11 +206,13 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const a=RG2App,c=a.catalog;
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
-                if(c.phases.length!==(coll?62:pairs?61:60)||a.items.size!==(coll?642:pairs?602:560))throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
+                const phaseCount=69+Number(pairs)+Number(coll);
+                const itemCount=683+(pairs?42:0)+(coll?40:0);
+                if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const manifest=await fetch('original-assets-manifest.json').then(r=>{if(!r.ok)throw Error('manifest HTTP '+r.status);return r.json()});
-                if(manifest.length!==(c.course?1581:2063))throw Error('asset manifest count '+manifest.length);
+                if(manifest.length!==1450)throw Error('asset manifest count '+manifest.length);
                 const checked=[];
-                for(const i of [0,1,517,1031,1547,manifest.length-1]){
+                for(const i of [0,1,517,1031,manifest.length-34,manifest.length-1]){
                   const asset=manifest[i],url=new URL('assets/'+asset.path,location.href),r=await fetch(url);
                   if(!r.ok||url.origin!==location.origin)throw Error('local image '+asset.path+' HTTP '+r.status);
                   const bytes=await r.arrayBuffer();if(bytes.byteLength!==asset.bytes)throw Error('image length '+asset.path);
@@ -218,7 +220,8 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                   if(hash!==asset.sha256)throw Error('image hash '+asset.path);checked.push(asset.path);
                 }
                 const modules=[];
-                for(const path of ['trainer-data.json','solver/core.mjs','solver/tool.mjs','solver/worker.mjs','solver/vendor/three.module.js']){
+                for(const path of ['trainer-data.json','solver/core.mjs','solver/tool.mjs','solver/worker.mjs','solver/vendor/three.module.js',
+                    'pocket/advanced.json','pocket/player.mjs','pocket/blind.mjs']){
                   const r=await fetch(path);if(!r.ok)throw Error(path+' HTTP '+r.status);
                   const type=r.headers.get('content-type')||'',text=await r.text();
                   if(!text.length||(/\\.(mjs|js)$/.test(path)&&!/(javascript|ecmascript)/i.test(type)))throw Error('module MIME '+path+': '+type);
@@ -232,14 +235,16 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             }
             record("catalog-and-local-resources", catalogDetails);
 
-            record("home-route", runJs("""
+            JSONObject homeDetails = runJs("""
                 RG2App.navigate({type:'phase',id:RG2App.catalog.defaultPhase||'MAIN3X3'});
                 if(RG2App.state.route.type!=='phase'||!document.querySelector('.menu-grid'))throw Error('home route did not render');
                 return {route:RG2App.state.route,title:document.querySelector('.page-title')?.textContent};
-                """, 3000));
+                """, 3000);
             screenshot("01-home-portrait");
+            homeDetails.put("training2x2", verifyPocketMenu());
+            record("home-route", homeDetails);
             record("article-favorite", runJs("""
-                const item=[...RG2App.items.values()].find(i=>i.kind==='article'&&i.html?.includes('<img'));
+                const item=[...RG2App.items.values()].find(i=>i.phaseId==='BEGIN_4X4'&&i.kind==='article'&&i.html?.includes('<img'));
                 if(!item)throw Error('article with diagram missing');window.__smokeArticle=item.id;
                 RG2App.openItem(item.id);
                 const body=document.querySelector('#article-body'),button=document.querySelector('.article-actions [data-favorite]');
@@ -283,9 +288,58 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 return {theme:RG2App.state.themePreference,favorite:FAVORITE_ID,reloaded:true};
                 """.replace("FAVORITE_ID", favoriteId), 5000));
 
-            evalObject("(RG2App.navigate({type:'tool',id:'cfop-solver'}),{navigated:true})");
+            JSONObject solverChoice=runJs(POCKET_NAV+"""
+                RG2App.navigate({type:'tools'});
+                click(q('[data-tool="solver"]'));
+                await wait(()=>visible(q('[data-solve-size="3"]')),'choice');
+                check(all('[data-solve-size]').length===2,'solver sizes');
+                for(const img of all('.tf-pick img'))await img.decode();
+                layout('chooser');return {choices:2};
+                """,13000);
+            Thread.sleep(500);
+            screenshot("31-solver-choice");
+            runJs(POCKET_NAV+"""
+                click(q('[data-solve-size="2"]'));
+                await wait(()=>visible(q('.tf-tabs')),'paint');
+                window.__pocketDraft=localStorage.getItem('rg2.pocket.solver.v1');
+                click(q('[data-mode="colors"]'));
+                check(all('[data-cell]').length===24,'net');
+                layout('colors');
+                return {stickers:24};
+                """,14000);
+            Thread.sleep(450);
+            screenshot("32-solver-2x2");
+            verifyCubeScanner(2);
+            solverChoice.put("pocket",runJs(POCKET_NAV+"""
+                try{
+                  click(q('[data-mode="scramble"]'));
+                  click(q('[data-sample]'));
+                  click(q('.tf-pocket [data-run]'));
+                  await wait(()=>visible(q('[data-stage]')),'solution');
+                  check(visible(q('.tf-pocket [data-p2="play"]')),'playback');
+                  layout('result');
+                  const steps=all('[data-stage]').length;
+                  click(q('.tf-solve-switch'));
+                  await wait(()=>visible(q('[data-solve-size="3"]')),'back to choices');
+                  click(q('[data-solve-size="3"]'));
+                  return {steps};
+                }finally{
+                  if(window.__pocketDraft===null)localStorage.removeItem('rg2.pocket.solver.v1');
+                  else localStorage.setItem('rg2.pocket.solver.v1',window.__pocketDraft);
+                  delete window.__pocketDraft;
+                }
+                """,22000));
             waitFor("solver mounts", "Boolean(document.querySelector('#tool-host')?.cfopSolver)", 8000);
-            if (targetVersionCode >= 7) verifyCubeScanner();
+            solverChoice.put("cfop",runJs(POCKET_NAV+"""
+                check(visible(q('[data-action="manual"]'))&&visible(q('[data-action="scan"]')),'3x3 inputs');
+                await wait(()=>document.querySelector('link[data-cfop-style]')?.sheet,'CFOP stylesheet');
+                await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+                layout('cfop');return {camera:true,manual:true};
+                """,3500));
+            record("solver-selection",solverChoice);
+            Thread.sleep(450);
+            screenshot("33-solver-3x3");
+            if (targetVersionCode >= 7) verifyCubeScanner(3);
             record("solver-WebGL2", runJs("""
                 const host=document.querySelector('#tool-host'),d=host.cfopSolver.debug(),canvas=host.querySelector('.cfop-cube canvas');
                 canvas?.scrollIntoView({block:'center'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
@@ -395,6 +449,132 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
         result.putBoolean("passed", passed);
         if (failure != null) result.putString("error", failure.toString());
         finish(passed ? Activity.RESULT_OK : Activity.RESULT_CANCELED, result);
+    }
+
+    // These checks use the same rendered buttons as an Android learner. Each
+    // script invocation has its own scope because screenshots run on the host.
+    private static final String POCKET_NAV = """
+        const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+        const visible=el=>el?.getClientRects().length&&getComputedStyle(el).visibility==='visible';
+        const check=(ok,message)=>{if(!ok)throw Error('2x2 '+message)};
+        const wait=async(test,label)=>{
+          const until=performance.now()+9000;
+          while(!test()){
+            check(performance.now()<until,'timeout '+label+' '+JSON.stringify(RG2App.state.route));
+            await new Promise(resolve=>requestAnimationFrame(resolve));
+          }
+        };
+        const click=el=>{
+          check(visible(el)&&!el.disabled,'missing button '+el?.outerHTML.slice(0,120));
+          el.scrollIntoView({block:'nearest'});el.click();
+        };
+        const category=async id=>{
+          if(visible(q('#sidebar-toggle'))&&!q('#sidebar.expanded'))click(q('#sidebar-toggle'));
+          const link=all('#category-nav [data-route]').find(el=>JSON.parse(el.dataset.route).id===id);
+          await wait(()=>visible(link),'category '+id);
+          click(link);
+          await wait(()=>RG2App.state.route.id===id&&!q('#sidebar.expanded'),'open '+id);
+        };
+        const card=id=>q('#content [data-open-item="'+id+'"]');
+        const open=async id=>{
+          await wait(()=>visible(card(id)),'card '+id);
+          click(card(id));
+        };
+        const layout=label=>{
+          for(const el of all('html,#workspace,#content,.pk-case,.pb,.p2-player')){
+            check(el.scrollWidth<=el.clientWidth+2,label+' overflow '+(el.id||el.className||el.tagName));
+          }
+        };
+        """;
+
+    private JSONObject verifyPocketMenu() throws Exception {
+        JSONObject details=runJs(POCKET_NAV+"""
+            const entry=RG2App.state.route.id;
+            await category('MAIN_2X2');
+            await wait(()=>visible(card('MAIN_2X2-7')),'main menu');
+            const menu=Array.from({length:8},(_,i)=>'MAIN_2X2-'+i);
+            check(menu.every(id=>visible(card(id))),'missing course');
+            layout('home');
+            return {entry,menu};
+            """,15000);
+        Thread.sleep(700); // Let the emulator composite the course artwork before capturing it.
+        screenshot("27-pocket-menu");
+        details.put("illustrations",runJs(POCKET_NAV+"""
+            const checkCards=async (id,count)=>{
+              await open(id);
+              await wait(()=>all('.pk-picture img').length===count,'lesson pictures '+id);
+              const images=all('.pk-picture img');
+              await Promise.all(images.map(im=>im.decode()));
+              check(new Set(images.map(im=>im.src)).size===count,'repeated cover '+id);
+              for(const im of images){
+                const svg=new DOMParser().parseFromString(decodeURIComponent(im.src.split(',')[1]),'image/svg+xml');
+                check(svg.querySelectorAll('rect[fill^="url"]').length===12,'2x2 facelet count '+id);
+              }
+              layout(id);
+            };
+            await checkCards('MAIN_2X2-5',3);
+            await category('MAIN_2X2');
+            await checkCards('MAIN_2X2-1',5);
+            return {basics:3,lbl:5};
+            """,22000));
+        Thread.sleep(500);
+        screenshot("30-art-lbl");
+        details.put("cll",runJs(POCKET_NAV+"""
+            await category('MAIN_2X2');
+            await open('MAIN_2X2-3');
+            await wait(()=>visible(card('CLL-0')),'CLL intro');
+            const intro=card('CLL-0').querySelector('.pk-picture img');
+            await intro.decode();
+            check(intro.src===TwistForgeArt.tile(RG2App.items.get('CLL-1')),'CLL illustration');
+            await open('CLL-1');
+            await wait(()=>visible(q('.pk-case'))&&visible(q('#content .p2-player [data-p2=play]')),'CLL player');
+            const variants=all('#content [data-choice]');
+            check(variants.length>=3&&variants.slice(0,3).every(visible),'CLL options');
+            check(RG2App.state.route.id==='CLL-1','unexpected CLL route');
+            const control=name=>q('#content .p2-player [data-p2='+name+']');
+            click(control('play'));
+            await wait(()=>Number(control('seek')?.value)>0,'CLL turn');
+            if(Number(control('seek').value)<Number(control('seek').max))click(control('play'));
+            click(control('start'));
+            check(control('seek').value==='0','CLL rewind');
+            layout('CLL');
+            q('.p2-player').scrollIntoView({block:'center'});
+            return {id:RG2App.state.route.id,choices:variants.length,moves:Number(control('seek').max)};
+            """,22000));
+        screenshot("28-pocket-cll");
+        details.put("eg",runJs(POCKET_NAV+"""
+            await category('MAIN_2X2');
+            await open('MAIN_2X2-6');
+            await open('P2_EG-0');
+            await wait(()=>visible(card('EG1-1')),'EG1 collection');
+            check(RG2App.state.route.id==='EG1','unexpected EG route');
+            layout('EG1');
+            return {id:RG2App.state.route.id,cards:all('#content [data-open-item^="EG1-"]').length};
+            """,18000));
+        details.put("blind",runJs(POCKET_NAV+"""
+            await category('MAIN_2X2');
+            await open('MAIN_2X2-4');
+            await wait(()=>visible(q('.pb .p2-player')),'letter map');
+            const letters=all('.pb-net [data-letter]');
+            check(letters.length===24&&new Set(letters.map(el=>el.dataset.letter)).size===24,'alphabet');
+            check(q('.pb-net [data-letter="А"]')?.getAttribute('aria-pressed')==='true','wrong buffer');
+            layout('blind');
+            q('.pb .p2-player').scrollIntoView({block:'center'});
+            return {id:RG2App.state.route.id,stickers:letters.length};
+            """,16000));
+        screenshot("29-pocket-blind");
+        details.put("recall",runJs(POCKET_NAV+"""
+            click(q('.pb [data-tab=recall]'));
+            click(q('.pb [data-pb=remember]'));
+            check(!q('.pb-player,.pb-cues,.pb [name=scramble]')&&visible(q('.pb [name=letters]')),'memory cues');
+            for(const letter of 'ГВБ')click(q('.pb [data-key="'+letter+'"]'));
+            click(q('.pb [data-pb-form=answer] [type=submit]'));
+            check(q('.pb h3')?.textContent.includes('Цепочка верна'),'U recall');
+            await category(RG2App.catalog.defaultPhase||'MAIN3X3');
+            await wait(()=>visible(q('.menu-grid')),'home restored');
+            return {letters:'ГВБ',returnedTo:RG2App.state.route.id};
+            """,14000));
+        return details;
     }
 
     /** Exercise the packaged navigation without opening phases through app internals. */
@@ -778,12 +958,12 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
         return busy.get();
     }
 
-    private void verifyCubeScanner() throws Exception {
+    private void verifyCubeScanner(int size) throws Exception {
         boolean emulated = "true".equals(testArguments.getString("emulatedCamera"));
         if (emulated) {
             runJs("document.querySelector('[data-action=scan]').click();return {opened:true};", 3000);
             waitFor("live emulated video", "document.querySelector('.cube-scan video')?.videoWidth>0", 12000);
-            screenshot("20-cube-camera");
+            screenshot(size==2 ? "34-pocket-camera" : "20-cube-camera");
             runJs("""
                 const stream=document.querySelector('.cube-scan video').srcObject;
                 if(stream.getAudioTracks().length||!stream.getVideoTracks().length)throw Error('wrong camera tracks');
@@ -793,58 +973,76 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 """, 3000);
         }
         JSONObject evidence = runJs("""
-            const host=document.querySelector('#tool-host');
+            const n=SCAN_SIZE;
+            const root=document.querySelector('#tool-host');
             const core=await import(new URL('./solver/core.mjs',location.href).href);
+            const pocket=await import(new URL('./pocket/engine.mjs',location.href).href);
             const {PALETTE}=await import(new URL('./solver/renderer.mjs',location.href).href);
-            const {ORDER,FRAME_FRACTION}=await import(new URL('./solver/scan-colors.mjs',location.href).href);
-            const state=core.applyAlg(core.SOLVED, "R U2 L' D B2 R F U' L2");
+            const {FRAME_FRACTION}=await import(new URL('./solver/scan-colors.mjs',location.href).href);
+            const move=n===2?pocket.turn:core.applyAlg;
+            const initial=n===2?move(pocket.home,'R U2 R F U F R2 U'):move(core.SOLVED,"R U2 L' D B2 R F U' L2");
+            let state=initial;
             const canvas=document.createElement('canvas');
             canvas.width=canvas.height=400;
             const ctx=canvas.getContext('2d'),stream=canvas.captureStream(15);
             const original=navigator.mediaDevices.getUserMedia;
             const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-            const pitch=canvas.width*FRAME_FRACTION/3;
-            const edge=(canvas.width-3*pitch)/2;
+            const pitch=canvas.width*FRAME_FRACTION/n;
+            const edge=(canvas.width-n*pitch)/2;
             navigator.mediaDevices.getUserMedia=async opts=>{
                 if(opts.audio!==false)throw Error('audio requested');
                 return stream;
             };
-            const draw=face=>{
+            const draw=()=>{
                 ctx.fillStyle='#24282b';ctx.fillRect(0,0,400,400);
-                for(let i=0;i<9;i++){
-                    ctx.fillStyle=PALETTE[state[face*9+i]];
-                    ctx.fillRect(edge+(i%3)*pitch+3,edge+Math.floor(i/3)*pitch+3,pitch-6,pitch-6);
+                for(let i=0;i<n*n;i++){
+                    ctx.fillStyle=PALETTE[state[2*n*n+i]];
+                    ctx.fillRect(edge+(i%n)*pitch+3,edge+Math.floor(i/n)*pitch+3,pitch-6,pitch-6);
                 }
             };
+            const q=s=>document.querySelector('.cube-scan '+s);
             try{
-                host.querySelector('[data-action=scan]').click();
-                for(const face of ORDER){
+                root.querySelector('[data-action=scan]').click();
+                if(document.querySelectorAll('.scan-grid span').length!==n*n)throw Error('wrong grid');
+                for(const [i,m] of ['','y','y',"x'",'y','y'].entries()){
+                    const face='FRBULD'[i];
+                    if(q('.scan-progress .active')?.textContent.trim()!==face)throw Error('missed face '+face);
+                    if(q('.scan-motion span').textContent!=='◎←←↓←←'[i])throw Error('wrong hint '+face);
+                    if(m)state=move(state,m);
                     const start=performance.now();
-                    while(!document.querySelector('.scan-review:not([hidden])')&&document.querySelector('.scan-progress .active')?.textContent.trim()===core.FACE_NAMES[face]){
-                        draw(face);
-                        if(performance.now()-start>5500)throw Error('scan '+face+' '+document.querySelector('.scan-feedback')?.textContent);
+                    while(q('.scan-progress .active')?.textContent.trim()===face){
+                        draw();
+                        if(performance.now()-start>5500)throw Error('scan '+face+' '+q('.scan-feedback')?.textContent);
                         await delay(95);
                     }
                 }
-                if(!document.querySelector('.scan-review:not([hidden])')||document.querySelector('[data-scan=solve]').disabled)throw Error('invalid scan review');
+                if(!q('.scan-review:not([hidden])')||q('[data-scan=solve]').disabled)throw Error('invalid scan review');
                 if(stream.getTracks().some(track=>track.readyState!=='ended'))throw Error('stream still active');
                 if(document.querySelector('.cube-scan').scrollWidth>document.querySelector('.cube-scan').clientWidth+2)throw Error('camera overflow');
-                return {offline:true};
+                if(n===2){
+                    if(document.querySelectorAll('.scan-tiles button:enabled').length!==24)throw Error('fixed corner');
+                    for(let i=0;i<4;i++)q('[data-turn="0"]').click();
+                    if(q('[data-scan=solve]').disabled)throw Error('review turn');
+                    if(!q('.scan-origin'))throw Error('missing grip');
+                }
+                return {offline:true,turns:5};
             }finally{
                 navigator.mediaDevices.getUserMedia=original;
                 stream.getTracks().forEach(track=>track.stop());
             }
-            """, 40000);
-        screenshot("21-cube-recheck");
+            """.replace("SCAN_SIZE",String.valueOf(size)), 40000);
+        screenshot(size==2 ? "35-pocket-recheck" : "21-cube-recheck");
         runJs("""
+            const n=SCAN_SIZE;
             const core=await import(new URL('./solver/core.mjs',location.href).href);
-            const state=core.applyAlg(core.SOLVED, "R U2 L' D B2 R F U' L2");
+            const pocket=await import(new URL('./pocket/engine.mjs',location.href).href);
+            const state=n===2?pocket.turn(pocket.home,'R U2 R F U F R2 U'):core.applyAlg(core.SOLVED, "R U2 L' D B2 R F U' L2");
             document.querySelector('[data-scan=edit]').click();
-            const input=document.querySelector('#tool-host').cfopSolver.debug().input;
+            const input=n===2?JSON.parse(localStorage.getItem('rg2.pocket.solver.v1')).colors:document.querySelector('#tool-host').cfopSolver.debug().input;
             if(state.some((value,i)=>value!==input[i]))throw Error('scanned colours mismatch');
             return {matched:true};
-            """, 3000);
-        record("cube-camera-scan", evidence.put("emulatedVideo", emulated).put("matched", 54));
+            """.replace("SCAN_SIZE",String.valueOf(size)),3000);
+        record(size==2 ? "pocket-camera-scan" : "cube-camera-scan", evidence.put("emulatedVideo", emulated).put("matched", 6*size*size));
     }
 
     /** The optional extension preserves the original 13-check contract. */

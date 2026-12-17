@@ -4,7 +4,7 @@ self.onmessage=async({data})=>{
   const {spec,state,initialState,options={}}=data,onProgress=progress=>self.postMessage({progress:typeof progress==='string'?progress:[progress.message||progress.title||'Планирую сборку',Number.isFinite(progress.moves)?`${progress.moves} ходов`:''].filter(Boolean).join(' · ')});
   try{
     let result;
-    if(spec.kind==='cube'&&spec.size===2){const {suggest2}=await import('./solver-two.mjs');result=suggest2(state,options);}
+    if(spec.kind==='cube'&&spec.size===2){const {suggestCourse}=await import('../pocket/engine.mjs');result=await suggestCourse(state,{...options,method:['cll','eg','lbl','beginner'].includes(options.method)?options.method:'ortega'});}
     else if(spec.kind==='cube'){
       const {suggestNxN,suggestReduction}=await import('./solver-nxn.mjs');result=await(options.method==='constructive'?suggestNxN:suggestReduction)(state,spec.size,{...options,initialState,onProgress});
     }else{

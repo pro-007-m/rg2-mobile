@@ -9,7 +9,8 @@ const movesText=c=>Array.isArray(c.moves)?c.moves.join(' '):String(c.moves||c.al
 const stageName=value=>({CROSS:'Крест · CROSS',F2L:'Первые два слоя · F2L',LAST_LAYER:'Последний слой · OLL / COLL',COLL:'Углы последнего слоя · COLL',EPLL:'Рёбра последнего слоя · EPLL',PLL:'Перестановка · PLL',AUF:'Конечный доворот',DONE:'Куб собран'}[value]||value||'Подготовка');
 export function createSolverView(container,callbacks={},settings={}){
   const link=document.querySelector('link[data-cfop-style]')||Object.assign(document.createElement('link'),{rel:'stylesheet',href:new URL('./solver.css',import.meta.url).href});link.dataset.cfopStyle='';if(!link.parentNode)document.head.append(link);
-  container.innerHTML=`<section class="cfop-tool"><header class="cfop-heading"><div><div class="eyebrow">Решатель по цветам</div><h1>CFOP <span>+ COLL</span></h1><p>От твоей раскраски — к понятному решению по этапам.</p></div><span class="cfop-local">На этом устройстве</span></header>
+  container.innerHTML=`<section class="cfop-tool"><header class="cfop-heading"><div><div class="eyebrow">Кубик 3×3</div><h1>CFOP <span>+ COLL</span></h1><p>Отсканируй шесть граней или перенеси цвета на развёртку. Для тренировки можно сгенерировать скрамбл.</p></div></header>
+  <div class="tf-three-actions"><span class="cfop-local"></span><button type="button" data-action="manual">Раскрасить вручную</button><button type="button" data-action="random-top">Новый скрамбл</button><button type="button" data-action="solve-top">Найти решение</button></div>
   <div class="cfop-settings"><label>Крест<select data-setting="crossColor">${NAMES.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}<option value="auto">Сравнить все цвета</option></select></label><label>Рекомендация<select data-setting="rankMode"><option value="execution">Удобство исполнения</option><option value="htm">Меньше ходов · HTM</option></select></label><label class="cfop-check"><input type="checkbox" data-setting="pauseForChoice"><span>Пауза перед выбором алгоритма<small>Выключено — продолжать по рекомендации</small></span></label><label class="cfop-check"><input type="checkbox" data-setting="prepareColl"><span>Подготовка к COLL<small>Допускать EOLL → COLL</small></span></label></div>
   <div class="cfop-status" role="status" aria-live="polite">Перенеси цвета куба или создай новый скрамбл.</div><div class="cfop-errors" role="alert" hidden></div>
   <div class="cfop-scramble" aria-label="Перемешивание из собранного куба"><div class="cfop-scramble-head"><strong>Скрамбл из собранного куба</strong><button type="button" data-action="copy-scramble" disabled>Копировать скрамбл</button></div><code data-scramble-notation>Создай новый скрамбл кнопкой в блоке раскраски</code><p data-scramble-frame>Начни с собранного куба. Ориентация будет указана здесь.</p></div><div class="cfop-timeline" aria-label="Ходы выбранного решения"><div class="cfop-timeline-head"><span data-stage>Подготовка</span><button type="button" data-action="copy" disabled>Копировать ходы</button></div><div class="cfop-moves"><span class="cfop-moves-empty">Здесь появятся ходы решения</span></div></div>
@@ -71,7 +72,8 @@ export function createSolverView(container,callbacks={},settings={}){
   function setScramble(record){
     scrambleMoves=Array.from(record?.moves||[]);
     $('[data-action="copy-scramble"]').disabled=!scrambleMoves.length;
-    $('[data-scramble-notation]').textContent=scrambleMoves.length?scrambleMoves.join(' '):'Создай новый скрамбл кнопкой в блоке раскраски';
+    $('.cfop-scramble').hidden=!scrambleMoves.length;
+    $('[data-scramble-notation]').textContent=scrambleMoves.join(' ');
     const centers=record?.centers;
     $('[data-scramble-frame]').textContent=centers?.length===6?`Перед началом: ${NAMES[centers[0]].toLowerCase()} сверху · ${NAMES[centers[2]].toLowerCase()} спереди · ${NAMES[centers[1]].toLowerCase()} справа`:'Начни с собранного куба. Ориентация будет указана здесь.';
   }
@@ -107,16 +109,26 @@ export function createSolverView(container,callbacks={},settings={}){
     if(active){const bounds=box.getBoundingClientRect(),move=active.getBoundingClientRect();if(move.top<bounds.top+8)box.scrollTop+=move.top-bounds.top-8;else if(move.bottom>bounds.bottom-8)box.scrollTop+=move.bottom-bounds.bottom+8;}
     else if(!allMoves.length)box.scrollTop=0;
   }
-  function setBusy(value){busy=Boolean(value);scanButton.disabled=busy;renderer.setEditable(!busy);root.querySelectorAll('[data-choose]').forEach(b=>b.disabled=busy);$('[data-action="solve"]').disabled=busy;root.querySelectorAll('[data-sticker]').forEach(b=>b.disabled=busy);}
+  function setBusy(value){busy=Boolean(value);scanButton.disabled=busy;$('[data-action="solve-top"]').disabled=busy;renderer.setEditable(!busy);root.querySelectorAll('[data-choose]').forEach(b=>b.disabled=busy);$('[data-action="solve"]').disabled=busy;root.querySelectorAll('[data-sticker]').forEach(b=>b.disabled=busy);}
   function click(event){const target=event.target.closest('button');if(!target||!root.contains(target))return;if(target.dataset.color!==undefined){selectedColor=Number(target.dataset.color);root.querySelectorAll('[data-color]').forEach(node=>node.setAttribute('aria-pressed',String(Number(node.dataset.color)===selectedColor)));return;}if(target.dataset.sticker!==undefined){paint(Number(target.dataset.sticker));return;}if(target.dataset.choose){callbacks.onChoose?.(target.dataset.choose);return;}
     const action=target.dataset.action;
     if(action==='scan')return scan();
+    if(action==='manual'){
+      const editor=$('.cfop-editor');editor.open=true;
+      editor.querySelector('summary').focus({preventScroll:true});
+      editor.scrollIntoView({block:'start'});return;
+    }
+    if(action==='random-top')return $('[data-action="demo"]').click();
+    if(action==='solve-top')return $('[data-action="solve"]').click();
     if(action==='clear'){const next=new Array(54).fill(255);for(let f=0;f<6;f++)next[f*9+4]=input[f*9+4]<6?input[f*9+4]:f;setInput(next);callbacks.onInputChange?.(Array.from(input));}
     else if(action==='solved'){setInput(SOLVED);callbacks.onInputChange?.(Array.from(input));}
     else if(action==='camera')renderer.resetCamera();
     else if(action==='play-game')callbacks.onGame?.();
     else if(action==='demo')(callbacks.onRandom||callbacks.onDemo)?.();
-    else if(action==='solve')callbacks.onSolve?.(Array.from(input),getSettings());
+    else if(action==='solve'){
+      callbacks.onSolve?.(Array.from(input),getSettings());
+      $('.cfop-status').scrollIntoView?.({block:'start'});
+    }
     else if(action==='pause')callbacks.onPause?.();else if(action==='resume')callbacks.onResume?.();else if(action==='next')callbacks.onStepForward?.();else if(action==='back')callbacks.onStepBack?.();else if(action==='restart')callbacks.onRestart?.();else if(action==='search-more')callbacks.onMore?.();
     else if(action==='show-more'){visibleCount+=24;drawCandidates();}
     else if(action==='copy-scramble')copy(scrambleMoves.join(' '),'Скрамбл скопирован');

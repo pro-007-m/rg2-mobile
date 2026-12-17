@@ -221,6 +221,9 @@ def stage(root, qa_report):
         if version_parts >= (1, 4, 0):
             required.add('cube-camera-scan')
             required_count += 1
+        if version_parts >= (1, 10, 0):
+            required |= {'solver-selection', 'pocket-camera-scan'}
+            required_count += 2
         require(len(qa['checks']) == required_count and all(sum(check.get('name') == name for check in qa['checks']) == 1 for name in required) and
                 qa.get('virtualPuzzlesRequested') is True and qa.get('virtualDatabaseRestored') is True, 'Required virtual puzzle QA is missing')
         if review:
