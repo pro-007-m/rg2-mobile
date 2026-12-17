@@ -1008,6 +1008,10 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                     const face='FRBULD'[i];
                     if(q('.scan-progress .active')?.textContent.trim()!==face)throw Error('missed face '+face);
                     if(q('.scan-motion span').textContent!=='◎←←↓←←'[i])throw Error('wrong hint '+face);
+                    const grip=q('.scan-grip').textContent;
+                    const expectedTop=n===2?(i===0?'Запомни верх':i<3?'верхняя грань':'передняя грань'):(i<3?'белый центр':'зелёный центр');
+                    if(!grip.includes(expectedTop))throw Error('wrong top '+face+': '+grip);
+                    if(n===3&&!q('.scan-heading').textContent.includes(['Зелёный','Красный','Синий','Белый','Оранжевый','Жёлтый'][i]))throw Error('wrong centre');
                     if(m)state=move(state,m);
                     const start=performance.now();
                     while(q('.scan-progress .active')?.textContent.trim()===face){

@@ -12,7 +12,6 @@ const cameraErrors = {
 };
 
 const positions = ['Верхняя', 'Правая', 'Передняя', 'Нижняя', 'Левая', 'Задняя'];
-const above = ['передняя', 'верхняя', 'верхняя', 'передняя', 'передняя', 'верхняя'];
 // For individual retakes, restore the original grip, then follow the shortest
 // path to a *net-oriented* face. These frames need no scan-path correction.
 const retakeSteps = ['Наклони верх к камере.', 'Покажи правую грань.', 'Оставь куб в исходном хвате.',
@@ -114,7 +113,7 @@ export function openScanner(palette, onApply, onClose, pocketValidator) {
     const top = previousReview ? netTop[face] : TOP[face];
     el('.scan-heading').innerHTML = pocket ? positions[face] + ' грань' : `${dot(face)}${names[face]} центр`;
     el('.scan-grip').innerHTML = pocket
-      ? (face === 2 ? 'Запомни верх и переднюю грань.' : 'Сверху ' + above[top] + ' грань исходного хвата')
+      ? (face === 2 ? 'Запомни верх и переднюю грань.' : 'Сверху ' + positions[top].toLowerCase() + ' грань исходного хвата')
       : `Сверху ${dot(top)}${lower(top)} центр`;
     const motion = el('.scan-motion');
     let arrow = '◎', hint = pocket ? 'Начни с любой грани.' : 'Покажи зелёный центр камере.';
