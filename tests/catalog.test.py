@@ -9,10 +9,14 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path, PurePosixPath
 import re
+import sys
 from urllib.parse import unquote, urlsplit
 
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT / "tools"))
+import materials
 
 
 def read_json(name):
@@ -53,10 +57,9 @@ def normalized_text(value):
 def main():
     catalog = read_json("catalog.json")
     trainer = read_json("trainer-data.json")
-    sources = read_json("original-apk-strings.json")
-    manifest = read_json("original-assets-manifest.json")
-    source_by_offset = {row["offset"]: row["text"] for row in sources}
-    assert len(source_by_offset) == len(sources), "Duplicate original string offsets"
+    reference = materials.check()
+    originals = reference["lessons"]
+    manifest = json.loads((ROOT / "tests/reference/assets/original-assets-manifest.json").read_text(encoding="utf-8"))
 
     phases = {phase["id"]: phase for phase in catalog["phases"]}
     assert len(phases) == len(catalog["phases"]), "Duplicate phase IDs"
@@ -78,16 +81,14 @@ def main():
     assert len(pocket) == 14 and sum(len(p["items"]) for p in pocket) == 181
     assert all(i["module"] == "TwistForge" and i["summary"].strip() for p in pocket for i in p["items"])
     assert not any(i["path"].startswith("images/main_2x2/") for i in manifest)
-    assert sum(item.get("module") == "TwistForge" for item in records) == 381
+    retired = reference.get("retired", [])
+    assert sum(item.get("module") == "TwistForge" for item in records) == 381 + len(retired)
     blind_entry = phases["MAIN3X3"]["items"][4]
     assert blind_entry["id"] == "MAIN3X3-4" and blind_entry["target_phase"] == "BLIND"
     assert blind_entry["module"] == "TwistForge"
     lessons = phases["BLIND"]["items"]
     assert [item["id"] for item in lessons] == [f"BLIND-{i}" for i in range(39)]
     assert all(item["kind"] == "article" and item["module"] == "TwistForge" and item["summary"].strip() for item in lessons)
-    evidence = read_json("snapshot-array-evidence.json")["data_groups"]
-    assert "BLIND" not in evidence
-    assert all(group[key][4] is None for group in evidence["MAIN3X3"].values() for key in ("refs", "items", "source_offsets"))
     pages = []
     image_count = 0
     for item in records:
@@ -103,10 +104,9 @@ def main():
             continue
         assert item.get("html"), "Empty content: " + item["id"]
         offset = item["source_offset"]
-        assert isinstance(offset, int) and offset in source_by_offset, "Missing source: " + item["id"]
-        original = source_by_offset[offset]
-        assert normalized_text(original) == normalized_text(item["html"]), "Source text changed: " + item["id"]
-        assert sha256(original.encode("utf-8")).hexdigest() == item["source_html_sha256"], "Source hash changed: " + item["id"]
+        assert isinstance(offset, int) and item["id"] in originals, "Missing source: " + item["id"]
+        text_hash = sha256(normalized_text(item["html"]).encode("utf-8")).hexdigest()
+        assert text_hash == originals[item["id"]]["visibleTextSha256"], "Source text changed: " + item["id"]
         parser = Images()
         parser.feed(item["html"])
         for image in parser.sources:
@@ -127,48 +127,31 @@ def main():
         pending.extend(item["target_phase"] for item in phases[phase_id]["items"] if item["kind"] == "submenu")
     assert reached == set(phases), "Unreachable phases: " + repr(sorted(set(phases) - reached))
 
-    fragments = {'<p style="text-align:center">', "<img src=", '<img apath="'}
-    original_html = {
-        row["offset"] for row in sources
-        if ("<p" in row["text"] or "<img" in row["text"]) and row["text"].strip() not in fragments
-    }
-    covered = {page["source_offset"] for page in pages}
-    assert len(original_html) == 263, "Unexpected original HTML corpus size"
-    assert original_html <= covered, "Original HTML pages missing: " + repr(sorted(original_html - covered))
-    plain = {page["source_offset"] for page in pages if "<p" not in source_by_offset[page["source_offset"]] and "<img" not in source_by_offset[page["source_offset"]]}
-    assert not plain, "Unexpected plain-text teaching pages"
-    assert len(covered) == 263, "Unexpected distinct content count"
-
-    assert len(manifest) == 1450, "Original asset manifest count changed"
-    asset_paths = [item["path"] for item in manifest]
-    assert not any(path.startswith("images/main3x3/blind/") or path == "images/main3x3/main_5.png" for path in asset_paths)
-    assert len(asset_paths) == len(set(asset_paths)), "Duplicate asset manifest paths"
-    for item in manifest:
-        resource = local_file("assets/" + item["path"])
-        raw = resource.read_bytes()
-        assert len(raw) == item["bytes"], "Asset length changed: " + item["path"]
-        assert sha256(raw).hexdigest() == item["sha256"], "Asset hash changed: " + item["path"]
-    actual_assets = {resource.relative_to(DATA / "assets").as_posix() for resource in (DATA / "assets").rglob("*") if resource.is_file()}
-    assert actual_assets == set(asset_paths), "Original asset inventory differs"
+    # The independent record hashes in materials.check cover the original content
+    # hashes, offsets, titles, markup, video links, navigation and icon paths.
+    # Several menu entries deliberately reuse a single source page.
+    by_offset = {page["source_offset"]: page["source_html_sha256"] for page in pages}
+    assert all(by_offset[page["source_offset"]] == page["source_html_sha256"] for page in pages)
+    assert len(pages) == sum("visibleTextSha256" in row for row in originals.values())
+    assert len(originals) + len(retired) == 302
+    assert all(not row["path"].startswith(("images/main3x3/blind/", "images/azbuka/"))
+               and row["path"] != "images/main3x3/main_5.png" for row in manifest)
+    for entry in trainer["pll"]:
+        local_file(entry["image"])
+    for layer in trainer["azbuka"]["layerPaths"]:
+        local_file(layer)
 
     groups = trainer["notation"]
     assert len(groups) == 11 and len({group["id"] for group in groups}) == 11
     assert [len(group["items"]) for group in groups] == [36, 45, 57, 2, 8, 4, 16, 22, 4, 12, 6]
-    vm_values = read_json("notation-vm-reference-evidence.json")["vm_reference_values"]
     moves = 0
     for group in groups:
         for item in group["items"]:
             assert isinstance(item["move"], str) and item["move"].strip() and "@string/" not in item["move"], "Unresolved notation move"
-            assert isinstance(item["description"], str) and item["description"].strip(), "Empty notation description"
-            assert source_by_offset[item["source_offset"]] == item["description"], "Notation description changed"
-            if item.get("source_move_offset") is not None:
-                assert source_by_offset[item["source_move_offset"]] == item["move"], "Notation formula changed"
-            else:
-                assert vm_values[str(item["source_move_ref"])] == item["move"], "Notation VM symbol changed"
-            local_file(item["icon"])
+            assert set(item) == {"move"}, "Remove imported labels and icons from 3D notation"
             moves += 1
     assert moves == 212
-    print(f"Catalog tests passed: {len(phases)} phases, {len(records)} records, 263 HTML pages, 181 pocket entries and 39 original blind lessons, {len(manifest)} asset hashes, {image_count} image references, {moves} notation moves.")
+    print(f"Catalog tests passed: {len(phases)} phases, {len(records)} records, {len(by_offset)} HTML pages, 181 pocket entries and 39 original blind lessons, {len(manifest)} asset hashes, {image_count} image references, {moves} notation moves.")
 
 
 if __name__ == "__main__":

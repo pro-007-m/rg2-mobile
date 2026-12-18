@@ -26,7 +26,7 @@ One exact bitmap correspondence in the later `.new` snapshot is `frame_15.png` t
 
 ## Preserved representation and notices
 
-All original APK asset bytes are retained. Teaching strings are stored in JSON; image references are rewritten to the original packaged PNG paths; UI layouts, styles and algorithm controls are separate adaptations. Original source text, formulas, links and author references remain available in the source corpus. Current preservation checks are in [source-preservation.json](source-preservation.json).
+At the time of this audit all original APK assets were retained. Later releases removed superseded files. The [current inventory](../tests/reference/assets/original-assets-manifest.json) lists the retained files. The remaining imported lessons keep the source text, formulas, links and credits in JSON. Images use local PNG paths. The UI layouts, styles and algorithm controls were adapted separately. See the [original audit results](source-preservation.json).
 
 The copied notices and component licenses are described in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). Three.js carries its MIT notice. AndroidX WebKit 1.18.0 declares Apache-2.0 in its Google Maven metadata and contains a bundled license copied from its AAR. Older upstream Google billing/player SDK binaries are not copied into this port.
 

@@ -203,18 +203,24 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                     return {verified:true};
                     """, 4000);
             }
-            JSONObject catalogDetails = runJs("""
+            JSONArray inventory;
+            try (java.util.Scanner reader = new java.util.Scanner(
+                    getContext().getAssets().open("original-assets-manifest.json"), "UTF-8")) {
+                inventory = new JSONArray(reader.useDelimiter("\\A").next());
+            }
+            if (inventory.length() == 0) throw new AssertionError("Empty asset inventory");
+            JSONArray sample = new JSONArray();
+            for (int i = 0; i < 6; i++) sample.put(inventory.getJSONObject(i * (inventory.length() - 1) / 5));
+            JSONObject catalogDetails = runJs("const sample=" + sample + ";const assetCount=" + inventory.length() + ";" + """
                 const a=RG2App,c=a.catalog;
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
                 const phaseCount=69+Number(pairs)+Number(coll);
                 const itemCount=683+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
-                const manifest=await fetch('original-assets-manifest.json').then(r=>{if(!r.ok)throw Error('manifest HTTP '+r.status);return r.json()});
-                if(manifest.length!==1450)throw Error('asset manifest count '+manifest.length);
                 const checked=[];
-                for(const i of [0,1,517,1031,manifest.length-34,manifest.length-1]){
-                  const asset=manifest[i],url=new URL('assets/'+asset.path,location.href),r=await fetch(url);
+                for(const asset of sample){
+                  const url=new URL('assets/'+asset.path,location.href),r=await fetch(url);
                   if(!r.ok||url.origin!==location.origin)throw Error('local image '+asset.path+' HTTP '+r.status);
                   const bytes=await r.arrayBuffer();if(bytes.byteLength!==asset.bytes)throw Error('image length '+asset.path);
                   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -228,7 +234,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                   if(!text.length||(/\\.(mjs|js)$/.test(path)&&!/(javascript|ecmascript)/i.test(type)))throw Error('module MIME '+path+': '+type);
                   modules.push({path,type,bytes:text.length});
                 }
-                return {phases:c.phases.length,items:a.items.size,assetManifest:manifest.length,sampledImageSha256:checked,modules};
+                return {phases:c.phases.length,items:a.items.size,assetManifest:assetCount,sampledImageSha256:checked,modules};
                 """, 16000);
             if (targetVersionCode >= 10) {
                 catalogDetails.put("training3x3", verifyTrainingMenu());
@@ -506,6 +512,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             check(q('.nt-dialog').scrollWidth<=rect.width+2,'horizontal scroll');
             return {move:q('#nt-title').textContent,groups:q('#notation-group').options.length,width:rect.width};
             """,15000);
+        Thread.sleep(700); // Let the emulator composite the paused frame.
         screenshot("26-notation-model");
         runJs(POCKET_NAV+"""
             click(q('.nt-next'));check(q('#nt-title').textContent==="R'","next");
@@ -514,6 +521,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             await wait(()=>!q('.nt-dialog')&&visible(q('.nt-open')),'return to tiles');
             return {closed:true};
             """,12000);
+        Thread.sleep(700);
         screenshot("26-notation-grid");
         JSONObject details=runJs(POCKET_NAV+"""
             const entry=RG2App.state.route.id;

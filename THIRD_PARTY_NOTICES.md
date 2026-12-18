@@ -25,7 +25,9 @@ The audit found correspondence for **442 of 505** unique teaching strings from t
 
 Changes in representation: teaching strings were extracted from the APK into JSON; navigation was reconstructed from its constant arrays; image references were changed to relative paths to packaged raster files; the interface, algorithm controls and styles were rebuilt for desktop and Android. Original teaching text, formulas, source links and author references remain in the preserved source materials.
 
-**PNG preservation and unresolved image correspondence:** all 2,063 original APK asset files are retained byte-for-byte. The inspected older Apache source primarily contains drawable XML. No exact PNG SHA-256 match was found against its 39 PNG files; 1,671 APK assets have same-stem candidates, which is not a geometric or pixel-level verification of XML-to-PNG conversion. Rasterized/vector correspondence and later additions remain to be established. Retaining the APK's PNG bytes is not presented as proof of their license.
+**PNG preservation and unresolved image correspondence**
+
+The historical audit covered 2,063 original APK asset files. The current inventory in `tests/reference/assets/original-assets-manifest.json` covers only the retained files. The inspected older Apache source primarily contains drawable XML. No exact PNG SHA-256 match was found against its 39 PNG files. There were 1,671 APK assets with same-stem candidates. Filename matches alone cannot establish geometric or pixel-level correspondence between XML and PNG files. Rasterized/vector correspondence and later additions remain to be established. Preservation of APK bytes does not establish licensing rights.
 
 The later public repositories `Tohaman/RG2.kotlin.new` and `Tohaman/RG2_flutter` were also compared. No root license grant was found in those inspected snapshots; their public availability is not treated as an independent redistribution license. RG2 branding is used to identify provenance, without a claim of official affiliation or a trademark license.
 
@@ -61,4 +63,4 @@ The separately attributed **RCube** backend adapts ShellPuppy/RCube revision `c0
 
 ## Packaged notices and scope
 
-`data/licenses/NOTICE.txt` and the component license copies are included by the Android build's complete web-asset synchronization. The preserved materials remain available; this notice addition removes no lesson, diagram or formula. These notices describe identified sources and the limits of the audit, rather than declaring the complete package cleared for every distribution channel.
+The Android build includes `data/licenses/NOTICE.txt` and copies of component licenses. It keeps attribution for imported materials. Replaced lessons use TwistForge modules. These notices document identified sources and the limits of the audit. Distribution requirements still depend on the channel.

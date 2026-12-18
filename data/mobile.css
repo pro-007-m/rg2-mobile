@@ -131,14 +131,8 @@ body.mobile-device .notation-toolbar label>span{display:none;}
 body.mobile-device .notation-toolbar select{font-size:16px;}
 body.mobile-device .notation-count{display:none;}
 body.mobile-device .notation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-body.mobile-device .notation-card figcaption{padding:14px 11px 17px;}
 body.mobile-device .notation-diagram{min-height:126px;padding:11px;}
-body.mobile-device .notation-diagram img{height:100px;}
-body.mobile-device .notation-card p,body.mobile-device .notation-note{font-size:14px;line-height:1.6;}
 body.mobile-device .notation-number{font-size:14px;}
-body.mobile-device .notation-move{gap:7px;flex-wrap:wrap;}
-body.mobile-device .notation-move .icon-button{min-width:44px;min-height:44px;}
-body.mobile-device .notation-move code{font-size:20px;}
 body.mobile-device .image-dialog{width:calc(100vw - 20px);max-width:none;max-height:92vh;max-height:92dvh;padding:55px 9px 18px;border-radius:10px;}
 body.mobile-device .image-dialog>img{max-width:calc(100vw - 54px);min-width:0;max-height:74vh;object-fit:contain;padding:10px;}
 body.mobile-device .image-dialog p{font-size:14px;}
@@ -309,7 +303,6 @@ body.mobile-device .cfop-tool .cfop-face-grid button{min-height:44px;min-width:4
  body.mobile-device .menu-image{width:55px;}
  body.mobile-device .menu-title{font-size:14px;}
  body.mobile-device .notation-grid{grid-template-columns:1fr;}
- body.mobile-device .notation-diagram img{height:120px;}
  body.mobile-device .notation-diagram{min-height:150px;}
  body.mobile-device .cfop-playback{grid-template-columns:repeat(2,minmax(0,1fr));}
  body.mobile-device .cfop-palette{grid-template-columns:1fr;}

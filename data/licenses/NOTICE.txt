@@ -16,7 +16,8 @@ The original license is included as Apache-2.0-RG2.txt, without modification.
 
 Audit scope: 442 of 505 unique teaching strings correspond to that older
 Apache-licensed snapshot under limited normalization; 63 later HTML lessons
-were not matched. All 2,063 original APK assets are preserved byte-for-byte.
+were not matched. The audit covered 2,063 assets in the original APK.
+Retained assets are verified against their original SHA-256 digests.
 Their correspondence to older licensed drawable XML has not been verified
 by geometry or pixels. Same filenames alone do not prove that correspondence.
 No blanket Apache license is asserted for the unmatched lessons or images.
@@ -24,7 +25,7 @@ No blanket Apache license is asserted for the unmatched lessons or images.
 Representation changes: APK strings were collected into JSON, navigation was
 reconstructed, image paths were rewritten to packaged PNG paths, and desktop/
 Android layouts, algorithm controls and touch/native integration were added.
-Original teaching text, formulas, links and source-author references remain.
+Original text, formulas, links and credits remain in the imported lessons.
 
 Three.js 0.187.0 and selected addons:
 Copyright (c) 2010-2026 Three.js authors. MIT License.

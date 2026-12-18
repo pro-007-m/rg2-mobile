@@ -64,6 +64,8 @@ android {
         }
     }
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/rg2assets'))
+    // The reference inventory is for instrumentation only. It never ships to users.
+    sourceSets.androidTest.assets.srcDir(rootProject.file('../tests/reference/assets'))
     if (githubUpdates) {
         sourceSets.release.manifest.srcFile 'src/github/AndroidManifest.xml'
         sourceSets.release.res.srcDir 'src/github/res'

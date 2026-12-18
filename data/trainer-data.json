@@ -6535,2019 +6535,692 @@
    "id": "BASIC_3X3",
    "items": [
     {
-     "move": "R",
-     "description": "Включение света",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_1.png",
-     "source_offset": 934518,
-     "source_move_offset": null,
-     "source_move_ref": 839,
-     "description_in_apk": true
+     "move": "R"
     },
     {
-     "move": "R'",
-     "description": "Выключение света",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_2.png",
-     "source_offset": 523972,
-     "source_move_offset": 204878,
-     "source_move_ref": 1269,
-     "description_in_apk": true
+     "move": "R'"
     },
     {
-     "move": "F",
-     "description": "В Лондон",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_3.png",
-     "source_offset": 1175175,
-     "source_move_offset": null,
-     "source_move_ref": 439,
-     "description_in_apk": true
+     "move": "F"
     },
     {
-     "move": "F'",
-     "description": "Из Лондона",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_4.png",
-     "source_offset": 1029589,
-     "source_move_offset": 2797971,
-     "source_move_ref": 28711,
-     "description_in_apk": true
+     "move": "F'"
     },
     {
-     "move": "U",
-     "description": "Крыша по",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_5.png",
-     "source_offset": 2056967,
-     "source_move_offset": null,
-     "source_move_ref": 848,
-     "description_in_apk": true
+     "move": "U"
     },
     {
-     "move": "U'",
-     "description": "Крыша против",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_6.png",
-     "source_offset": 957928,
-     "source_move_offset": 702595,
-     "source_move_ref": 7514,
-     "description_in_apk": true
+     "move": "U'"
     },
     {
-     "move": "D",
-     "description": "Земля по",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_7.png",
-     "source_offset": 946449,
-     "source_move_offset": null,
-     "source_move_ref": 370,
-     "description_in_apk": true
+     "move": "D"
     },
     {
-     "move": "D'",
-     "description": "Земля против",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_8.png",
-     "source_offset": 2765178,
-     "source_move_offset": 2496026,
-     "source_move_ref": 25155,
-     "description_in_apk": true
+     "move": "D'"
     },
     {
-     "move": "L",
-     "description": "Лево по",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_9.png",
-     "source_offset": 1400738,
-     "source_move_offset": null,
-     "source_move_ref": 713,
-     "description_in_apk": true
+     "move": "L"
     },
     {
-     "move": "L'",
-     "description": "Лево против",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_10.png",
-     "source_offset": 1457241,
-     "source_move_offset": 438833,
-     "source_move_ref": 3897,
-     "description_in_apk": true
+     "move": "L'"
     },
     {
-     "move": "B",
-     "description": "Зад по",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_11.png",
-     "source_offset": 680553,
-     "source_move_offset": null,
-     "source_move_ref": 251,
-     "description_in_apk": true
+     "move": "B"
     },
     {
-     "move": "B'",
-     "description": "Зад против",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_12.png",
-     "source_offset": 2070813,
-     "source_move_offset": 1673121,
-     "source_move_ref": 17577,
-     "description_in_apk": true
+     "move": "B'"
     },
     {
-     "move": "Rw",
-     "description": "Жирно вкл.свет",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_13.png",
-     "source_offset": 854515,
-     "source_move_offset": 438428,
-     "source_move_ref": 3874,
-     "description_in_apk": true
+     "move": "Rw"
     },
     {
-     "move": "Rw'",
-     "description": "Жирно выкл.свет",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_14.png",
-     "source_offset": 2062780,
-     "source_move_offset": 251223,
-     "source_move_ref": 1780,
-     "description_in_apk": true
+     "move": "Rw'"
     },
     {
-     "move": "Fw",
-     "description": "Жирно в Лондон",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_15.png",
-     "source_offset": 380240,
-     "source_move_offset": 2589021,
-     "source_move_ref": 26276,
-     "description_in_apk": true
+     "move": "Fw"
     },
     {
-     "move": "Fw'",
-     "description": "Жирно из Лондона",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_16.png",
-     "source_offset": 1863565,
-     "source_move_offset": 2712304,
-     "source_move_ref": 27425,
-     "description_in_apk": true
+     "move": "Fw'"
     },
     {
-     "move": "Uw",
-     "description": "Крыша жирно по",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_17.png",
-     "source_offset": 961182,
-     "source_move_offset": 971829,
-     "source_move_ref": 10125,
-     "description_in_apk": true
+     "move": "Uw"
     },
     {
-     "move": "Uw'",
-     "description": "Крыша жирно против",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_18.png",
-     "source_offset": 2752664,
-     "source_move_offset": 2288014,
-     "source_move_ref": 23222,
-     "description_in_apk": true
+     "move": "Uw'"
     },
     {
-     "move": "Dw",
-     "description": "Земля жирно по",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_19.png",
-     "source_offset": 919985,
-     "source_move_offset": 779367,
-     "source_move_ref": 8235,
-     "description_in_apk": true
+     "move": "Dw"
     },
     {
-     "move": "Dw'",
-     "description": "Земля жирно против",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_20.png",
-     "source_offset": 2349329,
-     "source_move_offset": 1778908,
-     "source_move_ref": 18281,
-     "description_in_apk": true
+     "move": "Dw'"
     },
     {
-     "move": "Lw",
-     "description": "Лево жирно по",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_21.png",
-     "source_offset": 1919012,
-     "source_move_offset": 2414682,
-     "source_move_ref": 24284,
-     "description_in_apk": true
+     "move": "Lw"
     },
     {
-     "move": "Lw'",
-     "description": "Лево жирно против",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_22.png",
-     "source_offset": 946880,
-     "source_move_offset": 398191,
-     "source_move_ref": 3102,
-     "description_in_apk": true
+     "move": "Lw'"
     },
     {
-     "move": "Bw",
-     "description": "Зад жирно по",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_23.png",
-     "source_offset": 1633142,
-     "source_move_offset": 1176461,
-     "source_move_ref": 12287,
-     "description_in_apk": true
+     "move": "Bw"
     },
     {
-     "move": "Bw'",
-     "description": "Зад жирно против",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_24.png",
-     "source_offset": 2237649,
-     "source_move_offset": 2841744,
-     "source_move_ref": 29179,
-     "description_in_apk": true
+     "move": "Bw'"
     },
     {
-     "move": "M",
-     "description": "Центр неудобно",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_25.png",
-     "source_offset": 2017344,
-     "source_move_offset": null,
-     "source_move_ref": 464,
-     "description_in_apk": true
+     "move": "M"
     },
     {
-     "move": "M'",
-     "description": "Центр удобно",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_26.png",
-     "source_offset": 956375,
-     "source_move_offset": 1462948,
-     "source_move_ref": 15274,
-     "description_in_apk": true
+     "move": "M'"
     },
     {
-     "move": "E",
-     "description": "Центр по горизонтали",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_27.png",
-     "source_offset": 731022,
-     "source_move_offset": null,
-     "source_move_ref": 731,
-     "description_in_apk": true
+     "move": "E"
     },
     {
-     "move": "E'",
-     "description": "Горизотальный центр против",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_28.png",
-     "source_offset": 2237580,
-     "source_move_offset": 195796,
-     "source_move_ref": 1152,
-     "description_in_apk": true
+     "move": "E'"
     },
     {
-     "move": "S",
-     "description": "Середина по",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_29.png",
-     "source_offset": 2203685,
-     "source_move_offset": null,
-     "source_move_ref": 379,
-     "description_in_apk": true
+     "move": "S"
     },
     {
-     "move": "S'",
-     "description": "Середина против",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_30.png",
-     "source_offset": 870943,
-     "source_move_offset": 582441,
-     "source_move_ref": 5432,
-     "description_in_apk": true
+     "move": "S'"
     },
     {
-     "move": "x",
-     "description": "По оси X",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_31.png",
-     "source_offset": 1887943,
-     "source_move_offset": null,
-     "source_move_ref": 294,
-     "description_in_apk": true
+     "move": "x"
     },
     {
-     "move": "x'",
-     "description": "Против оси X",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_32.png",
-     "source_offset": 531780,
-     "source_move_offset": 2532418,
-     "source_move_ref": 25667,
-     "description_in_apk": true
+     "move": "x'"
     },
     {
-     "move": "y",
-     "description": "По оси Y",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_33.png",
-     "source_offset": 2438626,
-     "source_move_offset": null,
-     "source_move_ref": 780,
-     "description_in_apk": true
+     "move": "y"
     },
     {
-     "move": "y'",
-     "description": "Против оси Y",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_34.png",
-     "source_offset": 2372372,
-     "source_move_offset": 2455690,
-     "source_move_ref": 24589,
-     "description_in_apk": true
+     "move": "y'"
     },
     {
-     "move": "z",
-     "description": "По оси Z",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_35.png",
-     "source_offset": 1246912,
-     "source_move_offset": null,
-     "source_move_ref": 422,
-     "description_in_apk": true
+     "move": "z"
     },
     {
-     "move": "z'",
-     "description": "Против оси Z",
-     "icon": "assets/images/azbuka/basic_3x3/vbasic_36.png",
-     "source_offset": 2057850,
-     "source_move_offset": 1894698,
-     "source_move_ref": 19447,
-     "description_in_apk": true
+     "move": "z'"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687283,
-    "icons": 3687850,
-    "moves": 3688449
-   }
+   ]
   },
   {
    "id": "BASIC_4X4",
    "items": [
     {
-     "move": "R",
-     "description": "Правая по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_1.png",
-     "source_offset": 2063111,
-     "source_move_offset": null,
-     "source_move_ref": 839,
-     "description_in_apk": true
+     "move": "R"
     },
     {
-     "move": "R'",
-     "description": "Правая против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_2.png",
-     "source_offset": 853963,
-     "source_move_offset": 204878,
-     "source_move_ref": 1269,
-     "description_in_apk": true
+     "move": "R'"
     },
     {
-     "move": "2R (r)",
-     "description": "Втророй правый слой по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_3.png",
-     "source_offset": 1501068,
-     "source_move_offset": 1025693,
-     "source_move_ref": 10735,
-     "description_in_apk": true
+     "move": "2R (r)"
     },
     {
-     "move": "2R' (r')",
-     "description": "Втророй правый слой против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_4.png",
-     "source_offset": 1847090,
-     "source_move_offset": 1891803,
-     "source_move_ref": 19364,
-     "description_in_apk": true
+     "move": "2R' (r')"
     },
     {
-     "move": "Rw",
-     "description": "Два правых слоя по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_5.png",
-     "source_offset": 1045198,
-     "source_move_offset": 438428,
-     "source_move_ref": 3874,
-     "description_in_apk": true
+     "move": "Rw"
     },
     {
-     "move": "Rw'",
-     "description": "Два правых слоя против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_6.png",
-     "source_offset": 1412526,
-     "source_move_offset": 251223,
-     "source_move_ref": 1780,
-     "description_in_apk": true
+     "move": "Rw'"
     },
     {
-     "move": "R2",
-     "description": "Правая дважды",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_7.png",
-     "source_offset": 824317,
-     "source_move_offset": 2696611,
-     "source_move_ref": 27279,
-     "description_in_apk": true
+     "move": "R2"
     },
     {
-     "move": "2R2(r2)",
-     "description": "Второй правый слой дважды",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_8.png",
-     "source_offset": 2072312,
-     "source_move_offset": 2874345,
-     "source_move_ref": 29614,
-     "description_in_apk": true
+     "move": "2R2(r2)"
     },
     {
-     "move": "Rw2",
-     "description": "Два правых слоя дважды",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_9.png",
-     "source_offset": 2256559,
-     "source_move_offset": 960350,
-     "source_move_ref": 9980,
-     "description_in_apk": true
+     "move": "Rw2"
     },
     {
-     "move": "L",
-     "description": "Левая по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_10.png",
-     "source_offset": 2494881,
-     "source_move_offset": null,
-     "source_move_ref": 713,
-     "description_in_apk": true
+     "move": "L"
     },
     {
-     "move": "L'",
-     "description": "Левая против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_11.png",
-     "source_offset": 1539400,
-     "source_move_offset": 438833,
-     "source_move_ref": 3897,
-     "description_in_apk": true
+     "move": "L'"
     },
     {
-     "move": "2L (l)",
-     "description": "Второй левый слой по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_12.png",
-     "source_offset": 2202335,
-     "source_move_offset": 435415,
-     "source_move_ref": 3726,
-     "description_in_apk": true
+     "move": "2L (l)"
     },
     {
-     "move": "2L' (l')",
-     "description": "Второй левый слой против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_13.png",
-     "source_offset": 560660,
-     "source_move_offset": 1774589,
-     "source_move_ref": 18169,
-     "description_in_apk": true
+     "move": "2L' (l')"
     },
     {
-     "move": "Lw",
-     "description": "Два левых слоя по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_14.png",
-     "source_offset": 946708,
-     "source_move_offset": 2414682,
-     "source_move_ref": 24284,
-     "description_in_apk": true
+     "move": "Lw"
     },
     {
-     "move": "Lw'",
-     "description": "Два левых слоя против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_15.png",
-     "source_offset": 382936,
-     "source_move_offset": 398191,
-     "source_move_ref": 3102,
-     "description_in_apk": true
+     "move": "Lw'"
     },
     {
-     "move": "L2",
-     "description": "Левая грань дважды",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_16.png",
-     "source_offset": 1001533,
-     "source_move_offset": 1503608,
-     "source_move_ref": 15784,
-     "description_in_apk": true
+     "move": "L2"
     },
     {
-     "move": "2L2(l2)",
-     "description": "Второй левый слой дважды",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_17.png",
-     "source_offset": 1543938,
-     "source_move_offset": 2383193,
-     "source_move_ref": 23998,
-     "description_in_apk": true
+     "move": "2L2(l2)"
     },
     {
-     "move": "Lw2",
-     "description": "Два левых слоя дважды",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_18.png",
-     "source_offset": 2216696,
-     "source_move_offset": 1506401,
-     "source_move_ref": 15808,
-     "description_in_apk": true
+     "move": "Lw2"
     },
     {
-     "move": "U",
-     "description": "Верхняя по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_19.png",
-     "source_offset": 677787,
-     "source_move_offset": null,
-     "source_move_ref": 848,
-     "description_in_apk": true
+     "move": "U"
     },
     {
-     "move": "U'",
-     "description": "Верхняя против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_20.png",
-     "source_offset": 2002171,
-     "source_move_offset": 702595,
-     "source_move_ref": 7514,
-     "description_in_apk": true
+     "move": "U'"
     },
     {
-     "move": "2U (u)",
-     "description": "Второй верхний слой по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_21.png",
-     "source_offset": 971521,
-     "source_move_offset": 340290,
-     "source_move_ref": 2465,
-     "description_in_apk": true
+     "move": "2U (u)"
     },
     {
-     "move": "2U' (u')",
-     "description": "Второй верхний слой против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_22.png",
-     "source_offset": 2879106,
-     "source_move_offset": 2669320,
-     "source_move_ref": 26893,
-     "description_in_apk": true
+     "move": "2U' (u')"
     },
     {
-     "move": "Uw",
-     "description": "Два вехних слоя по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_23.png",
-     "source_offset": 1761338,
-     "source_move_offset": 971829,
-     "source_move_ref": 10125,
-     "description_in_apk": true
+     "move": "Uw"
     },
     {
-     "move": "Uw'",
-     "description": "Два верхних слоя против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_24.png",
-     "source_offset": 2054119,
-     "source_move_offset": 2288014,
-     "source_move_ref": 23222,
-     "description_in_apk": true
+     "move": "Uw'"
     },
     {
-     "move": "U2",
-     "description": "Верхняя грань дважды",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_25.png",
-     "source_offset": 2459941,
-     "source_move_offset": 2279650,
-     "source_move_ref": 23080,
-     "description_in_apk": true
+     "move": "U2"
     },
     {
-     "move": "2U2(u2)",
-     "description": "Второй верхний слой дважды",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_26.png",
-     "source_offset": 1176673,
-     "source_move_offset": 896657,
-     "source_move_ref": 9127,
-     "description_in_apk": true
+     "move": "2U2(u2)"
     },
     {
-     "move": "Uw2",
-     "description": "Два вехних слоя дважды",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_27.png",
-     "source_offset": 2886240,
-     "source_move_offset": 2637982,
-     "source_move_ref": 26696,
-     "description_in_apk": true
+     "move": "Uw2"
     },
     {
-     "move": "F",
-     "description": "Передняя по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_28.png",
-     "source_offset": 1964174,
-     "source_move_offset": null,
-     "source_move_ref": 439,
-     "description_in_apk": true
+     "move": "F"
     },
     {
-     "move": "F'",
-     "description": "Передняя против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_29.png",
-     "source_offset": 2204606,
-     "source_move_offset": 2797971,
-     "source_move_ref": 28711,
-     "description_in_apk": true
+     "move": "F'"
     },
     {
-     "move": "2F (f)",
-     "description": "Второй передний слой по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_30.png",
-     "source_offset": 655137,
-     "source_move_offset": 298424,
-     "source_move_ref": 2275,
-     "description_in_apk": true
+     "move": "2F (f)"
     },
     {
-     "move": "2F' (f')",
-     "description": "Второй передний слой против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_31.png",
-     "source_offset": 2061555,
-     "source_move_offset": 1668286,
-     "source_move_ref": 17402,
-     "description_in_apk": true
+     "move": "2F' (f')"
     },
     {
-     "move": "Fw",
-     "description": "Два передних слоя по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_32.png",
-     "source_offset": 2807764,
-     "source_move_offset": 2589021,
-     "source_move_ref": 26276,
-     "description_in_apk": true
+     "move": "Fw"
     },
     {
-     "move": "Fw'",
-     "description": "Два передних слоя против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_33.png",
-     "source_offset": 437407,
-     "source_move_offset": 2712304,
-     "source_move_ref": 27425,
-     "description_in_apk": true
+     "move": "Fw'"
     },
     {
-     "move": "B",
-     "description": "Задняя по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_34.png",
-     "source_offset": 1090221,
-     "source_move_offset": null,
-     "source_move_ref": 251,
-     "description_in_apk": true
+     "move": "B"
     },
     {
-     "move": "B'",
-     "description": "Задняя против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_35.png",
-     "source_offset": 925575,
-     "source_move_offset": 1673121,
-     "source_move_ref": 17577,
-     "description_in_apk": true
+     "move": "B'"
     },
     {
-     "move": "2B (b)",
-     "description": "Второй задний слой по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_36.png",
-     "source_offset": 1245786,
-     "source_move_offset": 2592809,
-     "source_move_ref": 26320,
-     "description_in_apk": true
+     "move": "2B (b)"
     },
     {
-     "move": "2B' (b')",
-     "description": "Второй задний слой против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_37.png",
-     "source_offset": 2886916,
-     "source_move_offset": 2873992,
-     "source_move_ref": 29600,
-     "description_in_apk": true
+     "move": "2B' (b')"
     },
     {
-     "move": "Bw",
-     "description": "Два задних слоя по часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_38.png",
-     "source_offset": 1629599,
-     "source_move_offset": 1176461,
-     "source_move_ref": 12287,
-     "description_in_apk": true
+     "move": "Bw"
     },
     {
-     "move": "Bw'",
-     "description": "Два задних слоя против часовой",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_39.png",
-     "source_offset": 661607,
-     "source_move_offset": 2841744,
-     "source_move_ref": 29179,
-     "description_in_apk": true
+     "move": "Bw'"
     },
     {
-     "move": "x",
-     "description": "По оси Х",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_40.png",
-     "source_offset": 1896816,
-     "source_move_offset": null,
-     "source_move_ref": 294,
-     "description_in_apk": true
+     "move": "x"
     },
     {
-     "move": "x'",
-     "description": "Против оси Х",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_41.png",
-     "source_offset": 1508560,
-     "source_move_offset": 2532418,
-     "source_move_ref": 25667,
-     "description_in_apk": true
+     "move": "x'"
     },
     {
-     "move": "y",
-     "description": "По оси Y",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_42.png",
-     "source_offset": 2438626,
-     "source_move_offset": null,
-     "source_move_ref": 780,
-     "description_in_apk": true
+     "move": "y"
     },
     {
-     "move": "y'",
-     "description": "Против оси Y",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_43.png",
-     "source_offset": 2372372,
-     "source_move_offset": 2455690,
-     "source_move_ref": 24589,
-     "description_in_apk": true
+     "move": "y'"
     },
     {
-     "move": "z",
-     "description": "По оси Z",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_44.png",
-     "source_offset": 1246912,
-     "source_move_offset": null,
-     "source_move_ref": 422,
-     "description_in_apk": true
+     "move": "z"
     },
     {
-     "move": "z'",
-     "description": "Против оси Z",
-     "icon": "assets/images/azbuka/basic_4x4/basic_4x4_45.png",
-     "source_offset": 2057850,
-     "source_move_offset": 1894698,
-     "source_move_ref": 19447,
-     "description_in_apk": true
+     "move": "z'"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687376,
-    "icons": 3687940,
-    "moves": 3688537
-   }
+   ]
   },
   {
    "id": "BASIC_5X5",
    "items": [
     {
-     "move": "R",
-     "description": "Правая по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_1.png",
-     "source_offset": 2063111,
-     "source_move_offset": null,
-     "source_move_ref": 839,
-     "description_in_apk": true
+     "move": "R"
     },
     {
-     "move": "R'",
-     "description": "Правая проти часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_2.png",
-     "source_offset": 1864469,
-     "source_move_offset": 204878,
-     "source_move_ref": 1269,
-     "description_in_apk": true
+     "move": "R'"
     },
     {
-     "move": "2R",
-     "description": "Втророй правый слой по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_3.png",
-     "source_offset": 1501068,
-     "source_move_offset": 2793809,
-     "source_move_ref": 28648,
-     "description_in_apk": true
+     "move": "2R"
     },
     {
-     "move": "2R'",
-     "description": "Втророй правый слой против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_4.png",
-     "source_offset": 1847090,
-     "source_move_offset": 964411,
-     "source_move_ref": 10098,
-     "description_in_apk": true
+     "move": "2R'"
     },
     {
-     "move": "Rw",
-     "description": "Два правых слоя по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_5.png",
-     "source_offset": 1045198,
-     "source_move_offset": 438428,
-     "source_move_ref": 3874,
-     "description_in_apk": true
+     "move": "Rw"
     },
     {
-     "move": "Rw'",
-     "description": "Два правых слоя против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_6.png",
-     "source_offset": 1412526,
-     "source_move_offset": 251223,
-     "source_move_ref": 1780,
-     "description_in_apk": true
+     "move": "Rw'"
     },
     {
-     "move": "R2",
-     "description": "Правая дважды",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_7.png",
-     "source_offset": 824317,
-     "source_move_offset": 2696611,
-     "source_move_ref": 27279,
-     "description_in_apk": true
+     "move": "R2"
     },
     {
-     "move": "2R2",
-     "description": "Второй правый слой дважды",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_8.png",
-     "source_offset": 2072312,
-     "source_move_offset": 919400,
-     "source_move_ref": 9308,
-     "description_in_apk": true
+     "move": "2R2"
     },
     {
-     "move": "Rw2",
-     "description": "Два правых слоя дважды",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_9.png",
-     "source_offset": 2256559,
-     "source_move_offset": 960350,
-     "source_move_ref": 9980,
-     "description_in_apk": true
+     "move": "Rw2"
     },
     {
-     "move": "L",
-     "description": "Левая по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_10.png",
-     "source_offset": 2494881,
-     "source_move_offset": null,
-     "source_move_ref": 713,
-     "description_in_apk": true
+     "move": "L"
     },
     {
-     "move": "L'",
-     "description": "Левая против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_11.png",
-     "source_offset": 1539400,
-     "source_move_offset": 438833,
-     "source_move_ref": 3897,
-     "description_in_apk": true
+     "move": "L'"
     },
     {
-     "move": "2L",
-     "description": "Второй левый слой по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_12.png",
-     "source_offset": 2202335,
-     "source_move_offset": 926226,
-     "source_move_ref": 9448,
-     "description_in_apk": true
+     "move": "2L"
     },
     {
-     "move": "2L'",
-     "description": "Второй левый слой против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_13.png",
-     "source_offset": 560660,
-     "source_move_offset": 679893,
-     "source_move_ref": 7128,
-     "description_in_apk": true
+     "move": "2L'"
     },
     {
-     "move": "Lw",
-     "description": "Два левых слоя по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_14.png",
-     "source_offset": 946708,
-     "source_move_offset": 2414682,
-     "source_move_ref": 24284,
-     "description_in_apk": true
+     "move": "Lw"
     },
     {
-     "move": "Lw'",
-     "description": "Два левых слоя против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_15.png",
-     "source_offset": 382936,
-     "source_move_offset": 398191,
-     "source_move_ref": 3102,
-     "description_in_apk": true
+     "move": "Lw'"
     },
     {
-     "move": "L2",
-     "description": "Левая грань дважды",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_16.png",
-     "source_offset": 1001533,
-     "source_move_offset": 1503608,
-     "source_move_ref": 15784,
-     "description_in_apk": true
+     "move": "L2"
     },
     {
-     "move": "2L2",
-     "description": "Второй левый слой дважды",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_17.png",
-     "source_offset": 1543938,
-     "source_move_offset": 875905,
-     "source_move_ref": 8989,
-     "description_in_apk": true
+     "move": "2L2"
     },
     {
-     "move": "Lw2",
-     "description": "Два левых слоя дважды",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_18.png",
-     "source_offset": 2216696,
-     "source_move_offset": 1506401,
-     "source_move_ref": 15808,
-     "description_in_apk": true
+     "move": "Lw2"
     },
     {
-     "move": "M",
-     "description": "Средний слой неудобно",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_19.png",
-     "source_offset": 1212108,
-     "source_move_offset": null,
-     "source_move_ref": 464,
-     "description_in_apk": true
+     "move": "M"
     },
     {
-     "move": "M'",
-     "description": "Средний слой удобно",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_20.png",
-     "source_offset": 2717630,
-     "source_move_offset": 1462948,
-     "source_move_ref": 15274,
-     "description_in_apk": true
+     "move": "M'"
     },
     {
-     "move": "U",
-     "description": "Верхняя по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_21.png",
-     "source_offset": 677787,
-     "source_move_offset": null,
-     "source_move_ref": 848,
-     "description_in_apk": true
+     "move": "U"
     },
     {
-     "move": "U'",
-     "description": "Верхняя против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_22.png",
-     "source_offset": 2002171,
-     "source_move_offset": 702595,
-     "source_move_ref": 7514,
-     "description_in_apk": true
+     "move": "U'"
     },
     {
-     "move": "2U",
-     "description": "Второй верхний слой по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_23.png",
-     "source_offset": 971521,
-     "source_move_offset": 972454,
-     "source_move_ref": 10157,
-     "description_in_apk": true
+     "move": "2U"
     },
     {
-     "move": "2U'",
-     "description": "Второй верхний слой против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_24.png",
-     "source_offset": 2879106,
-     "source_move_offset": 2053083,
-     "source_move_ref": 20621,
-     "description_in_apk": true
+     "move": "2U'"
     },
     {
-     "move": "Uw",
-     "description": "Два вехних слоя по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_25.png",
-     "source_offset": 1761338,
-     "source_move_offset": 971829,
-     "source_move_ref": 10125,
-     "description_in_apk": true
+     "move": "Uw"
     },
     {
-     "move": "Uw'",
-     "description": "Два верхних слоя против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_26.png",
-     "source_offset": 2054119,
-     "source_move_offset": 2288014,
-     "source_move_ref": 23222,
-     "description_in_apk": true
+     "move": "Uw'"
     },
     {
-     "move": "U2",
-     "description": "Верхняя грань дважды",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_27.png",
-     "source_offset": 2459941,
-     "source_move_offset": 2279650,
-     "source_move_ref": 23080,
-     "description_in_apk": true
+     "move": "U2"
     },
     {
-     "move": "2U2",
-     "description": "Второй верхний слой дважды",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_28.png",
-     "source_offset": 1176673,
-     "source_move_offset": 2270063,
-     "source_move_ref": 23024,
-     "description_in_apk": true
+     "move": "2U2"
     },
     {
-     "move": "Uw2",
-     "description": "Два вехних слоя дважды",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_29.png",
-     "source_offset": 2886240,
-     "source_move_offset": 2637982,
-     "source_move_ref": 26696,
-     "description_in_apk": true
+     "move": "Uw2"
     },
     {
-     "move": "D",
-     "description": "Нижняя по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_30.png",
-     "source_offset": 2142759,
-     "source_move_offset": null,
-     "source_move_ref": 370,
-     "description_in_apk": true
+     "move": "D"
     },
     {
-     "move": "D'",
-     "description": "Нижняя против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_31.png",
-     "source_offset": 302250,
-     "source_move_offset": 2496026,
-     "source_move_ref": 25155,
-     "description_in_apk": true
+     "move": "D'"
     },
     {
-     "move": "2D",
-     "description": "Второй нижний слой по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_32.png",
-     "source_offset": 2495177,
-     "source_move_offset": 2867805,
-     "source_move_ref": 29413,
-     "description_in_apk": true
+     "move": "2D"
     },
     {
-     "move": "2D'",
-     "description": "Второй нижний слой против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_33.png",
-     "source_offset": 640855,
-     "source_move_offset": 2845521,
-     "source_move_ref": 29228,
-     "description_in_apk": true
+     "move": "2D'"
     },
     {
-     "move": "Dw",
-     "description": "Два нижних слоя по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_34.png",
-     "source_offset": 2312010,
-     "source_move_offset": 779367,
-     "source_move_ref": 8235,
-     "description_in_apk": true
+     "move": "Dw"
     },
     {
-     "move": "Dw'",
-     "description": "Два нижних слоя против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_35.png",
-     "source_offset": 2712809,
-     "source_move_offset": 1778908,
-     "source_move_ref": 18281,
-     "description_in_apk": true
+     "move": "Dw'"
     },
     {
-     "move": "E",
-     "description": "Горизотальный центр по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_36.png",
-     "source_offset": 2871891,
-     "source_move_offset": null,
-     "source_move_ref": 731,
-     "description_in_apk": true
+     "move": "E"
     },
     {
-     "move": "E'",
-     "description": "Горизонтальный центр против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_37.png",
-     "source_offset": 1161667,
-     "source_move_offset": 195796,
-     "source_move_ref": 1152,
-     "description_in_apk": true
+     "move": "E'"
     },
     {
-     "move": "F",
-     "description": "Передняя по часовой (В Лондон)",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_38.png",
-     "source_offset": 2639963,
-     "source_move_offset": null,
-     "source_move_ref": 439,
-     "description_in_apk": true
+     "move": "F"
     },
     {
-     "move": "F'",
-     "description": "Передняя против часовой (Из Лондона)",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_39.png",
-     "source_offset": 1242625,
-     "source_move_offset": 2797971,
-     "source_move_ref": 28711,
-     "description_in_apk": true
+     "move": "F'"
     },
     {
-     "move": "2F",
-     "description": "Второй передний слой по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_40.png",
-     "source_offset": 655137,
-     "source_move_offset": 666005,
-     "source_move_ref": 6926,
-     "description_in_apk": true
+     "move": "2F"
     },
     {
-     "move": "2F'",
-     "description": "Второй передний слой против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_41.png",
-     "source_offset": 2061555,
-     "source_move_offset": 1952408,
-     "source_move_ref": 19866,
-     "description_in_apk": true
+     "move": "2F'"
     },
     {
-     "move": "Fw",
-     "description": "Два передних слоя по часовой (Жирно в Лондон)",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_42.png",
-     "source_offset": 491677,
-     "source_move_offset": 2589021,
-     "source_move_ref": 26276,
-     "description_in_apk": true
+     "move": "Fw"
     },
     {
-     "move": "Fw'",
-     "description": "Два передних слоя против часовой (Жирно из Лондона)",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_43.png",
-     "source_offset": 2718284,
-     "source_move_offset": 2712304,
-     "source_move_ref": 27425,
-     "description_in_apk": true
+     "move": "Fw'"
     },
     {
-     "move": "B",
-     "description": "Задняя по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_44.png",
-     "source_offset": 1090221,
-     "source_move_offset": null,
-     "source_move_ref": 251,
-     "description_in_apk": true
+     "move": "B"
     },
     {
-     "move": "B'",
-     "description": "Задняя против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_45.png",
-     "source_offset": 925575,
-     "source_move_offset": 1673121,
-     "source_move_ref": 17577,
-     "description_in_apk": true
+     "move": "B'"
     },
     {
-     "move": "2B",
-     "description": "Второй задний слой по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_46.png",
-     "source_offset": 1245786,
-     "source_move_offset": 715185,
-     "source_move_ref": 7630,
-     "description_in_apk": true
+     "move": "2B"
     },
     {
-     "move": "2B'",
-     "description": "Второй задний слой против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_47.png",
-     "source_offset": 2886916,
-     "source_move_offset": 2792110,
-     "source_move_ref": 28560,
-     "description_in_apk": true
+     "move": "2B'"
     },
     {
-     "move": "Bw",
-     "description": "Два задних слоя по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_48.png",
-     "source_offset": 1629599,
-     "source_move_offset": 1176461,
-     "source_move_ref": 12287,
-     "description_in_apk": true
+     "move": "Bw"
     },
     {
-     "move": "Bw'",
-     "description": "Два задних слоя против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_49.png",
-     "source_offset": 661607,
-     "source_move_offset": 2841744,
-     "source_move_ref": 29179,
-     "description_in_apk": true
+     "move": "Bw'"
     },
     {
-     "move": "S",
-     "description": "Середина по часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_50.png",
-     "source_offset": 553416,
-     "source_move_offset": null,
-     "source_move_ref": 379,
-     "description_in_apk": true
+     "move": "S"
     },
     {
-     "move": "S'",
-     "description": "Середина против часовой",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_51.png",
-     "source_offset": 1150568,
-     "source_move_offset": 582441,
-     "source_move_ref": 5432,
-     "description_in_apk": true
+     "move": "S'"
     },
     {
-     "move": "x",
-     "description": "По оси Х",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_52.png",
-     "source_offset": 1896816,
-     "source_move_offset": null,
-     "source_move_ref": 294,
-     "description_in_apk": true
+     "move": "x"
     },
     {
-     "move": "x'",
-     "description": "Против оси Х",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_53.png",
-     "source_offset": 1508560,
-     "source_move_offset": 2532418,
-     "source_move_ref": 25667,
-     "description_in_apk": true
+     "move": "x'"
     },
     {
-     "move": "y",
-     "description": "По оси Y",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_54.png",
-     "source_offset": 2438626,
-     "source_move_offset": null,
-     "source_move_ref": 780,
-     "description_in_apk": true
+     "move": "y"
     },
     {
-     "move": "y'",
-     "description": "Против оси Y",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_55.png",
-     "source_offset": 2372372,
-     "source_move_offset": 2455690,
-     "source_move_ref": 24589,
-     "description_in_apk": true
+     "move": "y'"
     },
     {
-     "move": "z",
-     "description": "По оси Z",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_56.png",
-     "source_offset": 1246912,
-     "source_move_offset": null,
-     "source_move_ref": 422,
-     "description_in_apk": true
+     "move": "z"
     },
     {
-     "move": "z'",
-     "description": "Против оси Z",
-     "icon": "assets/images/azbuka/basic_5x5/basic_5x5_57.png",
-     "source_offset": 2057850,
-     "source_move_offset": 1894698,
-     "source_move_ref": 19447,
-     "description_in_apk": true
+     "move": "z'"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687493,
-    "icons": 3688054,
-    "moves": 3688652
-   }
+   ]
   },
   {
    "id": "BASIC_CLOVER",
    "items": [
     {
-     "move": "R",
-     "description": "Правое ребро",
-     "icon": "assets/images/azbuka/basic_clover/basic_clover_1.png",
-     "source_offset": 2451528,
-     "source_move_offset": null,
-     "source_move_ref": 839,
-     "description_in_apk": true
+     "move": "R"
     },
     {
-     "move": "L",
-     "description": "Левое ребро",
-     "icon": "assets/images/azbuka/basic_clover/basic_clover_2.png",
-     "source_offset": 1892482,
-     "source_move_offset": null,
-     "source_move_ref": 713,
-     "description_in_apk": true
+     "move": "L"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687640,
-    "icons": 3688201,
-    "moves": 3688792
-   }
+   ]
   },
   {
    "id": "BASIC_CONTAINER",
    "items": [
     {
-     "move": "RU",
-     "description": "Правое верхнее по",
-     "icon": "assets/images/azbuka/basic_container/container_1_3.png",
-     "source_offset": 964342,
-     "source_move_offset": 1886861,
-     "source_move_ref": 19256,
-     "description_in_apk": true
+     "move": "RU"
     },
     {
-     "move": "RU'",
-     "description": "Правое верхнее против",
-     "icon": "assets/images/azbuka/basic_container/container_1_4.png",
-     "source_offset": 1438761,
-     "source_move_offset": 2000606,
-     "source_move_ref": 20305,
-     "description_in_apk": true
+     "move": "RU'"
     },
     {
-     "move": "LU'",
-     "description": "Левое верхнее против",
-     "icon": "assets/images/azbuka/basic_container/container_1_5.png",
-     "source_offset": 657290,
-     "source_move_offset": 1854294,
-     "source_move_ref": 18995,
-     "description_in_apk": true
+     "move": "LU'"
     },
     {
-     "move": "LU",
-     "description": "Левое верхнее по",
-     "icon": "assets/images/azbuka/basic_container/container_1_6.png",
-     "source_offset": 2546819,
-     "source_move_offset": 758709,
-     "source_move_ref": 7903,
-     "description_in_apk": true
+     "move": "LU"
     },
     {
-     "move": "RD",
-     "description": "Правое нижнее по",
-     "icon": "assets/images/azbuka/basic_container/container_1_7.png",
-     "source_offset": 2067488,
-     "source_move_offset": 843827,
-     "source_move_ref": 8565,
-     "description_in_apk": true
+     "move": "RD"
     },
     {
-     "move": "RD'",
-     "description": "Правое нижнее против",
-     "icon": "assets/images/azbuka/basic_container/container_1_8.png",
-     "source_offset": 2389845,
-     "source_move_offset": 2718393,
-     "source_move_ref": 27579,
-     "description_in_apk": true
+     "move": "RD'"
     },
     {
-     "move": "LD'",
-     "description": "Левое нижнее против",
-     "icon": "assets/images/azbuka/basic_container/container_1_9.png",
-     "source_offset": 2459320,
-     "source_move_offset": 1818292,
-     "source_move_ref": 18612,
-     "description_in_apk": true
+     "move": "LD'"
     },
     {
-     "move": "LD",
-     "description": "Левое нижнее по",
-     "icon": "assets/images/azbuka/basic_container/container_1_10.png",
-     "source_offset": 1457381,
-     "source_move_offset": 398055,
-     "source_move_ref": 3091,
-     "description_in_apk": true
+     "move": "LD"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687650,
-    "icons": 3688210,
-    "moves": 3688800
-   }
+   ]
   },
   {
    "id": "BASIC_IVY",
    "items": [
     {
-     "move": "R",
-     "description": "Право по часовой (от себя)",
-     "icon": "assets/images/azbuka/basic_ivy/basic_ivy_1.png",
-     "source_offset": 2396539,
-     "source_move_offset": null,
-     "source_move_ref": 839,
-     "description_in_apk": true
+     "move": "R"
     },
     {
-     "move": "R'",
-     "description": "Право против часовой (на себя)",
-     "icon": "assets/images/azbuka/basic_ivy/basic_ivy_2.png",
-     "source_offset": 1318254,
-     "source_move_offset": 204878,
-     "source_move_ref": 1269,
-     "description_in_apk": true
+     "move": "R'"
     },
     {
-     "move": "L",
-     "description": "Лево по часовой (на себя)",
-     "icon": "assets/images/azbuka/basic_ivy/basic_ivy_3.png",
-     "source_offset": 1944462,
-     "source_move_offset": null,
-     "source_move_ref": 713,
-     "description_in_apk": true
+     "move": "L"
     },
     {
-     "move": "L'",
-     "description": "Лево против часовой (от себя)",
-     "icon": "assets/images/azbuka/basic_ivy/basic_ivy_4.png",
-     "source_offset": 1217772,
-     "source_move_offset": 438833,
-     "source_move_ref": 3897,
-     "description_in_apk": true
+     "move": "L'"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687780,
-    "icons": 3688233,
-    "moves": 3688917
-   }
+   ]
   },
   {
    "id": "BASIC_PYRAMINX",
    "items": [
     {
-     "move": "R",
-     "description": "Правая по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_1.png",
-     "source_offset": 2063111,
-     "source_move_offset": null,
-     "source_move_ref": 839,
-     "description_in_apk": true
+     "move": "R"
     },
     {
-     "move": "R'",
-     "description": "Правая против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_2.png",
-     "source_offset": 853963,
-     "source_move_offset": 204878,
-     "source_move_ref": 1269,
-     "description_in_apk": true
+     "move": "R'"
     },
     {
-     "move": "L",
-     "description": "Левая по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_3.png",
-     "source_offset": 2494881,
-     "source_move_offset": null,
-     "source_move_ref": 713,
-     "description_in_apk": true
+     "move": "L"
     },
     {
-     "move": "L'",
-     "description": "Левая против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_4.png",
-     "source_offset": 1539400,
-     "source_move_offset": 438833,
-     "source_move_ref": 3897,
-     "description_in_apk": true
+     "move": "L'"
     },
     {
-     "move": "U",
-     "description": "Крыша по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_5.png",
-     "source_offset": 1167939,
-     "source_move_offset": null,
-     "source_move_ref": 848,
-     "description_in_apk": true
+     "move": "U"
     },
     {
-     "move": "U'",
-     "description": "Крыша против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_6.png",
-     "source_offset": 1337496,
-     "source_move_offset": 702595,
-     "source_move_ref": 7514,
-     "description_in_apk": true
+     "move": "U'"
     },
     {
-     "move": "B",
-     "description": "Задняя по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_7.png",
-     "source_offset": 1090221,
-     "source_move_offset": null,
-     "source_move_ref": 251,
-     "description_in_apk": true
+     "move": "B"
     },
     {
-     "move": "B'",
-     "description": "Задняя против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_8.png",
-     "source_offset": 925575,
-     "source_move_offset": 1673121,
-     "source_move_ref": 17577,
-     "description_in_apk": true
+     "move": "B'"
     },
     {
-     "move": "r",
-     "description": "Правый угол по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_9.png",
-     "source_offset": 1913543,
-     "source_move_offset": null,
-     "source_move_ref": 489,
-     "description_in_apk": true
+     "move": "r"
     },
     {
-     "move": "r'",
-     "description": "Правый угол против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_10.png",
-     "source_offset": 2061791,
-     "source_move_offset": 384031,
-     "source_move_ref": 2945,
-     "description_in_apk": true
+     "move": "r'"
     },
     {
-     "move": "l",
-     "description": "Левый угол по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_11.png",
-     "source_offset": 2057426,
-     "source_move_offset": null,
-     "source_move_ref": 281,
-     "description_in_apk": true
+     "move": "l"
     },
     {
-     "move": "l'",
-     "description": "Левый угол против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_12.png",
-     "source_offset": 2808561,
-     "source_move_offset": 1717090,
-     "source_move_ref": 17870,
-     "description_in_apk": true
+     "move": "l'"
     },
     {
-     "move": "u",
-     "description": "Верхний угол по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_13.png",
-     "source_offset": 2753149,
-     "source_move_offset": null,
-     "source_move_ref": 257,
-     "description_in_apk": true
+     "move": "u"
     },
     {
-     "move": "u'",
-     "description": "Верхний угол против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_14.png",
-     "source_offset": 379215,
-     "source_move_offset": 1012107,
-     "source_move_ref": 10457,
-     "description_in_apk": true
+     "move": "u'"
     },
     {
-     "move": "b",
-     "description": "Задний угол по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_15.png",
-     "source_offset": 390830,
-     "source_move_offset": null,
-     "source_move_ref": 720,
-     "description_in_apk": true
+     "move": "b"
     },
     {
-     "move": "b'",
-     "description": "Задний угол против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx/basic_pyraminx_16.png",
-     "source_offset": 2347007,
-     "source_move_offset": 2511414,
-     "source_move_ref": 25447,
-     "description_in_apk": true
+     "move": "b'"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687674,
-    "icons": 3688247,
-    "moves": 3688825
-   }
+   ]
   },
   {
    "id": "BASIC_PYRAMINX_4X4",
    "items": [
     {
-     "move": "R",
-     "description": "Правая по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_1.png",
-     "source_offset": 2063111,
-     "source_move_offset": null,
-     "source_move_ref": 839,
-     "description_in_apk": true
+     "move": "R"
     },
     {
-     "move": "R'",
-     "description": "Правая против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_2.png",
-     "source_offset": 853963,
-     "source_move_offset": 204878,
-     "source_move_ref": 1269,
-     "description_in_apk": true
+     "move": "R'"
     },
     {
-     "move": "Rw",
-     "description": "Правая по часовой жирно",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_3.png",
-     "source_offset": 2057172,
-     "source_move_offset": 438428,
-     "source_move_ref": 3874,
-     "description_in_apk": true
+     "move": "Rw"
     },
     {
-     "move": "Rw'",
-     "description": "Правая против часовой жирно",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_4.png",
-     "source_offset": 2797306,
-     "source_move_offset": 251223,
-     "source_move_ref": 1780,
-     "description_in_apk": true
+     "move": "Rw'"
     },
     {
-     "move": "L",
-     "description": "Левая по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_5.png",
-     "source_offset": 2494881,
-     "source_move_offset": null,
-     "source_move_ref": 713,
-     "description_in_apk": true
+     "move": "L"
     },
     {
-     "move": "L'",
-     "description": "Левая против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_6.png",
-     "source_offset": 1539400,
-     "source_move_offset": 438833,
-     "source_move_ref": 3897,
-     "description_in_apk": true
+     "move": "L'"
     },
     {
-     "move": "Lw",
-     "description": "Левая по часовой жирно",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_7.png",
-     "source_offset": 1623404,
-     "source_move_offset": 2414682,
-     "source_move_ref": 24284,
-     "description_in_apk": true
+     "move": "Lw"
     },
     {
-     "move": "Lw'",
-     "description": "Левая против часовой жирно",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_8.png",
-     "source_offset": 1585316,
-     "source_move_offset": 398191,
-     "source_move_ref": 3102,
-     "description_in_apk": true
+     "move": "Lw'"
     },
     {
-     "move": "U",
-     "description": "Крыша по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_9.png",
-     "source_offset": 1167939,
-     "source_move_offset": null,
-     "source_move_ref": 848,
-     "description_in_apk": true
+     "move": "U"
     },
     {
-     "move": "U'",
-     "description": "Крыша против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_10.png",
-     "source_offset": 1337496,
-     "source_move_offset": 702595,
-     "source_move_ref": 7514,
-     "description_in_apk": true
+     "move": "U'"
     },
     {
-     "move": "Uw",
-     "description": "Крыша по часовой жирно",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_11.png",
-     "source_offset": 2373095,
-     "source_move_offset": 971829,
-     "source_move_ref": 10125,
-     "description_in_apk": true
+     "move": "Uw"
     },
     {
-     "move": "Uw'",
-     "description": "Крыша против часовой жирно",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_12.png",
-     "source_offset": 1500232,
-     "source_move_offset": 2288014,
-     "source_move_ref": 23222,
-     "description_in_apk": true
+     "move": "Uw'"
     },
     {
-     "move": "r",
-     "description": "Правый угол по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_13.png",
-     "source_offset": 1913543,
-     "source_move_offset": null,
-     "source_move_ref": 489,
-     "description_in_apk": true
+     "move": "r"
     },
     {
-     "move": "r'",
-     "description": "Правый угол против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_14.png",
-     "source_offset": 2061791,
-     "source_move_offset": 384031,
-     "source_move_ref": 2945,
-     "description_in_apk": true
+     "move": "r'"
     },
     {
-     "move": "l",
-     "description": "Левый угол по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_15.png",
-     "source_offset": 2057426,
-     "source_move_offset": null,
-     "source_move_ref": 281,
-     "description_in_apk": true
+     "move": "l"
     },
     {
-     "move": "l'",
-     "description": "Левый угол против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_16.png",
-     "source_offset": 2808561,
-     "source_move_offset": 1717090,
-     "source_move_ref": 17870,
-     "description_in_apk": true
+     "move": "l'"
     },
     {
-     "move": "u",
-     "description": "Верхний угол по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_17.png",
-     "source_offset": 2753149,
-     "source_move_offset": null,
-     "source_move_ref": 257,
-     "description_in_apk": true
+     "move": "u"
     },
     {
-     "move": "u'",
-     "description": "Верхний угол против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_18.png",
-     "source_offset": 379215,
-     "source_move_offset": 1012107,
-     "source_move_ref": 10457,
-     "description_in_apk": true
+     "move": "u'"
     },
     {
-     "move": "z",
-     "description": "Задний угол по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_19.png",
-     "source_offset": 390830,
-     "source_move_offset": null,
-     "source_move_ref": 422,
-     "description_in_apk": true
+     "move": "z"
     },
     {
-     "move": "z'",
-     "description": "Задний угол против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_20.png",
-     "source_offset": 2347007,
-     "source_move_offset": 1894698,
-     "source_move_ref": 19447,
-     "description_in_apk": true
+     "move": "z'"
     },
     {
-     "move": "y",
-     "description": "Задний угол по часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_21.png",
-     "source_offset": 390830,
-     "source_move_offset": null,
-     "source_move_ref": 780,
-     "description_in_apk": true
+     "move": "y"
     },
     {
-     "move": "y'",
-     "description": "Задний угол против часовой",
-     "icon": "assets/images/azbuka/basic_pyraminx_4x4/basic_pyraminx_4x4_22.png",
-     "source_offset": 2347007,
-     "source_move_offset": 2455690,
-     "source_move_ref": 24589,
-     "description_in_apk": true
+     "move": "y'"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687718,
-    "icons": 3688289,
-    "moves": 3688864
-   }
+   ]
   },
   {
    "id": "BASIC_REDI",
    "items": [
     {
-     "move": "R",
-     "description": "Право по часовой (от себя)",
-     "icon": "assets/images/azbuka/basic_redi/basic_redi_1.png",
-     "source_offset": 2396539,
-     "source_move_offset": null,
-     "source_move_ref": 839,
-     "description_in_apk": true
+     "move": "R"
     },
     {
-     "move": "R'",
-     "description": "Право против часовой (на себя)",
-     "icon": "assets/images/azbuka/basic_redi/basic_redi_2.png",
-     "source_offset": 1318254,
-     "source_move_offset": 204878,
-     "source_move_ref": 1269,
-     "description_in_apk": true
+     "move": "R'"
     },
     {
-     "move": "L",
-     "description": "Лево по часовой (на себя)",
-     "icon": "assets/images/azbuka/basic_redi/basic_redi_3.png",
-     "source_offset": 1944462,
-     "source_move_offset": null,
-     "source_move_ref": 713,
-     "description_in_apk": true
+     "move": "L"
     },
     {
-     "move": "L'",
-     "description": "Лево против часовой (от себя)",
-     "icon": "assets/images/azbuka/basic_redi/basic_redi_4.png",
-     "source_offset": 1217772,
-     "source_move_offset": 438833,
-     "source_move_ref": 3897,
-     "description_in_apk": true
+     "move": "L'"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687780,
-    "icons": 3688346,
-    "moves": 3688917
-   }
+   ]
   },
   {
    "id": "BASIC_SKEWB",
    "items": [
     {
-     "move": "R",
-     "description": "Правая по часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_1.png",
-     "source_offset": 2063111,
-     "source_move_offset": null,
-     "source_move_ref": 839,
-     "description_in_apk": true
+     "move": "R"
     },
     {
-     "move": "R'",
-     "description": "Правая против часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_2.png",
-     "source_offset": 853963,
-     "source_move_offset": 204878,
-     "source_move_ref": 1269,
-     "description_in_apk": true
+     "move": "R'"
     },
     {
-     "move": "L",
-     "description": "Левая по часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_3.png",
-     "source_offset": 2494881,
-     "source_move_offset": null,
-     "source_move_ref": 713,
-     "description_in_apk": true
+     "move": "L"
     },
     {
-     "move": "L'",
-     "description": "Левая против часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_4.png",
-     "source_offset": 1539400,
-     "source_move_offset": 438833,
-     "source_move_ref": 3897,
-     "description_in_apk": true
+     "move": "L'"
     },
     {
-     "move": "U",
-     "description": "Верх по часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_5.png",
-     "source_offset": 2788647,
-     "source_move_offset": null,
-     "source_move_ref": 848,
-     "description_in_apk": true
+     "move": "U"
     },
     {
-     "move": "U'",
-     "description": "Верх против часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_6.png",
-     "source_offset": 2718088,
-     "source_move_offset": 702595,
-     "source_move_ref": 7514,
-     "description_in_apk": true
+     "move": "U'"
     },
     {
-     "move": "B",
-     "description": "Задняя по часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_7.png",
-     "source_offset": 1090221,
-     "source_move_offset": null,
-     "source_move_ref": 251,
-     "description_in_apk": true
+     "move": "B"
     },
     {
-     "move": "B'",
-     "description": "Задняя против часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_8.png",
-     "source_offset": 925575,
-     "source_move_offset": 1673121,
-     "source_move_ref": 17577,
-     "description_in_apk": true
+     "move": "B'"
     },
     {
-     "move": "F",
-     "description": "Передняя по часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_9.png",
-     "source_offset": 1964174,
-     "source_move_offset": null,
-     "source_move_ref": 439,
-     "description_in_apk": true
+     "move": "F"
     },
     {
-     "move": "F'",
-     "description": "Передняя против часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_10.png",
-     "source_offset": 2204606,
-     "source_move_offset": 2797971,
-     "source_move_ref": 28711,
-     "description_in_apk": true
+     "move": "F'"
     },
     {
-     "move": "D",
-     "description": "Нижняя по часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_11.png",
-     "source_offset": 2142759,
-     "source_move_offset": null,
-     "source_move_ref": 370,
-     "description_in_apk": true
+     "move": "D"
     },
     {
-     "move": "D'",
-     "description": "Нижняя против часовой",
-     "icon": "assets/images/azbuka/basic_skewb/basic_skewb_12.png",
-     "source_offset": 302250,
-     "source_move_offset": 2496026,
-     "source_move_ref": 25155,
-     "description_in_apk": true
+     "move": "D'"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687794,
-    "icons": 3688359,
-    "moves": 3688929
-   }
+   ]
   },
   {
    "id": "BASIC_SQUARE",
    "items": [
     {
-     "move": "/",
-     "description": "Слайс",
-     "icon": "assets/images/azbuka/basic_square/basic_square_1.png",
-     "source_offset": 1611013,
-     "source_move_offset": null,
-     "source_move_ref": 380,
-     "description_in_apk": true
+     "move": "/"
     },
     {
-     "move": "(1,0)",
-     "description": "Верх на один по часовой",
-     "icon": "assets/images/azbuka/basic_square/basic_square_2.png",
-     "source_offset": 1777042,
-     "source_move_offset": 466300,
-     "source_move_ref": 4211,
-     "description_in_apk": true
+     "move": "(1,0)"
     },
     {
-     "move": "(-2,0)",
-     "description": "Верх на два против часовой",
-     "icon": "assets/images/azbuka/basic_square/basic_square_3.png",
-     "source_offset": 1965152,
-     "source_move_offset": 2638843,
-     "source_move_ref": 26744,
-     "description_in_apk": true
+     "move": "(-2,0)"
     },
     {
-     "move": "(0,2)",
-     "description": "Низ на два по часовой",
-     "icon": "assets/images/azbuka/basic_square/basic_square_4.png",
-     "source_offset": 2415862,
-     "source_move_offset": 1002853,
-     "source_move_ref": 10347,
-     "description_in_apk": true
+     "move": "(0,2)"
     },
     {
-     "move": "(0,-1)",
-     "description": "Низ на один против часовой",
-     "icon": "assets/images/azbuka/basic_square/basic_square_5.png",
-     "source_offset": 435026,
-     "source_move_offset": 1176726,
-     "source_move_ref": 12298,
-     "description_in_apk": true
+     "move": "(0,-1)"
     },
     {
-     "move": "(3,3)",
-     "description": "Верх и низ на 3 по часовой",
-     "icon": "assets/images/azbuka/basic_square/basic_square_6.png",
-     "source_offset": 1615981,
-     "source_move_offset": 1091842,
-     "source_move_ref": 11409,
-     "description_in_apk": true
+     "move": "(3,3)"
     }
-   ],
-   "source_arrays": {
-    "labels": 3687829,
-    "icons": 3688393,
-    "moves": 3688960
-   }
+   ]
   }
  ]
 }

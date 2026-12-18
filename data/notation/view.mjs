@@ -16,9 +16,9 @@ const expand='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0
 export function mount(host,{group,title,esc,icon,copyText,image}) {
   const events=new AbortController(),on=(target,event,fn,opts={})=>target.addEventListener(event,fn,{...opts,signal:events.signal});
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const items=group.items.map(({move,description})=>{
+  const items=group.items.map(({move})=>{
     const scene=sceneFor(group.id,move);
-    return {scene,move,description:scene.description||description,copy:scene.token||move};
+    return {scene,move,description:scene.description,copy:scene.token||move};
   });
   const grid=host.querySelector('.notation-grid');
   grid.innerHTML=items.map(({move,description,copy},i)=>`
