@@ -187,6 +187,7 @@ public final class MainActivity extends Activity {
                 if (isTrustedPage()) {
                     dispatchSystemTheme();
                     dispatchNativeInfo();
+                    updater.onAppReady();
                 }
             }
         });

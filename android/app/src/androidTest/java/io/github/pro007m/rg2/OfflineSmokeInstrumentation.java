@@ -124,6 +124,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             require(blocked.get(), "WebView must not make network requests");
             record("native-offline-permissions", new JSONObject()
                 .put("internetPermission", internet).put("requestInstallPackages", installer)
+                .put("updateCacheCleanup", UpdaterSmoke.verifyCleanup(getTargetContext().getCacheDir()))
                 .put("cameraPermission", camera)
                 .put("webViewNetworkBlocked", blocked.get()));
             waitFor("app exposed", "Boolean(window.RG2App)", 10000);

@@ -58,6 +58,14 @@ final class AndroidUpdater {
         enabled = BuildConfig.GITHUB_UPDATES && hasCanonicalSigner();
     }
 
+    private boolean cleanupStarted;
+
+    void onAppReady() {
+        if (cleanupStarted || closed || !enabled) return;
+        cleanupStarted = true;
+        worker.execute(() -> UpdateCleanup.prune(activity.getCacheDir(), BuildConfig.VERSION_NAME, System.currentTimeMillis()));
+    }
+
     boolean isEnabled() { return enabled; }
 
     void announce() {
@@ -298,10 +306,8 @@ final class AndroidUpdater {
             verifyArchive(temporary, candidate);
             operation.ensureActive();
             if (!temporary.renameTo(ready)) throw new IOException("Не удалось сохранить проверенный APK.");
-            File[] old = verified.listFiles();
-            if (old != null) for (File file : old) {
-                if (!file.equals(ready) && file.getName().matches("TwistForge-Mobile-[0-9.]+\\.apk")) file.delete();
-            }
+            // A newer package can be awaiting Android's installation confirmation.
+            UpdateCleanup.prune(activity.getCacheDir(), BuildConfig.VERSION_NAME, System.currentTimeMillis());
             return ready;
         } finally { if (temporary.exists()) temporary.delete(); }
     }

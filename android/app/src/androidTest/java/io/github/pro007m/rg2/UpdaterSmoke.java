@@ -3,6 +3,7 @@ package io.github.pro007m.rg2;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 
@@ -11,6 +12,30 @@ final class UpdaterSmoke {
     private static final String APK = "TwistForge-Mobile-1.10.0.apk";
     private static final String URL = "https://github.com/pro-007-m/twistforge-mobile/releases/download/v1.10.0/" + APK;
     private static final String DIGEST = "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+
+    static boolean verifyCleanup(File cache) throws Exception {
+        File fixture = new File(cache, "cleanup-qa-" + java.util.UUID.randomUUID());
+        File verified = new File(fixture, "verified-update"), staging = new File(fixture, "update-staging");
+        require(verified.mkdirs() && staging.mkdir(), "Cannot create cleanup fixture");
+        File old = new File(verified, "TwistForge-Mobile-1.9.9.apk");
+        File current = new File(verified, "TwistForge-Mobile-1.10.0.apk");
+        File pending = new File(verified, "TwistForge-Mobile-1.10.1.apk");
+        File other = new File(verified, "my.apk"), bad = new File(verified,"TwistForge-Mobile-1..1.apk");
+        File partial = new File(staging, "download-123.apk"), active = new File(staging,"download-124.apk");
+        File[] files = {old, current, pending, other, bad, partial, active};
+        try {
+            for (File file : files) require(file.createNewFile(), "Cannot create cleanup sample");
+            long now = System.currentTimeMillis();
+            require(partial.setLastModified(now - 172800000L), "Stale file timestamp");
+            UpdateCleanup.prune(fixture, "1.10.0", now);
+            require(!old.exists() && !current.exists() && !partial.exists(), "Stale update not removed");
+            require(pending.exists() && other.exists() && bad.exists() && active.exists(), "Unrelated or pending data removed");
+            return true;
+        } finally {
+            for (File file : files) file.delete();
+            verified.delete(); staging.delete(); fixture.delete();
+        }
+    }
 
     static JSONObject verifyPolicy() throws Exception {
         JSONObject asset = new JSONObject().put("name", APK).put("browser_download_url", URL)
