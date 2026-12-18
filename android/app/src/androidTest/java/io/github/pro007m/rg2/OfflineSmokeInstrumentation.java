@@ -489,6 +489,32 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
         """;
 
     private JSONObject verifyPocketMenu() throws Exception {
+        JSONObject notation=runJs(POCKET_NAV+"""
+            if(visible(q('#sidebar-toggle'))&&!q('#sidebar.expanded'))click(q('#sidebar-toggle'));
+            const nav=all('#utility-nav [data-route]').find(el=>JSON.parse(el.dataset.route).type==='notation');
+            await wait(()=>visible(nav),'alphabet entry');click(nav);
+            await wait(()=>all('.nt-open').length===36&&!q('#sidebar.expanded'),'alphabet grid');
+            const tile=q('.nt-open');
+            await wait(()=>tile.querySelector('canvas').width>1,'first painted model');
+            layout('notation');click(tile);
+            await wait(()=>q('.nt-dialog[open] canvas')?.width>1,'fullscreen model');
+            const slider=q('.nt-progress');
+            slider.value='475';slider.dispatchEvent(new Event('input'));
+            check(q('#nt-title').textContent==='R'&&slider.value==='475','position');
+            const rect=q('.nt-dialog').getBoundingClientRect();
+            check(rect.width>=innerWidth-2&&rect.height>=innerHeight-2,'fullscreen dimensions');
+            check(q('.nt-dialog').scrollWidth<=rect.width+2,'horizontal scroll');
+            return {move:q('#nt-title').textContent,groups:q('#notation-group').options.length,width:rect.width};
+            """,15000);
+        screenshot("26-notation-model");
+        runJs(POCKET_NAV+"""
+            click(q('.nt-next'));check(q('#nt-title').textContent==="R'","next");
+            click(q('.nt-reset'));check(q('.nt-progress').value==='0','reset');
+            check(RG2Mobile.back(),'back');
+            await wait(()=>!q('.nt-dialog')&&visible(q('.nt-open')),'return to tiles');
+            return {closed:true};
+            """,12000);
+        screenshot("26-notation-grid");
         JSONObject details=runJs(POCKET_NAV+"""
             const entry=RG2App.state.route.id;
             await category('MAIN_2X2');
@@ -500,6 +526,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             """,15000);
         Thread.sleep(700); // Let the emulator composite the course artwork before capturing it.
         screenshot("27-pocket-menu");
+        details.put("notation",notation);
         details.put("illustrations",runJs(POCKET_NAV+"""
             const checkCards=async (id,count)=>{
               await open(id);

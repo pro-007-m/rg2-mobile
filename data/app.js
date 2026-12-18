@@ -8,7 +8,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.10.0';
+  const APP_VERSION='1.11.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -581,10 +581,20 @@
     if(!groups.length){setBreadcrumbs([{title:'Азбука вращений'}]);$('#content').innerHTML=emptyState('Азбука вращений','Справочник вращений сейчас недоступен.');return;}
     const group=groups.find(entry=>entry.id===route.id) || groups[0];
     setBreadcrumbs([{title:'Азбука вращений',route:{type:'notation'}},{title:notationName(group)}]);
-    $('#content').innerHTML=`<div class="notation-layout"><div class="page-heading"><div class="eyebrow">Язык вращений</div><h1 class="page-title">Азбука вращений</h1><p>Обозначения ходов и оригинальные схемы для вашей головоломки.</p></div><div class="notation-toolbar"><label for="notation-group"><span>Головоломка</span><select id="notation-group">${groups.map(entry=>`<option value="${esc(entry.id)}" ${entry.id===group.id?'selected':''}>${esc(notationName(entry))}</option>`).join('')}</select></label><span class="notation-count">${group.items.length} / ВРАЩЕНИЯ</span></div><div class="notation-grid">${group.items.map((entry,index)=>{
-      const move=String(entry.move || '').startsWith('@string/')?'':entry.move || '';
-      return `<figure class="notation-card"><div class="notation-diagram"><img src="${esc(asset(entry.icon))}" alt="${esc([move,entry.description].filter(Boolean).join(' · '))}" data-zoom tabindex="0"></div><figcaption><div class="notation-move"><span class="notation-number">${String(index+1).padStart(2,'0')}</span><code>${esc(move)}</code>${move?`<button class="icon-button" data-copy-algorithm="${esc(move)}" data-copy-label="Обозначение скопировано" title="Копировать обозначение" aria-label="Копировать обозначение ${esc(move)}">${icon('copy')}</button>`:''}</div><p>${esc(entry.description || '')}</p></figcaption></figure>`;
-    }).join('')}</div><div class="notation-note">Нажмите на схему, чтобы рассмотреть её крупнее.</div></div>`;
+    const hint=matchMedia('(pointer:coarse)').matches?'Коснитесь плитки, чтобы посмотреть ход и повернуть модель.':'Наведите курсор на плитку для показа хода. Нажмите, чтобы открыть модель на весь экран.';
+    $('#content').innerHTML=`<div class="notation-layout"><div class="page-heading"><div class="eyebrow">Язык вращений</div><h1 class="page-title">Азбука вращений</h1><p>${hint}</p></div>
+      <div class="notation-toolbar"><label for="notation-group"><span>Головоломка</span><select id="notation-group">${groups.map(entry=>`<option value="${esc(entry.id)}" ${entry.id===group.id?'selected':''}>${esc(notationName(entry))}</option>`).join('')}</select></label>
+      <span class="notation-count">ХОДОВ · ${group.items.length}</span></div><div class="notation-grid">Загрузка моделей…</div></div>`;
+    const host=$('.notation-layout');
+    let dispose;
+    toolDisposer=()=>dispose?.();
+    import('./notation/view.mjs').then(({mount})=>{
+      if(host.isConnected)dispose=mount(host,{group,title:notationName(group),esc,icon,copyText,image:modelImageSettings});
+    }).catch(error=>{
+      if(!host.isConnected)return;
+      console.error(error);
+      host.querySelector('.notation-grid').textContent='Не удалось загрузить модели. Откройте азбуку ещё раз.';
+    });
   }
   function renderTool() {
     const tool=toolDefinitions.find(t=>t.id===route.id);if(!tool){renderMissing();return;}
@@ -644,9 +654,9 @@
     document.querySelectorAll('#content img').forEach(image=>image.addEventListener('error',()=>{image.dataset.loadError='true';image.alt='Не удалось открыть схему';},{once:true}));
   }
   async function copyText(value,label='Алгоритм скопирован') {
-    try {await navigator.clipboard.writeText(value);toast(label);}
+    try {await navigator.clipboard.writeText(value);toast(label);return true;}
     catch {
-      const input=document.createElement('textarea');input.value=value;input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();const success=document.execCommand('copy');input.remove();toast(success?label:'Не удалось скопировать. Выделите текст и нажмите Ctrl+C.');
+      const input=document.createElement('textarea');input.value=value;input.style.position='fixed';input.style.opacity='0';(document.querySelector('dialog[open]')||document.body).appendChild(input);input.select();const success=document.execCommand('copy');input.remove();toast(success?label:'Не удалось скопировать. Выделите текст и нажмите Ctrl+C.');return success;
     }
   }
   function handleRG2Link(value) {
