@@ -151,6 +151,17 @@
       });
       phases.set(phaseId,normalized);
     });
+    const root=phases.get('BIG_MAIN');
+    if(root){
+      for(const [id,title] of [['BIG_MAIN-2','Кубик 5×5'],['BIG_MAIN-3','Кубы от 6×6']])items.get(id).title=title;
+      root.items=root.items.filter(it=>!['BIG_MAIN-1','BIG_MAIN-4'].includes(it.id));
+      for(const id of ['BIG_MAIN-1','BIG_MAIN-4']){
+        const it=items.get(id);
+        it.phaseId='BEGIN_4X4';
+        parents.set(it.target_phase,{phaseId:'BEGIN_4X4',itemId:id,title:it.title});
+      }
+      phases.get('BEGIN_5X5').title='Кубик 5×5';
+    }
     // Breadth-first traversal gives a stable original path, including phases reached in more than one place.
     const queue=[]; const seen=new Set();
     categories.forEach(category => {if(category.target_phase && !isFavorites(category.target_phase)){const id=String(category.target_phase);parents.set(id,{category});queue.push(id);}});
@@ -159,7 +170,7 @@
       const item={...entry,id:String(entry.id ?? `extra-${index}`),index:entry.index ?? index,kind:entry.kind || 'article',phaseId:entry.phaseId || '__EXTRAS__',title:entry.title || `Материал ${index+1}`};
       extraItems.push(item);if(!items.has(item.id))items.set(item.id,item);
     });
-    searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)).map(item=>({item,title:norm(item.title),text:plain(item.summary||item.html),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О программе и авторах'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
+    searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)&&item.id!=='BIG_CUBES-1').map(item=>({item,title:norm(item.title),text:plain(item.summary||item.html),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О программе и авторах'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
     searchIndex.forEach(entry=>{entry.normalizedText=norm(entry.text);});
   }
   function phaseTrail(phaseId) {
@@ -180,6 +191,7 @@
   function normalizeRoute(value) {
     const result=typeof value==='string'?{type:'phase',id:value}:{...value};
     if(result.type==='article')result.type='item';
+    if(result.type==='item'&&result.id==='BIG_CUBES-1')result.id='BEGIN_5X5-8';
     const retired=result.type==='phase'?phases.get(result.id):result.type==='item'?items.get(result.id):null;
     if(retired?.redirect && phases.has(retired.redirect))return {type:'phase',id:retired.redirect};
     if(result.type==='item' && result.id==='G2F-0' && window.TwistForgeCourse)return {type:'phase',id:'G2F'};
@@ -227,6 +239,7 @@
     if(item.redirect && phases.has(item.redirect))navigate({type:'phase',id:item.redirect});
     else if(item.kind==='submenu' && item.target_phase)navigate({type:'phase',id:item.target_phase});
     else if(item.kind==='tool')navigate({type:'tool',id:normalizeTool(item.tool || item.target_phase || item.id)});
+    else if(item.phaseId==='BIG_CUBES')navigate({type:'item',id:item.id,size:bigSize(route?.size)});
     else navigate({type:'item',id:item.id});
   }
   function toast(message) {clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').classList.add('visible');toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),2600);}
@@ -275,7 +288,9 @@
   }
   function card(item,index,{intro=false,description}={}) {
     const saved=favorites.has(item.id);
-    return `<article class="menu-card ${intro?'intro-card':''}"><button class="menu-open" data-open-item="${esc(item.id)}"><span class="menu-image">${item.lesson?lessonsUI.diagram(item.lesson.pattern):illustration(item)}</span><span class="menu-copy"><span class="menu-index">${item.lesson?'3×3':String(index+1).padStart(2,'0')}</span><h3 class="menu-title">${esc(item.title)}</h3>${description?`<p class="menu-description">${esc(description)}</p>`:''}</span>${icon('arrow','menu-arrow')}</button><button class="card-favorite" data-favorite="${esc(item.id)}" aria-label="${saved?'Убрать из избранного':'В избранное'}: ${esc(item.title)}" aria-pressed="${saved}" title="${saved?'Убрать из избранного':'В избранное'}">${icon('star')}</button></article>`;
+    const order=item.phaseId==='BIG_CUBES'&&route.id==='BIG_CUBES'?bigSize(route.size):0;
+    const figure=order>7?`<strong>${order}×${order}</strong>`:order?illustration('SIZE_'+order):illustration(item);
+    return `<article class="menu-card ${intro?'intro-card':''}"><button class="menu-open" data-open-item="${esc(item.id)}"><span class="menu-image">${item.lesson?lessonsUI.diagram(item.lesson.pattern):figure}</span><span class="menu-copy"><span class="menu-index">${item.lesson?'3×3':String(index+1).padStart(2,'0')}</span><h3 class="menu-title">${esc(item.title)}</h3>${description?`<p class="menu-description">${esc(description)}</p>`:''}</span>${icon('arrow','menu-arrow')}</button><button class="card-favorite" data-favorite="${esc(item.id)}" aria-label="${saved?'Убрать из избранного':'В избранное'}: ${esc(item.title)}" aria-pressed="${saved}" title="${saved?'Убрать из избранного':'В избранное'}">${icon('star')}</button></article>`;
   }
   function collectionFooter() {return `<div class="collection-footer"><span class="footer-text">${icon('book')} TwistForge · Библиотека алгоритмов</span><span class="footer-mark">learn. solve. repeat.</span></div>`;}
   function phaseName(phase) {return phases.get(phase.id)?.title || phaseTrail(phase.id).slice(-1)[0]?.title || phase.id;}
@@ -312,9 +327,57 @@
         return module.mountCourse(host,{signal,azbuka:trainerData?.azbuka,icon,esc,toast,copy:copyText,openItem,navigate,favorites,id:item?.index});
     }).catch(error=>{if(!signal.aborted)host.textContent='Не удалось открыть курс. '+error.message;});
   }
+  // Preserve catalog IDs for old links and favourites. Size context travels with a shared lesson.
+  function bigSize(value) {
+    const n=Number(value);
+    return Number.isInteger(n)&&n>=6&&n<=50?n:6;
+  }
+  function bigLessons(){
+    return phases.get('BIG_CUBES').items.filter(i=>i.id!=='BIG_CUBES-1');
+  }
+  function bigTrail(n) {
+    return [...phaseTrail('BIG_MAIN'),{title:`Кубик ${n}×${n}`,route:{type:'phase',id:'BIG_CUBES',size:n}}];
+  }
+  function bigFamily(n) {
+    return n%2 ? 'Все нечётные' : 'Все чётные';
+  }
+  function renderBigMenu(){
+    const choices=[
+      [4,'BEGIN_4X4','Первая сборка, Яу, Hoya, паритеты и сборка вслепую.','BIG_MAIN-0'],
+      [5,'BEGIN_5X5','Центры, винги, сложные ситуации и ускорения.','BIG_MAIN-2'],
+      [6,'SIZE_6','6×6, 8×8, 10×10 и далее','BIG_MAIN-3'],
+      [7,'SIZE_7','7×7, 9×9, 11×11 и далее']
+    ];
+    $('#content').innerHTML=`<section class="big-sizes"><div class="eyebrow">Обучалки</div><h1>Большие кубы</h1>
+      <p>Выберите размер кубика, чтобы открыть его уроки и практику.</p>
+      <div class="big-grid">${choices.map(([n,art,desc,id])=>`<button class="big-size" ${id?`data-open-item="${id}"`:'data-big="7"'}>
+      ${illustration(art)}<span><strong>${n}×${n}${n>=6?`<b class="big-family ${n%2?'odd':'even'}">${bigFamily(n)}</b>`:''}</strong><span>${desc}</span></span>${icon('arrow')}</button>`).join('')}</div>
+      <form class="big-custom"><label for="big-order">Другой размер<span>Общие приёмы и виртуальный куб от 8×8 до 50×50</span></label>
+      <div><input id="big-order" aria-label="Размер от 8 до 50" type="number" inputmode="numeric" min="8" max="50" value="8" required><button>Открыть ${icon('arrow')}</button></div></form></section>`+collectionFooter();
+    const open=n=>navigate({type:'phase',id:'BIG_CUBES',size:n});
+    $('[data-big]').onclick=()=>open(7);
+    $('.big-custom').onsubmit=e=>{e.preventDefault();open($('#big-order').valueAsNumber);};
+  }
+  function renderBigLessons(phase){
+    const five=phase.id==='BEGIN_5X5',n=five?5:bigSize(route.size);
+    const lessons=five?phase.items:bigLessons();
+    if(!five)setBreadcrumbs(bigTrail(n));
+    const art=five?'BEGIN_5X5':n===7?'SIZE_7':n===6?'SIZE_6':null;
+    const play={type:'tool',id:'virtual-puzzles',kind:'cube',size:n};
+    const back=esc(JSON.stringify({type:'phase',id:'BIG_MAIN'}));
+    const savedId=five?'BIG_MAIN-2':'BIG_MAIN-3';
+    const mark=n<=6?`<button class="card-favorite" aria-label="Избранное" data-favorite="${savedId}" aria-pressed="${favorites.has(savedId)}">${icon('star')}</button>`:'';
+    $('#content').innerHTML=`<div class="fc-top"><button class="back-link" data-route="${back}">${icon('back')} Большие кубы</button>${mark}</div>`+
+      hero(`Кубик ${n}×${n}`,five?'От первого центра до последней пары рёбер.':`Общие приёмы сборки для ${n%2?'нечётных кубов от 7×7':'чётных кубов от 6×6'}.`,art,five?'Большие кубы':bigFamily(n))+
+      `<div class="fc-actions"><button class="fc-primary" data-route="${esc(JSON.stringify(play))}">Виртуальный ${n}×${n}</button></div>
+      <div class="section-heading"><h2>${five?'Пошаговая сборка':'Общие приёмы'}</h2></div>
+      <div class="menu-grid">${lessons.map((it,i)=>card(it,i)).join('')}</div>`+collectionFooter();
+  }
   function renderPhase() {
     const phase=phases.get(route.id);if(!phase){renderMissing();return;}
     const title=phaseName(phase);setBreadcrumbs(phaseTrail(phase.id));
+    if(phase.id==='BIG_MAIN')return renderBigMenu();
+    if(phase.id==='BEGIN_5X5'||phase.id==='BIG_CUBES')return renderBigLessons(phase);
     if(phase.four)return renderFour(phase);
     if(phase.pocket)return renderPocket(phase);
     if(phase.id==='BLIND')return renderBlindCourse();
@@ -482,11 +545,12 @@
   }
   function renderArticle() {
     const item=items.get(route.id);if(!item){renderMissing();return;}
-    const trail=isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.title}]);
+    const big=item.phaseId==='BIG_CUBES'&&item.id!=='BIG_CUBES-1';
+    const trail=big?bigTrail(bigSize(route.size)):isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.title}]);
     if(item.four)return renderFour(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.pocket)return renderPocket(phases.get(item.phaseId),item);
     if(item.phaseId==='BLIND')return renderBlindCourse(item);
-    const backRoute=isAboutItem(item)?{type:'settings'}:item.phaseId==='__EXTRAS__'?{type:'extras'}:{type:'phase',id:item.phaseId};
+    const backRoute=big?trail.at(-1).route:isAboutItem(item)?{type:'settings'}:item.phaseId==='__EXTRAS__'?{type:'extras'}:{type:'phase',id:item.phaseId};
     const saved=favorites.has(item.id),video=videoLink(item);
     $('#content').innerHTML=`<div class="article-layout"><button class="back-link" data-route="${esc(JSON.stringify(backRoute))}">${icon('back')} ${esc(trail.slice(-1)[0]?.title || 'К разделу')}</button><header class="page-heading article-heading"><div><div class="eyebrow">${esc(trail.slice(-1)[0]?.title || 'Обучалка')}</div><h1 class="page-title">${esc(item.title)}</h1></div><div class="article-actions"><div class="page-size-controls" aria-label="Размер текста"><button class="icon-button" data-reader="small" title="Мелкий текст" aria-label="Мелкий текст">A−</button><button class="icon-button" data-reader="normal" title="Обычный текст" aria-label="Обычный текст">A</button><button class="icon-button" data-reader="large" title="Крупный текст" aria-label="Крупный текст">A+</button></div><button class="action-button ${saved?'saved':''}" data-favorite="${esc(item.id)}" aria-pressed="${saved}">${icon(saved?'check':'star')}<span>${saved?'В избранном':'В избранное'}</span></button></div></header>${video?`<div class="article-video"><a class="action-button" href="${esc(video)}" target="_blank" rel="noopener noreferrer">${icon('play')} Открыть видеоурок ${icon('arrow')}</a></div>`:''}<article class="article-body reader-${esc(readerSize)}" id="article-body"></article><div id="article-pagination"></div><div class="article-source">${icon('book')} ${isAboutItem(item)?'Исходная библиотека · RG2 / RubicsGuide. Автор гайда TwistForge · Павел':'Материалы · RubicsGuide'}</div></div>`;
     if(item.lesson && lessonsUI){
@@ -521,7 +585,7 @@
       });
     }else if(item.html)prepareArticle($('#article-body'),item.html);
     else $('#article-body').innerHTML=`<p>${video?'К этому разделу доступен видеоурок. Откройте его по ссылке выше.':'В этом разделе нет текстового описания.'}</p>`;
-    const siblings=phases.get(item.phaseId)?.items || extraItems;
+    const siblings=big?bigLessons():phases.get(item.phaseId)?.items || extraItems;
     const index=siblings.findIndex(other=>other.id===item.id),previous=index>0?siblings[index-1]:null,next=index>=0?siblings[index+1]:null;
     if(previous || next)$('#article-pagination').innerHTML=`<nav class="article-pagination" aria-label="Соседние материалы">${previous?`<button data-open-item="${esc(previous.id)}">${icon('back')}<span><small>ПРЕДЫДУЩИЙ МАТЕРИАЛ</small><strong>${esc(previous.title)}</strong></span></button>`:'<span></span>'}${next?`<button data-open-item="${esc(next.id)}"><span><small>СЛЕДУЮЩИЙ МАТЕРИАЛ</small><strong>${esc(next.title)}</strong></span>${icon('arrow')}</button>`:''}</nav>`;
   }

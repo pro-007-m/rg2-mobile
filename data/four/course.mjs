@@ -60,7 +60,7 @@ export async function mount(host,options){
   const [id,title,description]=current||['main','Кубик 4×4','Соберите центры и рёбра, затем решайте куб как 3×3. Начните с первой сборки или выберите отдельный приём.'];
   const first=current?items[0]:last||byGroup('beginner')[0]||lessons[0];
   const method=['yau','hoya'].includes(id)?id:'reduction';
-  host.innerHTML=`<button class="back-link" data-up>${icon('back')} ${current?'Кубик 4×4':'Большие кубы'}</button>
+  host.innerHTML=`<div class="fc-top"><button class="back-link" data-up>${icon('back')} ${current?'Кубик 4×4':'Большие кубы'}</button>${current?'':star('BIG_MAIN-0')}</div>
     <header class="fc-hero"><div><div class="eyebrow">${current?'Кубик 4×4':'Школа TwistForge'}</div>
     <h1>${esc(title)}</h1><p>${esc(description)}</p>
     <div class="fc-actions"><button class="fc-primary" data-open-item="${first.id}">${!current&&last?'Продолжить · '+esc(last.title):current?'Начать раздел':'Первая сборка'}</button>
@@ -75,7 +75,7 @@ export async function mount(host,options){
       const count=key==='blind'?6:list.length;
       return `<article class="fc-tile"><button ${current?'data-open-item':'data-topic'}="${key}">
         ${picture}<span><small>${String(i+1).padStart(2,'0')}${count?' · '+count+([' уроков',' урок',' урока',' урока',' урока'][count]||' уроков'):''}</small>
-        <b>${esc(name)}</b><span>${esc(text)}</span></span></button>${current?star(key):''}</article>`;
+        <b>${esc(name)}</b><span>${esc(text)}</span></span></button>${current?star(key):key==='yau'?star('BIG_MAIN-1'):key==='blind'?star('BIG_MAIN-4'):''}</article>`;
     }).join('')}</div>
     ${current?`<div class="fc-actions fc-end"><button data-topic="practice">Перейти к тренировке</button>
     <button data-topic="${topics[topics.indexOf(current)+1][0]}">Дальше · ${topics[topics.indexOf(current)+1][1]} →</button></div>`:''}`;

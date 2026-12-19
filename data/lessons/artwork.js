@@ -148,7 +148,7 @@
     BLIND_4X4:()=>cube({n:4,extra:band}), 'MAIN_2X2-4':()=>cube({n:2,extra:band}),
     MAIN_2X2:()=>cube({n:2,twist:-20}), BEGIN_2X2:()=>cube({n:2}), ADVANCED_2X2:()=>cube({n:2,twist:17}),
     ORTEGA:()=>cube({n:2,faces:['Y','GGhh','BBcc']}), CLL:()=>cube({n:2,faces:['YYWG','RYhh','YOcc']}),
-    BIG_MAIN:()=>cube({n:5,twist:-20}), BIG_CUBES:()=>cube({n:6,twist:19}),
+    SIZE_6:()=>cube({n:6}), SIZE_7:()=>cube({n:7}), BIG_MAIN:()=>cube({n:5,twist:-20}), BIG_CUBES:()=>cube({n:6,twist:19}),
     BEGIN_4X4:()=>cube({n:4}), YAU_4X4:()=>cube({n:4,faces:['WYYWWYYWWYYWWYYW','GGGGghhgggghhhhh','BBBBbccbbcbccccc']}),
     BEGIN_5X5:()=>cube({n:5}), CUB_3X3X2:()=>cube({height:2}), CUBOID_2X2X3:()=>group(cube({n:2,height:3,faces:['W','GGgghh','BBbbcc']}),'translate(11 6) scale(.83)'),
     MAIN_OTHER3X3:()=>cube({style:'mirror',faces:['W','S','B']}), MIRROR:()=>cube({style:'mirror',faces:['W','S','D']}),
