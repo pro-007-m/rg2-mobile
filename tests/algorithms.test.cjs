@@ -197,8 +197,8 @@ test('blind entries match the 39 lessons and stay out of HTML algorithm extracti
   }
 });
 
-test('catalog-wide preparation preserves all 265 article texts, images and prior copyable sequences', t => {
-  assert.equal(records.length, 265, 'Unexpected article corpus: review source migration before changing this count');
+test('catalog-wide preparation preserves all 248 article texts, images and prior copyable sequences', async t => {
+  assert.equal(records.length, 248, 'Unexpected article corpus: review source migration before changing this count');
   const oldCandidate = text => {
     const value = text.trim();
     return value.length >= 7 && value.length <= 500 &&
@@ -250,10 +250,15 @@ test('catalog-wide preparation preserves all 265 article texts, images and prior
   assert.equal(cards.length,158);
   assert.ok(cards.every(c=>c.setup && c.algorithms.length===3 && new Set(c.algorithms).size===3));
   assert.ok(linkedSequences >= 7, 'Linked formula coverage unexpectedly shrank');
-  assert.ok(priorSequences >= 307, `Legacy copy coverage unexpectedly shrank: ${priorSequences}`);
+  // 17 old 4x4 articles moved to interactive lessons. Check the migrated corpus separately.
+  const four = (await import('../data/four/cases.mjs')).lessons.flatMap(l=>l.cases);
+  assert.equal(four.length,36);
+  assert.equal(four.flatMap(c=>c.algorithms).length,99);
+  assert.ok(four.every(c=>c.setup && c.algorithms.length));
+  assert.ok(priorSequences >= 291, `Legacy copy coverage unexpectedly shrank: ${priorSequences}`);
   assert.ok(squareSequences >= 26, `Numeric notation coverage unexpectedly shrank: ${squareSequences}`);
-  assert.ok(formulaCount >= 511, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
-  assert.ok(pagesWithFormulas >= 187, `Too few article pages expose formulas: ${pagesWithFormulas}`);
+  assert.ok(formulaCount >= 486, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
+  assert.ok(pagesWithFormulas >= 176, `Too few article pages expose formulas: ${pagesWithFormulas}`);
   assert.equal(digest(read('catalog.json')), digest(catalogSource), 'Tests or preparation modified the source catalog');
   assert.equal(digest(read('trainer-data.json')), digest(trainerSource), 'Tests or preparation modified trainer source data');
   t.diagnostic(`${records.length} articles; ${pagesWithFormulas} pages with formulas; ${formulaCount} copy blocks; ${priorSequences} legacy, ${squareSequences} numeric and ${linkedSequences} linked sequences retained.`);

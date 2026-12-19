@@ -135,6 +135,43 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 return {ready:ok,origin:location.origin,bootError:a.state.bootError,userAgent:navigator.userAgent};
                 """, 10000));
             storageBackup = evalObject("Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('rg2.')||k.startsWith('twistforge.')).map(k=>[k,localStorage.getItem(k)]))");
+            runJs("""
+                const app=window.RG2App,q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+                const wait=async s=>{for(let i=0;i<140;i++){if(q(s))return q(s);await new Promise(r=>setTimeout(r,60))}throw Error('4x4 missing '+s)};
+                const click=async s=>(await wait(s)).click();
+                app.navigate({type:'phase',id:'BIG_MAIN'});
+                await click('[data-open-item="BIG_MAIN-0"]');
+                await wait('[data-topic=parity]');
+                if(all('.fc-grid [data-topic]').length!==9)throw Error('4x4 topics');
+                await click('[data-topic=parity]');
+                await click('[data-open-item="BEGIN_4X4-6"]');
+                await wait('.fv-canvas canvas');
+                await click('[data-fv=next]');
+                for(let i=0;i<80&&!q('.fv-count').textContent.startsWith('1 /');i++)await new Promise(r=>setTimeout(r,80));
+                if(!q('.fv-count').textContent.startsWith('1 /'))throw Error('4x4 animated step');
+                await click('[data-solve]');
+                await wait('.four-sol-scramble textarea');
+                if(!q('.four-sol-scramble textarea').value)throw Error('4x4 setup missing');
+                await click('[data-sol=paint]');
+                await click('[data-sol=transfer]');
+                await click('[data-sol=solve]');
+                await wait('[data-stage="0"]');
+                if(!q('.four-sol-current').textContent.includes('OLL'))throw Error('4x4 parity');
+                app.navigate({type:'phase',id:'BLIND_4X4'});
+                await click('[data-b=open]');
+                await wait('[data-b-player]');
+                app.navigate({type:'phase',id:'BEGIN_4X4'});
+                await click('[data-topic=practice]');
+                await click('[data-answers] button');
+                await wait('[data-answer]:not([hidden])');
+                app.navigate({type:'tool',id:'solver'});
+                await click('[data-solve-size="4"]');
+                await wait('[data-sol=paint]');
+                app.navigate({type:'phase',id:'BEGIN_4X4'});
+                await wait('[data-topic=centers]');
+                return {course:true,animated:true,paint:true,solver:true,blind:true,practice:true};
+                """, 37000);
+            screenshot("01-four-course");
             if (expectGithubUpdater) {
                 waitFor("GitHub update capability", "RG2Mobile.nativeInfo?.githubUpdates === true", 5000);
                 runJs("RG2App.navigate({type:'settings'});return { opened:true };", 4000);
@@ -216,7 +253,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
                 const phaseCount=69+Number(pairs)+Number(coll);
-                const itemCount=683+(pairs?42:0)+(coll?40:0);
+                const itemCount=693+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const checked=[];
                 for(const asset of sample){
@@ -251,7 +288,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             homeDetails.put("training2x2", verifyPocketMenu());
             record("home-route", homeDetails);
             record("article-favorite", runJs("""
-                const item=[...RG2App.items.values()].find(i=>i.phaseId==='BEGIN_4X4'&&i.kind==='article'&&i.html?.includes('<img'));
+                const item=[...RG2App.items.values()].find(i=>i.phaseId==='BEGIN_5X5'&&i.kind==='article'&&i.html?.includes('<img'));
                 if(!item)throw Error('article with diagram missing');window.__smokeArticle=item.id;
                 RG2App.openItem(item.id);
                 const body=document.querySelector('#article-body'),button=document.querySelector('.article-actions [data-favorite]');
@@ -299,7 +336,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 RG2App.navigate({type:'tools'});
                 click(q('[data-tool="solver"]'));
                 await wait(()=>visible(q('[data-solve-size="3"]')),'choice');
-                check(all('[data-solve-size]').length===2,'solver sizes');
+                check(all('[data-solve-size]').length===3 && !!q('[data-solve-size="4"]'),'solver sizes');
                 for(const img of all('.tf-pick img'))await img.decode();
                 layout('chooser');return {choices:2};
                 """,13000);
@@ -892,7 +929,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
 
     private void runReviewChecks() throws Exception {
         String appLabel = getTargetContext().getPackageManager().getApplicationLabel(getTargetContext().getApplicationInfo()).toString();
-        require((PACKAGE.endsWith(".preview") ? "TwistForge · Preview" : "TwistForge").equals(appLabel), "Visible Android application name was not renamed");
+        require((PACKAGE.endsWith(".preview") ? "TwistForge · 4×4 Preview" : "TwistForge").equals(appLabel), "Visible Android application name was not renamed");
         waitFor("review controller", "Boolean(window.TwistForgeReview)", 10000);
         runJs("await TwistForgeReview.ready;return {ready:true};", 10000);
         reviewDatabaseBackup = runJs("const db=await new Promise((ok,bad)=>{const r=indexedDB.open('twistforge-review',1);r.onupgradeneeded=()=>r.result.createObjectStore('workspace');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});const entries=await new Promise((ok,bad)=>{const entries=[],r=db.transaction('workspace').objectStore('workspace').openCursor();r.onsuccess=()=>{const c=r.result;if(c){entries.push({key:c.key,value:c.value});c.continue()}else ok(entries)};r.onerror=()=>bad(r.error)});db.close();return {entries};", 10000);

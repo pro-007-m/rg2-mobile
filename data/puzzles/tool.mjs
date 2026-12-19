@@ -49,6 +49,10 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
     try{
       const replacement=restore?next:await createGame(normalizeSpec(next),{crossColor:prefs.crossColor,...(initialState&&next.kind==='cube'&&Number(next.size)===3?{initialState}:{} )});initialState=null;
       if(disposed||token!==epoch)return;
+      if(setup&&replacement.spec.size===4&&replacement.spec.kind==='cube'){
+        const moves=replacement.applyInstant(setup,{source:'scramble',stage:'Установка урока 4×4'});
+        replacement.markScramble(moves);setup=null;
+      }
       if(setup&&replacement.spec.size===2&&replacement.spec.kind==='cube'){
         const {normalize}=await import('../pocket/engine.mjs');
         if(disposed||token!==epoch)return;

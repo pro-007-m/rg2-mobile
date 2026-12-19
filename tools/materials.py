@@ -109,6 +109,11 @@ def check(root=ROOT, apply=False):
                 or path.is_relative_to(assets)):
             continue
         text = unquote(path.read_text(encoding="utf-8-sig"))
+        # Fully qualified paths in these data files were checked above. A
+        # different directory can contain a live asset with the same basename.
+        # Bare names and dynamic references still require inspection.
+        if path in (data / "catalog.json", data / "trainer-data.json"):
+            text = REF.sub(lambda m: "" if m[1] in live else m[0], text)
         for name in candidates:
             require(name not in text and Path(name).name not in text, f"Inspect remaining reference: {path} → {name}")
     for path in [records_path, manifest_path, *(assets / name for name in candidates)]:

@@ -213,6 +213,7 @@
     });
   }
   function tile(item){
+    if(item.four)return cover(item.target_phase||item.phaseId||'BEGIN_4X4');
     if(item.pocket)return pocketTile(item);
     if(item.target_phase==='F2L_CASES')return target('F2L');
     if(item.tool)return cover(item.tool==='azbuka'?'alphabet':item.tool);

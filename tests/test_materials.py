@@ -76,6 +76,26 @@ class Retirement(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing migrated IDs"):
             materials.check(self.root)
 
+    def test_other_folder_same_basename(self):
+        manifest = self.reference / "assets/original-assets-manifest.json"
+        files = json.loads(manifest.read_bytes())
+        kept = self.assets / "other" / "onlyA.png"
+        kept.parent.mkdir()
+        kept.write_bytes(b"other")
+        files.append(dict(path="other/onlyA.png", bytes=5, sha256=materials.digest(b"other")))
+        write(manifest, files)
+        self.convert(0)
+        self.trainer["additional"] = "assets/other/onlyA.png"
+        self.trainer["computed"] = "onlyA.png"
+        write(self.data / "trainer-data.json", self.trainer)
+        with self.assertRaisesRegex(ValueError, "remaining reference"):
+            materials.check(self.root, apply=True)
+        del self.trainer["computed"]
+        write(self.data / "trainer-data.json", self.trainer)
+        materials.check(self.root, apply=True)
+        self.assertFalse(self.file.exists())
+        self.assertEqual(kept.read_bytes(), b"other")
+
     def test_trainer_still_uses_image(self):
         self.convert(0)
         self.trainer["additional"] = "assets/onlyA.png"

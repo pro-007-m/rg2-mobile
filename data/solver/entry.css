@@ -7,7 +7,7 @@
 .tf-solve-intro{text-align:center;padding:clamp(10px,4cqw,48px) 0 clamp(20px,3.8cqw,38px)}
 .tf-solve-intro h1,.tf-solve-title h1{font:600 clamp(30px,5.2cqw,50px)/1.12 var(--heading-font);letter-spacing:-.036em;margin:10px 0}
 .tf-solve-intro p{font-size:clamp(15px,1.8cqw,18px);color:var(--tf-dim);margin:0 auto;max-width:53ch;line-height:1.55}
-.tf-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4cqw,24px)}
+.tf-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4cqw,24px)}
 .tf-pick{border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:clamp(18px,3cqw,34px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;transition:border-color .15s,box-shadow .15s,transform .15s;min-width:0;touch-action:manipulation}
 .tf-pick:is(:hover,:focus-visible){border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-2px)}
 .tf-pick-art{display:grid;place-items:center;width:100%;border-radius:14px;background:radial-gradient(closest-side,var(--soft),transparent)}
@@ -67,7 +67,7 @@ body.mobile-device .tf-face button{width:100%;aspect-ratio:auto;height:clamp(44p
 .tf-preview :is(img,svg){max-width:170px;height:auto;width:100%}
 .tf-preview small{font-size:14px;color:var(--tf-dim)}
 .tf-result-head h2{font:600 23px/1.25 var(--heading-font)}
-@container (max-width:680px){
+@container (max-width:760px){
   .tf-choices{grid-template-columns:minmax(0,1fr)}
   .tf-pick{display:grid;grid-template-columns:30% 1fr;gap:14px 10px;text-align:left;padding:17px;border-radius:16px}
   .tf-pick-info{gap:4px;margin:0}

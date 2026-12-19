@@ -177,7 +177,7 @@ export function createPuzzleRenderer(container,options={}){
     return {index:face*size*size+row*size+column,face,row,column,position:p,normal,point:xyz};
   }
   function project(point){const rect=canvas.getBoundingClientRect();projected.fromArray(point).project(camera);return [rect.left+(projected.x+1)*rect.width/2,rect.top+(1-projected.y)*rect.height/2];}
-  const input=createPuzzleInput(canvas,{getSize:()=>size,getHit:hit,project,getCamera:()=>cameraState,onOrbit:next=>{Object.assign(cameraState,next);placeCamera();invalidate();},onZoom:distance=>{cameraState.distance=distance;placeCamera();invalidate();},onMove:move=>options.onMove?.(move),onCommand:command=>options.onCommand?.(command),getMoveOptions:()=>options.getMoveOptions?.()||{},isEnabled:()=>interactive&&!animation&&!contextLost&&!disposed,isKeyboardEnabled:()=>interactive&&!contextLost&&!disposed,onGesture:options.onGesture});
+  const input=createPuzzleInput(canvas,{getSize:()=>size,getHit:options.orbitOnly?()=>null:hit,project,getCamera:()=>cameraState,onOrbit:next=>{Object.assign(cameraState,next);placeCamera();invalidate();},onZoom:distance=>{cameraState.distance=distance;placeCamera();invalidate();},onMove:move=>options.onMove?.(move),onCommand:command=>options.onCommand?.(command),getMoveOptions:()=>options.getMoveOptions?.()||{},isEnabled:()=>interactive&&!animation&&!contextLost&&!disposed,isKeyboardEnabled:()=>interactive&&!contextLost&&!disposed,onGesture:options.onGesture});
   function playMove(descriptor,{duration=220,signal}={}){
     if(disposed)return Promise.reject(new DOMException('Disposed','AbortError'));
     if(animation)return Promise.reject(new Error('Поворот уже выполняется.'));
@@ -208,7 +208,7 @@ export function createPuzzleRenderer(container,options={}){
   const observer=new win.MutationObserver(updateAppearance);observer.observe(doc.documentElement,{attributes:true,attributeFilter:['data-theme','data-model-neon','data-model-image']});
   placeCamera();setPuzzle({size});
   return {
-    canvas,setPuzzle,setState,playMove,animateMove:playMove,resize,
+    canvas,hitTest:hit,setPuzzle,setState,playMove,animateMove:playMove,resize,
     setInteractive(value){interactive=Boolean(value);if(!interactive)input.clear();},setEditable(value){this.setInteractive(value);},
     resetCamera(){input.clear();cameraState={...DEFAULT_CAMERA};placeCamera();invalidate();},
     setImageSettings(next){imageOverride=normalizeImageSettings(next,imageOverride||imageSettings);updateAppearance();},

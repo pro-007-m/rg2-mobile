@@ -620,18 +620,6 @@
         "images/main3x3/main_6.png"
       ]
     },
-    "BIG_MAIN-0": {
-      "sha256": "e02b81fa06a3afb35d17c488adcbb4c5b2322d4071403d08ca28800b44a90a12",
-      "assets": [
-        "images/big_main/big_main_1.png"
-      ]
-    },
-    "BIG_MAIN-1": {
-      "sha256": "d0d2f8e9e67e7607e79384533bb9e3afd8bb13daab4e5f86bea03198b4ed1e6a",
-      "assets": [
-        "images/big_main/big_main_2.png"
-      ]
-    },
     "BIG_MAIN-2": {
       "sha256": "6b49fce71085599aefb5ab35fc643351f050a93e538afbd44749f110d9fcc273",
       "assets": [
@@ -643,95 +631,6 @@
       "assets": [
         "images/big_main/big_main_4.png"
       ]
-    },
-    "BIG_MAIN-4": {
-      "sha256": "5b850aea597348dc8ea560b4c62dd8c1097c658a78995537a26a10fe97cb1e89",
-      "assets": [
-        "images/big_main/big_main_5.png"
-      ]
-    },
-    "BEGIN_4X4-0": {
-      "sha256": "7044d445929c5bb0dd58ce2497dcd9f949fc7268db5f59a7b09fba264be7fd2e",
-      "assets": [
-        "images/big_main/begin_4x4/v4x4_begin_1.png",
-        "images/big_main/begin_4x4/v4x4_begin_1_1.png"
-      ],
-      "visibleTextSha256": "9865735abaedd929e1dedfe3436cd3328eb8e8d1430002bcb7216540823a7e0d"
-    },
-    "BEGIN_4X4-1": {
-      "sha256": "7da4abb04f67301c42a420d4c98febb0eb5eba352173e09f4a4d43199b4e9ba3",
-      "assets": [
-        "images/big_main/begin_4x4/v4x4_begin_2.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_1.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_10.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_11.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_12.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_13.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_2.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_3.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_4.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_5.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_6.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_7.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_8.png",
-        "images/big_main/begin_4x4/v4x4_begin_2_9.png"
-      ],
-      "visibleTextSha256": "d1285dd913a91e9919f4c27d2e41a92ac8650dde6f06c5dc896a241a5f9f2ac4"
-    },
-    "BEGIN_4X4-2": {
-      "sha256": "e2e52bc1abf58fe34b624bfbb2033c80a6bb4d9fe08b0af1e76c4af98bc7a74e",
-      "assets": [
-        "images/big_main/begin_4x4/v4x4_begin_3.png"
-      ],
-      "visibleTextSha256": "4bd4163c056d2ab1859b41339d4da6d3b93c9ba1dbeb297a960c3ecc21eea54d"
-    },
-    "BEGIN_4X4-3": {
-      "sha256": "b07aa029dd86b9490396b2fe792296f475ceae4f95d2a66019b6f6804f452f4c",
-      "assets": [
-        "images/big_main/begin_4x4/v4x4_begin_4.png"
-      ],
-      "visibleTextSha256": "88316eebbf203e054ee88fb8033627f6a8c80648a85b11d0d9e396ac7ee975b5"
-    },
-    "BEGIN_4X4-4": {
-      "sha256": "885c7c6c32b2880a4e8a1f97b14ea0b4ff6f39df83cefb444e12b98a8c6fa3d8",
-      "assets": [
-        "images/big_main/begin_4x4/v4x4_begin_5.png",
-        "images/big_main/begin_4x4/v4x4_begin_5_1.png",
-        "images/big_main/begin_4x4/v4x4_begin_5_2.png"
-      ],
-      "visibleTextSha256": "0d7f23c86e11e7ec34e13683dbaf77f95c63f15318872e39a74b88dccb52d232"
-    },
-    "BEGIN_4X4-5": {
-      "sha256": "c69c761ebeb1a2cf60428d4da689de9117bbbe99e3b6cfc1a1f98999f8985bd7",
-      "assets": [
-        "images/big_main/begin_4x4/v4x4_begin_6.png",
-        "images/big_main/begin_4x4/v4x4_begin_6_1.png",
-        "images/big_main/begin_4x4/v4x4_begin_6_2.png",
-        "images/big_main/begin_4x4/v4x4_begin_6_3.png",
-        "images/big_main/begin_4x4/v4x4_begin_6_4.png",
-        "images/big_main/begin_4x4/v4x4_begin_6_5.png",
-        "images/big_main/begin_4x4/v4x4_begin_6_6.png",
-        "images/big_main/begin_4x4/v4x4_begin_6_7.png"
-      ],
-      "visibleTextSha256": "5de0c5ff5251749337735ca0e0762823a2f449104375bf4916796b75ca329696"
-    },
-    "BEGIN_4X4-6": {
-      "sha256": "1ae10127711d971b5d1e75536cb3f00fb3ea6efb7ac907c83831d880a1479a47",
-      "assets": [
-        "images/big_main/begin_4x4/v4x4_begin_7.png",
-        "images/big_main/begin_4x4/v4x4_begin_7_1.png",
-        "images/big_main/begin_4x4/v4x4_begin_7_2.png"
-      ],
-      "visibleTextSha256": "554cb7e5cfa826b575d7fd99da9f0b2a51831c427ee50ab28fe36c4cd4bb0c14"
-    },
-    "BEGIN_4X4-7": {
-      "sha256": "8a1d24661c620a139ca01aa1a59418f9bc150b54f09bcc0632e749139e3f1cb9",
-      "assets": [
-        "images/big_main/begin_4x4/v4x4_begin_8.png",
-        "images/big_main/begin_4x4/v4x4_begin_8_1.png",
-        "images/big_main/begin_4x4/v4x4_begin_8_2.png"
-      ],
-      "visibleTextSha256": "8bf2c0c2431d7f0e87ad9ac18a9c2b7708233484c71ec1b2210382fa492522dc"
     },
     "BEGIN_5X5-0": {
       "sha256": "dafa151a11cc34fdcdb27b1edaf096d66b9ad53253b35dc9a232b8af5061f052",
@@ -927,93 +826,6 @@
         "images/big_main/big_cubes/v4x4_begin_8_2.png"
       ],
       "visibleTextSha256": "8bdfc6530a6a6d86d8c6faa70050f815ece34fb495f4c6e991f392d9bc6972b7"
-    },
-    "BLIND_4X4-0": {
-      "sha256": "386647f19e0353aa2672454f9156ca785aa4cb76dc5b9172479d90060af646b4",
-      "assets": [
-        "images/big_main/blind_4x4/blind_4x4_1.png",
-        "images/big_main/blind_4x4/blind_4x4_1_1.png",
-        "images/big_main/blind_4x4/blind_4x4_1_2.png",
-        "images/big_main/blind_4x4/blind_4x4_1_3.png",
-        "images/big_main/blind_4x4/blind_4x4_1_4.png"
-      ],
-      "visibleTextSha256": "bc23104d4cc05e9b6a273913294b92756ccaecddcbe078359ce53aeb08641239"
-    },
-    "BLIND_4X4-1": {
-      "sha256": "7cb1ff81027cf75fea463cde959ad116b4d9066f9037b7f4f2b5155e592ed660",
-      "assets": [
-        "images/big_main/blind_4x4/blind_4x4_2.png"
-      ],
-      "visibleTextSha256": "e3ec1bccc458ae12254c0270f890569f6e947dd1022ec8711fbdc807dc85e225"
-    },
-    "BLIND_4X4-2": {
-      "sha256": "5c454ac2a2b7b505f3b2abc44645ebf2506f9e90efd116ff4754d59419635f6e",
-      "assets": [
-        "images/big_main/blind_4x4/blind_4x4_3.png"
-      ],
-      "visibleTextSha256": "d34185ce19b6aad0680ee8d5e0254d0c8b4beac6fce18bd1da71e8c7fd8541cc"
-    },
-    "BLIND_4X4-3": {
-      "sha256": "610cf073f4e88ad63b5234ced1a9fd77e4e670f2b9544ba70ffb3ba54600a1dc",
-      "assets": [
-        "images/big_main/blind_4x4/blind_4x4_4.png"
-      ],
-      "visibleTextSha256": "cd2cf185b16eb34bd9b7e93b8a5c832c23d85b47d3614bdf3ed350267db7bc8e"
-    },
-    "BLIND_4X4-4": {
-      "sha256": "412cc90ff40f9d574e311d09a7d2f5ca4fe0b6ca068da630ba23dcd6e06608da",
-      "assets": [
-        "images/big_main/blind_4x4/blind_4x4_5.png"
-      ],
-      "visibleTextSha256": "d8a8ea61a12b50b291e7bb600a3df29124948d4f3c601b09dedf7a24fcacd507"
-    },
-    "BLIND_4X4-5": {
-      "sha256": "1ce9f01b0610829a2e6dde57ca3d12af3c05836dc610b7aa0cc2d0865856ab57",
-      "assets": [
-        "images/big_main/blind_4x4/blind_4x4_6.png"
-      ],
-      "visibleTextSha256": "b8c44f8da64e55cf4150b395e19bfb93d1dab6586520967a67908058f9d2e5a3"
-    },
-    "YAU_4X4-0": {
-      "sha256": "9a009a46617da94d79caa3c15ff0ea71ddf270b13dc645eaff82490be2c88218",
-      "assets": [
-        "images/big_main/yau_4x4/v4x4_begin_9.png",
-        "images/big_main/yau_4x4/v4x4_begin_9_1.png",
-        "images/big_main/yau_4x4/v4x4_begin_9_2.png",
-        "images/big_main/yau_4x4/v4x4_begin_9_3.png",
-        "images/big_main/yau_4x4/v4x4_begin_9_4.png",
-        "images/big_main/yau_4x4/v4x4_begin_9_5.png",
-        "images/big_main/yau_4x4/v4x4_begin_9_6.png"
-      ],
-      "visibleTextSha256": "e8da195531ac4f3738ebfe338a7bbc07b037dac3c096aa12cdc8c5b384865c75"
-    },
-    "YAU_4X4-1": {
-      "sha256": "8955ebfe94fc6e08b1c9eac35136f3da6186f2ce33fb871d4ab400cdb4bb0041",
-      "assets": [
-        "images/big_main/yau_4x4/v4x4_begin_10.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_0.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_1.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_10.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_11.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_12.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_13.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_2.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_3.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_4.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_5.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_6.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_7.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_8.png",
-        "images/big_main/yau_4x4/v4x4_begin_10_9.png"
-      ],
-      "visibleTextSha256": "6b5380b91ca118b9f06c2cee2c8b0fb0e68ca4a43334200c227f57f0e41fd797"
-    },
-    "YAU_4X4-2": {
-      "sha256": "1c22cc1b93610e6511478adfa5220e0356b33f66df4b831b7f1f822d9e40cc31",
-      "assets": [
-        "images/big_main/yau_4x4/v4x4_begin_11.png"
-      ],
-      "visibleTextSha256": "cfd28af56afe1369643751d361d9828c7bb78452602c70bf8396fe8012269bf8"
     },
     "MAIN_OTHER-0": {
       "sha256": "ca10ef901ea88d55eef03aaf6dc1728e40415be58a841f9137b17db76aef3b67",
@@ -2966,5 +2778,27 @@
     "images/trainers/timer/left_hand.png",
     "images/trainers/timer/right_hand.png",
     "sounds/metronom.mp3"
+  ],
+  "retired": [
+    "BEGIN_4X4-0",
+    "BEGIN_4X4-1",
+    "BEGIN_4X4-2",
+    "BEGIN_4X4-3",
+    "BEGIN_4X4-4",
+    "BEGIN_4X4-5",
+    "BEGIN_4X4-6",
+    "BEGIN_4X4-7",
+    "BIG_MAIN-0",
+    "BIG_MAIN-1",
+    "BIG_MAIN-4",
+    "BLIND_4X4-0",
+    "BLIND_4X4-1",
+    "BLIND_4X4-2",
+    "BLIND_4X4-3",
+    "BLIND_4X4-4",
+    "BLIND_4X4-5",
+    "YAU_4X4-0",
+    "YAU_4X4-1",
+    "YAU_4X4-2"
   ]
 }
