@@ -18,7 +18,7 @@ async function app(){
 }
 test('Android keeps all library data, exposes mobile backup and has no desktop updater',async()=>{
  const a=await app();try{
-  assert.equal(a.w.RG2App.phases.size,69);assert.equal(a.w.RG2App.items.size,683);
+  assert.equal(a.w.RG2App.phases.size,69);assert.equal(a.w.RG2App.items.size,693);assert.equal([...a.w.RG2App.items.values()].filter(i=>i.four).length,30);
   a.w.RG2App.navigate({type:'settings'});
   const d=a.w.document;
   assert.equal(d.querySelectorAll('input[name=theme]').length,3);
