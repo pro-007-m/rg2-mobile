@@ -18,12 +18,12 @@ async function app(){
 }
 test('Android keeps all library data, exposes mobile backup and has no desktop updater',async()=>{
  const a=await app();try{
-  assert.equal(a.w.RG2App.phases.size,70);assert.equal(a.w.RG2App.items.size,715);assert.equal([...a.w.RG2App.items.values()].filter(i=>i.four).length,30);assert.equal([...a.w.RG2App.items.values()].filter(i=>i.five).length,33);
+  assert.equal(a.w.RG2App.phases.size,71);assert.equal(a.w.RG2App.items.size,745);assert.equal([...a.w.RG2App.items.values()].filter(i=>i.four).length,30);assert.equal([...a.w.RG2App.items.values()].filter(i=>i.five).length,33);
   a.w.RG2App.navigate({type:'settings'});
   const d=a.w.document;
   assert.equal(d.querySelectorAll('input[name=theme]').length,3);
   assert.ok(d.querySelector('#mobile-export'));assert.ok(d.querySelector('#mobile-import'));assert.ok(d.querySelector('#mobile-awake').checked);
-  assert.ok(d.querySelector('#app-version').textContent.includes('Android 1.13.0'));
+  assert.ok(d.querySelector('#app-version').textContent.includes('Android 1.14.0'));
   assert.equal(d.querySelector('#update-install'),null);
   assert.ok(!a.messages.some(m=>m.type.startsWith('update-')));
  }finally{a.w.dispatchEvent(new a.w.Event('pagehide'));a.dom.window.close();}

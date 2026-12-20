@@ -73,7 +73,10 @@ export function lessonPage(kit,host,ctx,lesson){
     if($('[data-example]'))$('[data-example]').onclick=()=>topic('example');
     $('[data-prev]').onclick=()=>openItem(list[position-1].id);
     for(const b of host.querySelectorAll('[data-next]'))b.onclick=()=>list[position+1]?openItem(list[position+1].id):topic(after[0]);
-    for(const b of host.querySelectorAll('[data-case]'))b.onclick=()=>{current=Number(b.dataset.case);chosen=undefined;render();};
+    const chooseCase=value=>{const i=Number(value);if(!lesson.cases[i])return;current=i;chosen=undefined;render();};
+    for(const b of host.querySelectorAll('[data-case]'))b.onclick=()=>chooseCase(b.dataset.case);
+    const select=$('[data-case-select]');
+    if(select)select.onchange=()=>chooseCase(select.value);
     for(const b of host.querySelectorAll('[data-variant]'))b.onclick=()=>{chosen=Number(b.dataset.variant);render();};
     for(const b of host.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;render();};
     for(const b of host.querySelectorAll('[data-copy]'))b.onclick=()=>copy(({setup,...variant})[b.dataset.copy]);

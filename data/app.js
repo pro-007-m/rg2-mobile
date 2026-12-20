@@ -8,7 +8,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.13.0';
+  const APP_VERSION='1.14.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -154,7 +154,7 @@
     });
     const root=phases.get('BIG_MAIN');
     if(root){
-      for(const [id,title] of [['BIG_MAIN-2','Кубик 5×5'],['BIG_MAIN-3','Кубы от 6×6']])items.get(id).title=title;
+      for(const [id,title] of [['BIG_MAIN-2','Кубик 5×5'],['BIG_MAIN-3','Чётные кубы от 6×6']])items.get(id).title=title;
       root.items=root.items.filter(it=>!['BIG_MAIN-1','BIG_MAIN-4'].includes(it.id));
       for(const id of ['BIG_MAIN-1','BIG_MAIN-4']){
         const it=items.get(id);
@@ -172,6 +172,14 @@
       extraItems.push(item);if(!items.has(item.id))items.set(item.id,item);
     });
     searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)&&item.id!=='BIG_CUBES-1').map(item=>({item,title:norm(item.title),text:plain(item.summary||item.html),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О программе и авторах'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
+    for(const entry of searchIndex.slice()){
+      const it=entry.item;
+      if(!it.nxn)continue;
+      const odd=savedLesson('nxn:7:'+it.id);
+      entry.path='Большие кубы / 6×6 · Все чётные';
+      entry.title=norm('6×6 '+it.title);
+      searchIndex.push({item:odd,title:norm(odd.title),text:plain(it.oddSummary),path:'Большие кубы / 7×7 · Все нечётные'});
+    }
     searchIndex.forEach(entry=>{entry.normalizedText=norm(entry.text);});
   }
   function phaseTrail(phaseId) {
@@ -200,7 +208,7 @@
       result.id=normalizeTool(result.id);
       if(result.id==='cfop-solver'){result.id='solver';result.size=3;}
       if(result.id==='solver'){
-        if(['2','3','4','5'].includes(String(result.size)))result.size=Number(result.size);
+        if(Number.isInteger(Number(result.size))&&Number(result.size)>=2&&Number(result.size)<=50)result.size=Number(result.size);
         else delete result.size;
       }
     }
@@ -217,12 +225,12 @@
   }
   function hashFor(value) {
     const params=new URLSearchParams({view:value.type});
-    for(const key of ['id','q','scramble','kind','size','source'])if(value[key]!==undefined)params.set(key,String(value[key]));
+    for(const key of ['id','q','scramble','kind','size','source','paint'])if(value[key]!==undefined)params.set(key,String(value[key]));
     return '#'+params.toString();
   }
   function routeFromHash() {
     const params=new URLSearchParams(location.hash.slice(1));if(!params.has('view'))return null;
-    const result={type:params.get('view')};for(const key of ['id','q','scramble','kind','size','source'])if(params.has(key))result[key]=params.get(key);return result;
+    const result={type:params.get('view')};for(const key of ['id','q','scramble','kind','size','source','paint'])if(params.has(key))result[key]=params.get(key);return result;
   }
   function navigate(value,{replace=false,restoreScroll=false}={}) {
     if(!catalog)return;const next=normalizeRoute(value);
@@ -235,8 +243,25 @@
     $('#sidebar').classList.remove('expanded');
     if(!restoreScroll)$('#workspace').scrollTop=0;
   }
+  function dimensionTitle(item,size){
+    const title=size%2?item.oddTitle:item.title;
+    if(item.id==='BIG_MAIN-3')return size%2?'Все нечётные':'Все чётные';
+    return title.replace(/[67]×[67]/g,`${size}×${size}`).replace(/[67]BLD/g,size+'BLD');
+  }
+  function savedLesson(key) {
+    const match=/^nxn:([0-9]{1,2}):([\w-]+)$/.exec(key);
+    if(!match)return items.get(key);
+    const item=items.get(match[2]),size=bigSize(match[1]);
+    if(!item?.nxn||size<7)return;
+    return {...item,id:key,baseId:item.id,size,title:`${size}×${size} · ${dimensionTitle(item,size)}`};
+  }
   function openItem(id) {
-    const item=items.get(String(id));if(!item){toast('Материал не найден.');return;}
+    const item=savedLesson(String(id));if(!item){toast('Материал не найден.');return;}
+    if(item.nxn){
+      const size=item.size||bigSize(route?.size);
+      navigate(item.target_phase?{type:'phase',id:item.target_phase,size}:{type:'item',id:item.baseId||item.id,size});
+      return;
+    }
     if(item.redirect && phases.has(item.redirect))navigate({type:'phase',id:item.redirect});
     else if(item.kind==='submenu' && item.target_phase)navigate({type:'phase',id:item.target_phase});
     else if(item.kind==='tool')navigate({type:'tool',id:normalizeTool(item.tool || item.target_phase || item.id)});
@@ -289,22 +314,29 @@
   }
   function card(item,index,{intro=false,description}={}) {
     const saved=favorites.has(item.id);
-    const order=item.phaseId==='BIG_CUBES'&&route.id==='BIG_CUBES'?bigSize(route.size):0;
-    const figure=order>7?`<strong>${order}×${order}</strong>`:order?illustration('SIZE_'+order):illustration(item);
+    const order=item.nxn?(item.size||6):0;
+    const figure=order?illustration('SIZE_'+order):illustration(item);
     return `<article class="menu-card ${intro?'intro-card':''}"><button class="menu-open" data-open-item="${esc(item.id)}"><span class="menu-image">${item.lesson?lessonsUI.diagram(item.lesson.pattern):figure}</span><span class="menu-copy"><span class="menu-index">${item.lesson?'3×3':String(index+1).padStart(2,'0')}</span><h3 class="menu-title">${esc(item.title)}</h3>${description?`<p class="menu-description">${esc(description)}</p>`:''}</span>${icon('arrow','menu-arrow')}</button><button class="card-favorite" data-favorite="${esc(item.id)}" aria-label="${saved?'Убрать из избранного':'В избранное'}: ${esc(item.title)}" aria-pressed="${saved}" title="${saved?'Убрать из избранного':'В избранное'}">${icon('star')}</button></article>`;
   }
   function collectionFooter() {return `<div class="collection-footer"><span class="footer-text">${icon('book')} TwistForge · Библиотека алгоритмов</span><span class="footer-mark">learn. solve. repeat.</span></div>`;}
   function phaseName(phase) {return phases.get(phase.id)?.title || phaseTrail(phase.id).slice(-1)[0]?.title || phase.id;}
   function renderLargeCourse(phase,item){
-    const size=phase.five?'5×5':'4×4';
+    const n=phase.nxn?bigSize(route.size):phase.five?5:4;
+    const size=`${n}×${n}`;
+    if(phase.nxn){
+      const trail=bigTrail(n);
+      if(phase.id==='BLIND_NXN')trail.push({title:`Вслепую · ${n}BLD`,route:{type:'phase',id:phase.id,size:n}});
+      if(item)trail.push({title:dimensionTitle(item,n)});
+      setBreadcrumbs(trail);
+    }
     const host=document.createElement('section'), controller=new AbortController();
     const {signal}=controller;
     toolDisposer=()=>controller.abort();
     $('#content').replaceChildren(host);
     host.textContent=`Открываю курс ${size}…`;
-    (phase.five?import('./five/course.mjs'):import('./four/course.mjs')).then(module=>{
+    (phase.nxn?import('./nxn/course.mjs'):phase.five?import('./five/course.mjs'):import('./four/course.mjs')).then(module=>{
       if(!signal.aborted&&host.isConnected)
-        return module.mount(host,{phase,item,phases,signal,trainerData,icon,esc,toast,copy:copyText,openItem,navigate,favorites,source:route.source,scramble:route.scramble});
+        return module.mount(host,{phase,item,phases,size:n,signal,trainerData,icon,esc,toast,copy:copyText,openItem,navigate,favorites,source:route.source,scramble:route.scramble});
     }).catch(error=>{if(!signal.aborted)host.textContent=`Не удалось открыть курс ${size}. `+error.message;});
   }
   function renderPocket(phase,item){
@@ -334,9 +366,6 @@
     const n=Number(value);
     return Number.isInteger(n)&&n>=6&&n<=50?n:6;
   }
-  function bigLessons(){
-    return phases.get('BIG_CUBES').items.filter(i=>i.id!=='BIG_CUBES-1');
-  }
   function bigTrail(n) {
     return [...phaseTrail('BIG_MAIN'),{title:`Кубик ${n}×${n}`,route:{type:'phase',id:'BIG_CUBES',size:n}}];
   }
@@ -354,33 +383,17 @@
       <p>Выберите размер кубика, чтобы открыть его уроки и практику.</p>
       <div class="big-grid">${choices.map(([n,art,desc,id])=>`<button class="big-size" ${id?`data-open-item="${id}"`:'data-big="7"'}>
       ${illustration(art)}<span><strong>${n}×${n}${n>=6?`<b class="big-family ${n%2?'odd':'even'}">${bigFamily(n)}</b>`:''}</strong><span>${desc}</span></span>${icon('arrow')}</button>`).join('')}</div>
-      <form class="big-custom"><label for="big-order">Другой размер<span>Общие приёмы и виртуальный куб от 8×8 до 50×50</span></label>
+      <form class="big-custom"><label for="big-order">Другой размер<span>Уроки, решатель и виртуальный куб от 8×8 до 50×50</span></label>
       <div><input id="big-order" aria-label="Размер от 8 до 50" type="number" inputmode="numeric" min="8" max="50" value="8" required><button>Открыть ${icon('arrow')}</button></div></form></section>`+collectionFooter();
     const open=n=>navigate({type:'phase',id:'BIG_CUBES',size:n});
     $('[data-big]').onclick=()=>open(7);
     $('.big-custom').onsubmit=e=>{e.preventDefault();open($('#big-order').valueAsNumber);};
   }
-  function renderBigLessons(){
-    const n=bigSize(route.size);
-    const lessons=bigLessons();
-    setBreadcrumbs(bigTrail(n));
-    const art=n===7?'SIZE_7':n===6?'SIZE_6':null;
-    const play={type:'tool',id:'virtual-puzzles',kind:'cube',size:n};
-    const back=esc(JSON.stringify({type:'phase',id:'BIG_MAIN'}));
-    const savedId='BIG_MAIN-3';
-    const mark=n<=6?`<button class="card-favorite" aria-label="Избранное" data-favorite="${savedId}" aria-pressed="${favorites.has(savedId)}">${icon('star')}</button>`:'';
-    $('#content').innerHTML=`<div class="fc-top"><button class="back-link" data-route="${back}">${icon('back')} Большие кубы</button>${mark}</div>`+
-      hero(`Кубик ${n}×${n}`,`Общие приёмы сборки для ${n%2?'нечётных кубов от 7×7':'чётных кубов от 6×6'}.`,art,bigFamily(n))+
-      `<div class="fc-actions"><button class="fc-primary" data-route="${esc(JSON.stringify(play))}">Виртуальный ${n}×${n}</button></div>
-      <div class="section-heading"><h2>Общие приёмы</h2></div>
-      <div class="menu-grid">${lessons.map((it,i)=>card(it,i)).join('')}</div>`+collectionFooter();
-  }
   function renderPhase() {
     const phase=phases.get(route.id);if(!phase){renderMissing();return;}
     const title=phaseName(phase);setBreadcrumbs(phaseTrail(phase.id));
     if(phase.id==='BIG_MAIN')return renderBigMenu();
-    if(phase.id==='BIG_CUBES')return renderBigLessons();
-    if(phase.four||phase.five)return renderLargeCourse(phase);
+    if(phase.four||phase.five||phase.nxn)return renderLargeCourse(phase);
     if(phase.pocket)return renderPocket(phase);
     if(phase.id==='BLIND')return renderBlindCourse();
     if(phase.id==='G2F' && window.TwistForgeCourse){
@@ -440,7 +453,7 @@
     $('#content').innerHTML=`<div class="page-heading"><h1 class="page-title">Материал не найден</h1></div>`+emptyState('Вернёмся к обучалкам','Этот материал сейчас недоступен. Другие разделы можно открыть в меню.',`<button class="action-button" data-route="${esc(JSON.stringify(defaultRoute()))}">${icon('back')} К обучалкам</button>`);
   }
   function renderFavorites() {
-    setBreadcrumbs([{title:'Избранное'}]);const saved=[...favorites].map(id=>items.get(id)).filter(Boolean);
+    setBreadcrumbs([{title:'Избранное'}]);const saved=[...favorites].map(savedLesson).filter(Boolean);
     $('#content').innerHTML=hero('Избранное','Любимые обучалки и алгоритмы — всегда под рукой.','favorites','Личная библиотека')+(saved.length?`<div class="section-heading"><h2>Сохранённые материалы</h2><span>${saved.length}</span></div><div class="menu-grid">${saved.map((item,index)=>card(item,index)).join('')}</div>`:emptyState('Сохраните первый алгоритм','Нажмите на звёздочку у обучалки или статьи. Сохранённые материалы появятся здесь.',`<button class="action-button" data-route="${esc(JSON.stringify(defaultRoute()))}">Открыть обучалки ${icon('arrow')}</button>`));
   }
   function renderExtras() {
@@ -547,12 +560,11 @@
   }
   function renderArticle() {
     const item=items.get(route.id);if(!item){renderMissing();return;}
-    const big=item.phaseId==='BIG_CUBES'&&item.id!=='BIG_CUBES-1';
-    const trail=big?bigTrail(bigSize(route.size)):isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.title}]);
-    if(item.four||item.five)return renderLargeCourse(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
+    const trail=isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.title}]);
+    if(item.four||item.five||item.nxn)return renderLargeCourse(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.pocket)return renderPocket(phases.get(item.phaseId),item);
     if(item.phaseId==='BLIND')return renderBlindCourse(item);
-    const backRoute=big?trail.at(-1).route:isAboutItem(item)?{type:'settings'}:item.phaseId==='__EXTRAS__'?{type:'extras'}:{type:'phase',id:item.phaseId};
+    const backRoute=isAboutItem(item)?{type:'settings'}:item.phaseId==='__EXTRAS__'?{type:'extras'}:{type:'phase',id:item.phaseId};
     const saved=favorites.has(item.id),video=videoLink(item);
     $('#content').innerHTML=`<div class="article-layout"><button class="back-link" data-route="${esc(JSON.stringify(backRoute))}">${icon('back')} ${esc(trail.slice(-1)[0]?.title || 'К разделу')}</button><header class="page-heading article-heading"><div><div class="eyebrow">${esc(trail.slice(-1)[0]?.title || 'Обучалка')}</div><h1 class="page-title">${esc(item.title)}</h1></div><div class="article-actions"><div class="page-size-controls" aria-label="Размер текста"><button class="icon-button" data-reader="small" title="Мелкий текст" aria-label="Мелкий текст">A−</button><button class="icon-button" data-reader="normal" title="Обычный текст" aria-label="Обычный текст">A</button><button class="icon-button" data-reader="large" title="Крупный текст" aria-label="Крупный текст">A+</button></div><button class="action-button ${saved?'saved':''}" data-favorite="${esc(item.id)}" aria-pressed="${saved}">${icon(saved?'check':'star')}<span>${saved?'В избранном':'В избранное'}</span></button></div></header>${video?`<div class="article-video"><a class="action-button" href="${esc(video)}" target="_blank" rel="noopener noreferrer">${icon('play')} Открыть видеоурок ${icon('arrow')}</a></div>`:''}<article class="article-body reader-${esc(readerSize)}" id="article-body"></article><div id="article-pagination"></div><div class="article-source">${icon('book')} ${isAboutItem(item)?'Исходная библиотека · RG2 / RubicsGuide. Автор гайда TwistForge · Павел':'Материалы · RubicsGuide'}</div></div>`;
     if(item.lesson && lessonsUI){
@@ -587,18 +599,18 @@
       });
     }else if(item.html)prepareArticle($('#article-body'),item.html);
     else $('#article-body').innerHTML=`<p>${video?'К этому разделу доступен видеоурок. Откройте его по ссылке выше.':'В этом разделе нет текстового описания.'}</p>`;
-    const siblings=big?bigLessons():phases.get(item.phaseId)?.items || extraItems;
+    const siblings=phases.get(item.phaseId)?.items || extraItems;
     const index=siblings.findIndex(other=>other.id===item.id),previous=index>0?siblings[index-1]:null,next=index>=0?siblings[index+1]:null;
     if(previous || next)$('#article-pagination').innerHTML=`<nav class="article-pagination" aria-label="Соседние материалы">${previous?`<button data-open-item="${esc(previous.id)}">${icon('back')}<span><small>ПРЕДЫДУЩИЙ МАТЕРИАЛ</small><strong>${esc(previous.title)}</strong></span></button>`:'<span></span>'}${next?`<button data-open-item="${esc(next.id)}"><span><small>СЛЕДУЮЩИЙ МАТЕРИАЛ</small><strong>${esc(next.title)}</strong></span>${icon('arrow')}</button>`:''}</nav>`;
   }
   function toggleFavorite(id) {
-    if(!items.has(id))return;const adding=!favorites.has(id);if(adding)favorites.add(id);else favorites.delete(id);
+    if(!savedLesson(id))return;const adding=!favorites.has(id);if(adding)favorites.add(id);else favorites.delete(id);
     write('rg2.favorites',[...favorites]);toast(adding?'Добавлено в избранное':'Удалено из избранного');
     if(route.type==='favorites'){render();return;}
     renderNavigation();document.querySelectorAll('[data-favorite]').forEach(button=>{
       if(button.dataset.favorite!==id)return;button.setAttribute('aria-pressed',String(adding));
       if(button.closest('.cfop-stage')){button.setAttribute('aria-label',(adding?'Убрать из избранного · ':'В избранное · ')+items.get(id).title);button.innerHTML=icon(adding?'check':'star');}
-      else if(button.classList.contains('card-favorite')){button.title=adding?'Убрать из избранного':'В избранное';button.setAttribute('aria-label',`${button.title}: ${items.get(id).title}`);}
+      else if(button.classList.contains('card-favorite')){button.title=adding?'Убрать из избранного':'В избранное';button.setAttribute('aria-label',`${button.title}: ${savedLesson(id).title}`);}
       else {button.classList.toggle('saved',adding);button.innerHTML=icon(adding?'check':'star')+`<span>${adding?'В избранном':'В избранное'}</span>`;}
     });
   }
@@ -699,7 +711,7 @@
       let cancelled=false,dispose=null;toolDisposer=()=>{cancelled=true;dispose?.();};
       const initialSpec=route.kind||route.size?{kind:route.kind||'cube',size:Number(route.size)||3}:route.source==='cfop'?{kind:'cube',size:3}:null;
       const initialState=route.source==='cfop'?read('rg2.cfop.input',null):null;
-      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:()=>navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
+      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:()=>navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
       return;
     }
     if(tool.id==='solver'){

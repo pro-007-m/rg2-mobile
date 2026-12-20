@@ -1,11 +1,15 @@
 import {createPuzzleRenderer} from '../puzzles/renderer.mjs';
-import {parseAlg,applyMove,invertMove,solvedState} from '../puzzles/core.mjs';
+import {parseAlg,applyAlg,applyMove,invertAlg,invertMove,solvedState} from '../puzzles/core.mjs';
 import {masked,colors} from './art.mjs';
 
 export function player(n,host,options={}){
   const moves=parseAlg(options.algorithm||'',n),total=moves.length;
   const controller=new AbortController(),{signal}=controller;
   let initial=Uint8Array.from(options.state||solvedState(n)),state=initial.slice(),visible=masked(n,initial,options.mask);
+  // Solver stages have already been replayed by the worker. Reuse their final
+  // state for direct jumps, unless a mask must be followed sticker by sticker.
+  let end=options.verifiedEnd?.length===initial.length&&(!options.mask||options.mask==='all')
+    ?Uint8Array.from(options.verifiedEnd):null;
   let index=0,all=false,playing=false,task=null,renderer,down;
   const root=document.createElement('div');
   root.className='four-view';
@@ -73,9 +77,22 @@ export function player(n,host,options={}){
   function seek(target){
     if(signal.aborted||!Number.isInteger(target))return;
     pause();target=Math.max(0,Math.min(target,total));
-    if(target<index/2){state=initial.slice();visible=masked(n,state,options.mask);index=0;}
-    while(index>target)advance(invertMove(moves[index-1],n),-1);
-    while(index<target)advance(moves[index],1);
+    if(target<Math.abs(target-index)){state=initial.slice();visible=masked(n,state,options.mask);index=0;}
+    if(end&&total-target<Math.abs(target-index)){state=end.slice();visible=state;index=total;}
+    if(target!==index){
+      // Compose the entire interval once. The mask belongs to the original
+      // stickers and must travel with them in both directions.
+      const interval=target<index?invertAlg(moves.slice(target,index),n):moves.slice(index,target);
+      if(!options.mask||options.mask==='all'){
+        state=Uint8Array.from(applyAlg(state,n,interval));visible=state;
+      }else{
+        const labels=Uint32Array.from({length:state.length},(_,i)=>i);
+        const perm=applyAlg(labels,n,interval);
+        state=Uint8Array.from(perm,i=>state[i]);
+        visible=Uint8Array.from(perm,i=>visible[i]);
+      }
+      index=target;
+    }
     draw();update();notify();
   }
   async function step(dir=1,loop=false){
@@ -107,5 +124,5 @@ export function player(n,host,options={}){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();},{signal});
   draw();update();if(options.signal?.aborted)destroy();else if(options.autoplay)play();
   return {destroy,reset:()=>seek(0),pause,play,seek,getState:()=>state.slice(),
-    setState(next){initial=Uint8Array.from(next);state=initial.slice();visible=masked(n,initial,options.mask);index=0;seek(0);}};
+    setState(next){end=null;initial=Uint8Array.from(next);state=initial.slice();visible=masked(n,initial,options.mask);index=0;seek(0);}};
 }

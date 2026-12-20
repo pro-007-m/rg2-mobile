@@ -148,7 +148,7 @@
     BLIND_4X4:()=>cube({n:4,extra:band}), BLIND_5X5:()=>cube({n:5,extra:band}), 'MAIN_2X2-4':()=>cube({n:2,extra:band}),
     MAIN_2X2:()=>cube({n:2,twist:-20}), BEGIN_2X2:()=>cube({n:2}), ADVANCED_2X2:()=>cube({n:2,twist:17}),
     ORTEGA:()=>cube({n:2,faces:['Y','GGhh','BBcc']}), CLL:()=>cube({n:2,faces:['YYWG','RYhh','YOcc']}),
-    SIZE_6:()=>cube({n:6}), SIZE_7:()=>cube({n:7}), BIG_MAIN:()=>cube({n:5,twist:-20}), BIG_CUBES:()=>cube({n:6,twist:19}),
+    BLIND_NXN:()=>cube({n:6,extra:band}), SIZE_6:()=>cube({n:6}), SIZE_7:()=>cube({n:7}), BIG_MAIN:()=>cube({n:5,twist:-20}), BIG_CUBES:()=>cube({n:6,twist:19}),
     BEGIN_4X4:()=>cube({n:4}), YAU_4X4:()=>cube({n:4,faces:['WYYWWYYWWYYWWYYW','GGGGghhgggghhhhh','BBBBbccbbcbccccc']}),
     BEGIN_5X5:()=>cube({n:5}), CUB_3X3X2:()=>cube({height:2}), CUBOID_2X2X3:()=>group(cube({n:2,height:3,faces:['W','GGgghh','BBbbcc']}),'translate(11 6) scale(.83)'),
     MAIN_OTHER3X3:()=>cube({style:'mirror',faces:['W','S','B']}), MIRROR:()=>cube({style:'mirror',faces:['W','S','D']}),
@@ -178,6 +178,7 @@
   function cover(key){
     return render('cover-'+key,()=>{
       if(Object.hasOwn(variant,key))return variant[key]();
+      if(/^SIZE_(?:[89]|[1-4][0-9]|50)$/.test(key))return cube({n:Number(key.slice(5))});
       const cut=key==='MAIN_SKEWB'?'skewb':skewbs[key];
       if(cut)return cube({n:2,style:cut,faces:({
         IVY:['WG','GB','BW'],CLOVER:['WY','GG','BB'],CONTAINER:['WW','OO','BB'],
@@ -213,6 +214,8 @@
     });
   }
   function tile(item){
+    if(item.nxn&&item.size)return cover('SIZE_'+item.size);
+    if(item.nxn)return cover(item.phaseId==='BLIND_NXN'||item.target_phase==='BLIND_NXN'?'BLIND_NXN':'BIG_CUBES');
     if(item.five)return cover(item.target_phase||item.phaseId||'BEGIN_5X5');
     if(item.four)return cover(item.target_phase||item.phaseId||'BEGIN_4X4');
     if(item.pocket)return pocketTile(item);

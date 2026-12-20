@@ -14,7 +14,7 @@ const title=spec=>`${FAMILY_NAMES[spec.kind]} ${spec.kind==='cube'?`${spec.size}
 export function mount(container,{initialSpec=null,initialState=null,lesson=null,onOpenSolver=null}={}){
   if(!document.querySelector('#puzzles-styles')){const css=document.createElement('link');css.id='puzzles-styles';css.rel='stylesheet';css.href=new URL('./view.css',import.meta.url);document.head.append(css);}
   const prefs={speed:1,quality:'auto',crossColor:0,pauseForChoice:true,...read(PREFS,{})};
-  let setup=lesson?.setup;
+  let setup=lesson?.setup,paint=lesson?.paint;
   if(lesson){prefs.crossColor=0;prefs.pocketMethod=lesson.method;}
   prefs.speed=Math.max(.25,Math.min(4,Number(prefs.speed)||1));prefs.crossColor=Number.isInteger(Number(prefs.crossColor))&&Number(prefs.crossColor)>=0&&Number(prefs.crossColor)<6?Number(prefs.crossColor):0;
   if(!['auto','high','medium','low'].includes(prefs.quality))prefs.quality='auto';
@@ -47,9 +47,22 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
     stopAll();const token=epoch;await persist();if(disposed)return;
     $('[data-role=loading]').hidden=false;
     try{
-      const replacement=restore?next:await createGame(normalizeSpec(next),{crossColor:prefs.crossColor,...(initialState&&next.kind==='cube'&&Number(next.size)===3?{initialState}:{} )});initialState=null;
+      // Large-cube lesson setups start in solvedState order (white U, yellow D).
+      // The selected cross for hints is independent of this starting frame.
+      const lessonFrame=lesson&&(setup||paint)&&next.kind==='cube'&&Number(next.size)>=4;
+      const replacement=restore?next:await createGame(normalizeSpec(next),{crossColor:lessonFrame?3:prefs.crossColor,...(initialState&&next.kind==='cube'&&Number(next.size)===3?{initialState}:{} )});initialState=null;
       if(disposed||token!==epoch)return;
-      if(setup&&[4,5].includes(replacement.spec.size)&&replacement.spec.kind==='cube'){
+      if(paint&&replacement.spec.kind==='cube'&&replacement.spec.size>=6){
+        const {checkNx}=await import('../nxn/solver-engine.mjs');
+        if(disposed||token!==epoch)return;
+        const n=replacement.spec.size;
+        if(paint.length!==6*n*n||/[^0-5]/.test(paint))throw Error('Неверная раскраска урока.');
+        const state=Uint32Array.from(paint,Number),check=checkNx(state,n);
+        if(!check.valid)throw Error(check.message);
+        replacement.initial=state;replacement.state=state.slice();replacement.syncGoal();
+        paint=null;setup=null;
+      }
+      if(setup&&replacement.spec.size>=4&&replacement.spec.kind==='cube'){
         const moves=replacement.applyInstant(setup,{source:'scramble',stage:`Установка урока ${replacement.spec.size}×${replacement.spec.size}`});
         replacement.markScramble(moves);setup=null;
       }

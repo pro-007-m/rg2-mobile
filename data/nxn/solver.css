@@ -1,0 +1,13 @@
+.nx-sol .nx-net-wrap{min-width:0;overflow:auto;overscroll-behavior-inline:contain}
+.nx-sol .four-sol-face>div{grid-template-columns:repeat(var(--nx-order),minmax(0,1fr))}
+.nx-sol .four-sol-net.four-sol-single{width:min(100%,350px);min-width:calc(var(--nx-order)*28px)}
+.nx-sol .four-sol-net:not(.four-sol-single){min-width:calc(var(--nx-order)*54px)}
+.nx-sol .four-sol-face button{display:grid;place-items:center;min-height:0;overflow:hidden;line-height:1;box-sizing:border-box}
+.nx-sol .four-sol-single .four-sol-face strong{position:sticky;left:0}
+.nx-sol .four-sol-paint{grid-template-columns:minmax(0,1fr)}
+.nx-sol .four-sol-palette button{font-size:clamp(11px,1.35cqw,14px)}
+.nx-sol .four-sol-palette span{overflow-wrap:anywhere}
+.nx-sol .four-sol-current,.nx-sol .four-sol-stage,.nx-sol .four-sol-line{overflow-wrap:anywhere}
+.nx-sol .four-sol-stages{max-height:min(600px,60vh);overflow:auto}
+@container (max-width:660px){.nx-sol .four-sol-palette{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:420px){.nx-sol .four-sol-palette button{display:grid;padding:6px 0;font-size:12px}}

@@ -620,74 +620,6 @@
         "images/main3x3/main_6.png"
       ]
     },
-    "BIG_MAIN-3": {
-      "sha256": "2d95a4d703f9f07e816df3ffb410246a504f5c3f5ab83bdc60d369bff0a44be1",
-      "assets": [
-        "images/big_main/big_main_4.png"
-      ]
-    },
-    "BIG_CUBES-0": {
-      "sha256": "d2e5b2546db22073f8fb6b01d477e87dbe6c3b54ad3022b7ad303d0f547a207c",
-      "assets": [
-        "images/big_main/big_cubes/big_cubes_1.png",
-        "images/big_main/big_cubes/big_cubes_1_1.png",
-        "images/big_main/big_cubes/big_cubes_1_2.png"
-      ],
-      "visibleTextSha256": "393f8af88da655f791deacffacf4526a06ebac875b8b432afae60447085efb32"
-    },
-    "BIG_CUBES-2": {
-      "sha256": "57c75d639cc6ff76d3e3b54b7359a260b5c70942750e66e637518095fa7327ee",
-      "assets": [
-        "images/big_main/big_cubes/big_cubes_2.png",
-        "images/big_main/big_cubes/freeslice_1.png",
-        "images/big_main/big_cubes/freeslice_11.png",
-        "images/big_main/big_cubes/freeslice_12.png",
-        "images/big_main/big_cubes/freeslice_13.png",
-        "images/big_main/big_cubes/freeslice_2.png",
-        "images/big_main/big_cubes/freeslice_24.png",
-        "images/big_main/big_cubes/freeslice_3.png",
-        "images/big_main/big_cubes/freeslice_4.png",
-        "images/big_main/big_cubes/freeslice_5.png",
-        "images/big_main/big_cubes/freeslice_6.png",
-        "images/big_main/big_cubes/freeslice_7.png"
-      ],
-      "visibleTextSha256": "588225ec1544834e813b72e79e08d1a5f7762ce9e1c14c33649b339a6a2a6605"
-    },
-    "BIG_CUBES-3": {
-      "sha256": "2d8b32db3575d4640989ed4953801c5aa8e6313b0baae2e805bfbfa85e875b6a",
-      "assets": [
-        "images/big_main/big_cubes/big_cubes_3.png",
-        "images/big_main/big_cubes/freeslice_14.png",
-        "images/big_main/big_cubes/freeslice_15.png",
-        "images/big_main/big_cubes/freeslice_16.png",
-        "images/big_main/big_cubes/freeslice_17.png",
-        "images/big_main/big_cubes/freeslice_18.png",
-        "images/big_main/big_cubes/freeslice_19.png",
-        "images/big_main/big_cubes/freeslice_20.png",
-        "images/big_main/big_cubes/freeslice_21.png",
-        "images/big_main/big_cubes/freeslice_22.png",
-        "images/big_main/big_cubes/freeslice_23.png",
-        "images/big_main/big_cubes/freeslice_8.png",
-        "images/big_main/big_cubes/freeslice_9.png"
-      ],
-      "visibleTextSha256": "252100c22c0fcaf8caaf9ac8e434e8548b0c240cb38d401d5a4fe66be6f85a47"
-    },
-    "BIG_CUBES-4": {
-      "sha256": "0a40b6af8b9575bcb38b10d095703683711a20f8dc2f7780e2a86ed24f93bde9",
-      "assets": [
-        "images/big_main/big_cubes/big_cubes_4.png",
-        "images/big_main/big_cubes/paritet_1.png",
-        "images/big_main/big_cubes/paritet_2.png",
-        "images/big_main/big_cubes/paritet_3.png",
-        "images/big_main/big_cubes/paritet_5.png",
-        "images/big_main/big_cubes/paritet_6.png",
-        "images/big_main/big_cubes/paritet_7.png",
-        "images/big_main/big_cubes/paritet_8.png",
-        "images/big_main/big_cubes/v4x4_begin_8_1.png",
-        "images/big_main/big_cubes/v4x4_begin_8_2.png"
-      ],
-      "visibleTextSha256": "8bdfc6530a6a6d86d8c6faa70050f815ece34fb495f4c6e991f392d9bc6972b7"
-    },
     "MAIN_OTHER-0": {
       "sha256": "ca10ef901ea88d55eef03aaf6dc1728e40415be58a841f9137b17db76aef3b67",
       "assets": [
@@ -2658,10 +2590,15 @@
     "BEGIN_5X5-6",
     "BEGIN_5X5-7",
     "BEGIN_5X5-8",
+    "BIG_CUBES-0",
     "BIG_CUBES-1",
+    "BIG_CUBES-2",
+    "BIG_CUBES-3",
+    "BIG_CUBES-4",
     "BIG_MAIN-0",
     "BIG_MAIN-1",
     "BIG_MAIN-2",
+    "BIG_MAIN-3",
     "BIG_MAIN-4",
     "BLIND_4X4-0",
     "BLIND_4X4-1",

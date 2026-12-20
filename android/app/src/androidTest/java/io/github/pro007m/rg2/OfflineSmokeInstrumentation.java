@@ -211,6 +211,39 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 return {course:true,animated:true,paint:true,solver:true,blind:true,practice:true};
                 """, 45000);
             screenshot("01-five-course");
+            runJs("""
+                const app=window.RG2App,q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+                const wait=async s=>{for(let i=0;i<240;i++){if(q(s))return q(s);await new Promise(r=>setTimeout(r,60))}throw Error('NxN missing '+s+' '+location.hash+' '+q('#content').innerText.slice(0,200))};
+                const click=async s=>(await wait(s)).click();
+                for(const n of [6,7]){
+                  app.navigate({type:'phase',id:'BIG_MAIN'});
+                  await click(n===6?'[data-open-item="BIG_MAIN-3"]':'[data-big="7"]');
+                  await wait('.nx-course [data-topic=edges]');
+                  if(all('.fc-grid [data-topic]').length!==9||!q('.nx-course h1').textContent.includes(n+'×'+n))throw Error('NxN hub');
+                  await click('[data-map]');await wait('.nx-row');await click('.nx-course [data-next]');
+                  if(all('.nx-row i').length!==n||all('.nx-row .active').length!==2)throw Error('NxN layer picker');
+                  await click('[data-edges]');await click('[data-open-item="BIG_CUBES-2"]');
+                  await wait('[data-fv=next]');
+                  if(+app.state.route.size!==n)throw Error('NxN size lost');
+                  await click('[data-solve]');await wait('.nx-sol textarea');
+                  if(!q('.nx-sol textarea').value)throw Error('NxN solver transfer');
+                  await click('[data-sol=paint]');await click('[data-sol=transfer]');
+                  await wait('[data-cell]');
+                  await click('[data-sol=solve]');await wait('[data-stage]');
+                  app.navigate({type:'phase',id:'BLIND_NXN',size:n});
+                  await click('[data-b=open]');await wait('.nx-blind [data-b-player]');
+                  app.navigate({type:'phase',id:'BIG_CUBES',size:n,source:'nxn-practice'});
+                  await click('[data-answers] button');await wait('[data-answer]:not([hidden])');
+                }
+                app.navigate({type:'phase',id:'BIG_MAIN'});
+                q('#big-order').value='10';q('.big-custom button').click();
+                await wait('.nx-course [data-topic=parity]');
+                if(+app.state.route.size!==10)throw Error('custom NxN size');
+                app.navigate({type:'phase',id:'BIG_CUBES',size:7});
+                await wait('.nx-course [data-topic=parity]');
+                return {sizes:[6,7,10],layers:true,paint:true,solver:true,blind:true,practice:true};
+                """, 85000);
+            screenshot("01-nxn-course");
             if (expectGithubUpdater) {
                 waitFor("GitHub update capability", "RG2Mobile.nativeInfo?.githubUpdates === true", 5000);
                 runJs("RG2App.navigate({type:'settings'});return { opened:true };", 4000);
@@ -291,8 +324,8 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const a=RG2App,c=a.catalog;
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
-                const phaseCount=70+Number(pairs)+Number(coll);
-                const itemCount=715+(pairs?42:0)+(coll?40:0);
+                const phaseCount=71+Number(pairs)+Number(coll);
+                const itemCount=745+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const checked=[];
                 for(const asset of sample){
@@ -327,7 +360,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             homeDetails.put("training2x2", verifyPocketMenu());
             record("home-route", homeDetails);
             record("article-favorite", runJs("""
-                const item=[...RG2App.items.values()].find(i=>i.phaseId==='BIG_CUBES'&&i.kind==='article'&&i.html?.includes('<img'));
+                const item=[...RG2App.items.values()].find(i=>i.phaseId==='CUBOID_2X2X3'&&i.kind==='article'&&i.html?.includes('<img'));
                 if(!item)throw Error('article with diagram missing');window.__smokeArticle=item.id;
                 RG2App.openItem(item.id);
                 const body=document.querySelector('#article-body'),button=document.querySelector('.article-actions [data-favorite]');
@@ -375,7 +408,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 RG2App.navigate({type:'tools'});
                 click(q('[data-tool="solver"]'));
                 await wait(()=>visible(q('[data-solve-size="3"]')),'choice');
-                check(all('[data-solve-size]').length===4 && !!q('[data-solve-size="5"]') && !!q('[data-solve-size="4"]'),'solver sizes');
+                check(all('[data-solve-size]').length===6 && !!q('[data-solve-size="6"]') && !!q('[data-solve-size="7"]') && !!q('[data-solve-size="5"]') && !!q('[data-solve-size="4"]'),'solver sizes');
                 for(const img of all('.tf-pick img'))await img.decode();
                 layout('chooser');return {choices:2};
                 """,13000);
@@ -968,7 +1001,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
 
     private void runReviewChecks() throws Exception {
         String appLabel = getTargetContext().getPackageManager().getApplicationLabel(getTargetContext().getApplicationInfo()).toString();
-        require((PACKAGE.endsWith(".preview") ? "TwistForge · 5×5 Preview" : "TwistForge").equals(appLabel), "Visible Android application name was not renamed");
+        require((PACKAGE.endsWith(".preview") ? "TwistForge · Большие кубы Preview" : "TwistForge").equals(appLabel), "Visible Android application name was not renamed");
         waitFor("review controller", "Boolean(window.TwistForgeReview)", 10000);
         runJs("await TwistForgeReview.ready;return {ready:true};", 10000);
         reviewDatabaseBackup = runJs("const db=await new Promise((ok,bad)=>{const r=indexedDB.open('twistforge-review',1);r.onupgradeneeded=()=>r.result.createObjectStore('workspace');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});const entries=await new Promise((ok,bad)=>{const entries=[],r=db.transaction('workspace').objectStore('workspace').openCursor();r.onsuccess=()=>{const c=r.result;if(c){entries.push({key:c.key,value:c.value});c.continue()}else ok(entries)};r.onerror=()=>bad(r.error)});db.close();return {entries};", 10000);

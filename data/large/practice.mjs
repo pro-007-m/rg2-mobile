@@ -40,10 +40,10 @@ export function practice(kit,host,ctx){
     if(!quiz){timer=bindTimer($('[data-timer]'),key,variant,signal);return;}
     const visible=item=>masked(start(caseSetup(item)),item.mask).join('');
     const shown=visible(c);
-    const answers=[c.title],bag=available.filter(x=>visible(x.c)!==shown);
+    const answers=[c.title],bag=available.filter(x=>x.c!==c);
     while(answers.length<4&&bag.length){
-      const title=bag.splice(Math.floor(Math.random()*bag.length),1)[0].c.title;
-      if(!answers.includes(title))answers.splice(Math.floor(Math.random()*(answers.length+1)),0,title);
+      const other=bag.splice(Math.floor(Math.random()*bag.length),1)[0].c,title=other.title;
+      if(!answers.includes(title)&&visible(other)!==shown)answers.splice(Math.floor(Math.random()*(answers.length+1)),0,title);
     }
     for(const title of answers){
       const b=document.createElement('button');b.textContent=title;
