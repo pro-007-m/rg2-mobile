@@ -337,3 +337,10 @@ body.mobile-device .sidebar .brand strong{font-size:23px;letter-spacing:-1px}
 body.mobile-device .bc-switch input[type=checkbox]{width:38px;height:22px}
 body.mobile-device .bc-switch{min-height:44px}
 body.mobile-device .bc-options{row-gap:7px}
+/* Each grid cell follows its face. Keep full-size touch targets on the controls outside the net. */
+body.mobile-device .four-sol-face button,
+body.mobile-device .four-bface button,
+body.mobile-device .fv-flat button{min-height:0;min-width:0;width:100%;padding:0;aspect-ratio:1}
+body.mobile-device .four-sol-face>div{aspect-ratio:1}
+body.mobile-device .four-sol-net:not(.four-sol-single) .four-sol-face button{font-size:clamp(8px,2.4vw,14px)}
+body.mobile-device .four-sol-net.four-sol-single{max-width:260px}

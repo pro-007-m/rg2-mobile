@@ -1,0 +1,16 @@
+/* Shared four/blind.css handles the player and controls. The 5×5 net
+   has 25 facelets per face and a separate control for each orbit. */
+.five-blind .four-bface {
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:repeat(5,minmax(0,1fr));
+}
+.five-blind .four-bface>* {font-size:clamp(9px,3.8cqw,17px)}
+.five-blind .four-bnet {max-width:570px}
+.five-blind .four-btabs {grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.five-blind .four-btabs button {min-width:0}
+.five-blind .four-btabs button span:nth-child(2) {font:600 16px/1.5 Consolas,monospace;letter-spacing:.05em;word-spacing:.06em;overflow-wrap:anywhere;max-width:100%}
+.five-blind .five-equator {font-size:14px;color:var(--accent)}
+@media(max-width:550px){
+  .five-blind .four-btabs {grid-template-columns:minmax(0,1fr)}
+  .five-blind .four-bface button::before {inset:-1px}
+}

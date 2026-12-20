@@ -5,7 +5,8 @@ export async function mount(host,ctx){
     const cards=[
       [2,'MAIN_2X2','Камера, раскраска или скрамбл','Начальный метод, LBL, Ortega, CLL и EG'],
       [3,'MAIN3X3','Камера или раскраска','CFOP с поддержкой COLL'],
-      [4,'BEGIN_4X4','Раскраска или скрамбл','Редукция, Яу и Hoya']
+      [4,'BEGIN_4X4','Раскраска или скрамбл','Редукция, Яу и Hoya'],
+      [5,'BEGIN_5X5','Раскраска или скрамбл','Редукция, Яу 5 и Hoya']
     ];
     host.innerHTML=`<section class="tf-chooser" aria-labelledby="tf-solver-title">
       <div class="tf-solve-intro"><div class="eyebrow">Решатель</div><h1 id="tf-solver-title">Какой кубик решаем?</h1>
@@ -29,12 +30,14 @@ export async function mount(host,ctx){
   swap.onclick=()=>navigate({type:'tool',id:'solver'});
   host.before(swap);
   signal.addEventListener('abort',()=>swap.remove(),{once:true});
-  if(size===4){
-    const [{mount:solve},{player}]=await Promise.all([import('../four/solver.mjs'),import('../four/player.mjs')]);
+  if(size===4||size===5){
+    const [{mount:solve},{player}]=await (size===5
+      ?Promise.all([import('../five/solver.mjs'),import('../five/player.mjs')])
+      :Promise.all([import('../four/solver.mjs'),import('../four/player.mjs')]));
     if(signal.aborted)return;
     const dispose=await solve(host,{...ctx,player,method:ctx.source||'reduction',crossColor:0,
       back:()=>navigate({type:'tool',id:'solver'}),
-      virtual:scramble=>navigate({type:'tool',id:'virtual-puzzles',kind:'cube',size:4,source:'four',scramble})});
+      virtual:scramble=>navigate({type:'tool',id:'virtual-puzzles',kind:'cube',size,source:size===5?'five':'four',scramble})});
     if(typeof dispose==='function'){if(signal.aborted)dispose();else signal.addEventListener('abort',dispose,{once:true});}
     return;
   }

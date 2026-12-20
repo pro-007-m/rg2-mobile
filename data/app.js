@@ -8,7 +8,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.12.0';
+  const APP_VERSION='1.13.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -36,6 +36,7 @@
   let catalog = null, trainerData = null, route = null, toolDisposer = null, toastTimer = null, searchTimer = null;
   let historyIndex = 0, historyMax = 0, nativeDark, searchIndex = [], bootError = null;
   let favorites = new Set(read('rg2.favorites', []));
+  if(favorites.delete('BIG_CUBES-1'))favorites.add('BEGIN_5X5-8');
   let readerSize = read('rg2.readerSize', 'normal');
   let focusedAlgorithms = read('rg2.focusedAlgorithms', {});
   if (!focusedAlgorithms || typeof focusedAlgorithms !== 'object' || Array.isArray(focusedAlgorithms)) focusedAlgorithms = {};
@@ -52,7 +53,7 @@
     {id:'pll', title:'PLL тренажер', description:'Распознавание PLL по сторонам кубика.'},
     {id:'alphabet', title:'Тренажер азбуки', description:'Буквы элементов для слепой сборки.'},
     {id:'blind-3x3', title:'Блайнд 3×3', description:'Разбери скрамбл по азбуке Чечнева, запомни образы и проверь шаги на 3D-кубе.'},
-    {id:'solver', title:'Решатель', description:'Выбери кубик 2×2, 3×3 или 4×4 и получи пошаговое решение на 3D-модели.'},
+    {id:'solver', title:'Решатель', description:'Выбери кубик 2×2, 3×3, 4×4 или 5×5 и получи пошаговое решение на 3D-модели.'},
     {id:'virtual-puzzles', title:'Виртуальные головоломки', description:'Собирай кубы 2×2–50×50, пирамиды и додекаэдры. Касания, свайпы и подсказки.'}
   ];
   function normalizeTool(id) { return ({azbuka:'alphabet',plltest:'pll',scrmbl:'scramble',scrambler:'scramble'})[String(id).toLowerCase()] || String(id).toLowerCase(); }
@@ -199,7 +200,7 @@
       result.id=normalizeTool(result.id);
       if(result.id==='cfop-solver'){result.id='solver';result.size=3;}
       if(result.id==='solver'){
-        if(['2','3','4'].includes(String(result.size)))result.size=Number(result.size);
+        if(['2','3','4','5'].includes(String(result.size)))result.size=Number(result.size);
         else delete result.size;
       }
     }
@@ -294,16 +295,17 @@
   }
   function collectionFooter() {return `<div class="collection-footer"><span class="footer-text">${icon('book')} TwistForge · Библиотека алгоритмов</span><span class="footer-mark">learn. solve. repeat.</span></div>`;}
   function phaseName(phase) {return phases.get(phase.id)?.title || phaseTrail(phase.id).slice(-1)[0]?.title || phase.id;}
-  function renderFour(phase,item){
+  function renderLargeCourse(phase,item){
+    const size=phase.five?'5×5':'4×4';
     const host=document.createElement('section'), controller=new AbortController();
     const {signal}=controller;
     toolDisposer=()=>controller.abort();
     $('#content').replaceChildren(host);
-    host.textContent='Открываю курс 4×4…';
-    import('./four/course.mjs').then(module=>{
+    host.textContent=`Открываю курс ${size}…`;
+    (phase.five?import('./five/course.mjs'):import('./four/course.mjs')).then(module=>{
       if(!signal.aborted&&host.isConnected)
         return module.mount(host,{phase,item,phases,signal,trainerData,icon,esc,toast,copy:copyText,openItem,navigate,favorites,source:route.source,scramble:route.scramble});
-    }).catch(error=>{if(!signal.aborted)host.textContent='Не удалось открыть курс 4×4. '+error.message;});
+    }).catch(error=>{if(!signal.aborted)host.textContent=`Не удалось открыть курс ${size}. `+error.message;});
   }
   function renderPocket(phase,item){
     const host=document.createElement('section'), controller=new AbortController();
@@ -344,7 +346,7 @@
   function renderBigMenu(){
     const choices=[
       [4,'BEGIN_4X4','Первая сборка, Яу, Hoya, паритеты и сборка вслепую.','BIG_MAIN-0'],
-      [5,'BEGIN_5X5','Центры, винги, сложные ситуации и ускорения.','BIG_MAIN-2'],
+      [5,'BEGIN_5X5','Центры, тройные рёбра, Яу 5, Hoya и сборка вслепую.','BIG_MAIN-2'],
       [6,'SIZE_6','6×6, 8×8, 10×10 и далее','BIG_MAIN-3'],
       [7,'SIZE_7','7×7, 9×9, 11×11 и далее']
     ];
@@ -358,27 +360,27 @@
     $('[data-big]').onclick=()=>open(7);
     $('.big-custom').onsubmit=e=>{e.preventDefault();open($('#big-order').valueAsNumber);};
   }
-  function renderBigLessons(phase){
-    const five=phase.id==='BEGIN_5X5',n=five?5:bigSize(route.size);
-    const lessons=five?phase.items:bigLessons();
-    if(!five)setBreadcrumbs(bigTrail(n));
-    const art=five?'BEGIN_5X5':n===7?'SIZE_7':n===6?'SIZE_6':null;
+  function renderBigLessons(){
+    const n=bigSize(route.size);
+    const lessons=bigLessons();
+    setBreadcrumbs(bigTrail(n));
+    const art=n===7?'SIZE_7':n===6?'SIZE_6':null;
     const play={type:'tool',id:'virtual-puzzles',kind:'cube',size:n};
     const back=esc(JSON.stringify({type:'phase',id:'BIG_MAIN'}));
-    const savedId=five?'BIG_MAIN-2':'BIG_MAIN-3';
+    const savedId='BIG_MAIN-3';
     const mark=n<=6?`<button class="card-favorite" aria-label="Избранное" data-favorite="${savedId}" aria-pressed="${favorites.has(savedId)}">${icon('star')}</button>`:'';
     $('#content').innerHTML=`<div class="fc-top"><button class="back-link" data-route="${back}">${icon('back')} Большие кубы</button>${mark}</div>`+
-      hero(`Кубик ${n}×${n}`,five?'От первого центра до последней пары рёбер.':`Общие приёмы сборки для ${n%2?'нечётных кубов от 7×7':'чётных кубов от 6×6'}.`,art,five?'Большие кубы':bigFamily(n))+
+      hero(`Кубик ${n}×${n}`,`Общие приёмы сборки для ${n%2?'нечётных кубов от 7×7':'чётных кубов от 6×6'}.`,art,bigFamily(n))+
       `<div class="fc-actions"><button class="fc-primary" data-route="${esc(JSON.stringify(play))}">Виртуальный ${n}×${n}</button></div>
-      <div class="section-heading"><h2>${five?'Пошаговая сборка':'Общие приёмы'}</h2></div>
+      <div class="section-heading"><h2>Общие приёмы</h2></div>
       <div class="menu-grid">${lessons.map((it,i)=>card(it,i)).join('')}</div>`+collectionFooter();
   }
   function renderPhase() {
     const phase=phases.get(route.id);if(!phase){renderMissing();return;}
     const title=phaseName(phase);setBreadcrumbs(phaseTrail(phase.id));
     if(phase.id==='BIG_MAIN')return renderBigMenu();
-    if(phase.id==='BEGIN_5X5'||phase.id==='BIG_CUBES')return renderBigLessons(phase);
-    if(phase.four)return renderFour(phase);
+    if(phase.id==='BIG_CUBES')return renderBigLessons();
+    if(phase.four||phase.five)return renderLargeCourse(phase);
     if(phase.pocket)return renderPocket(phase);
     if(phase.id==='BLIND')return renderBlindCourse();
     if(phase.id==='G2F' && window.TwistForgeCourse){
@@ -547,7 +549,7 @@
     const item=items.get(route.id);if(!item){renderMissing();return;}
     const big=item.phaseId==='BIG_CUBES'&&item.id!=='BIG_CUBES-1';
     const trail=big?bigTrail(bigSize(route.size)):isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.title}]);
-    if(item.four)return renderFour(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
+    if(item.four||item.five)return renderLargeCourse(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.pocket)return renderPocket(phases.get(item.phaseId),item);
     if(item.phaseId==='BLIND')return renderBlindCourse(item);
     const backRoute=big?trail.at(-1).route:isAboutItem(item)?{type:'settings'}:item.phaseId==='__EXTRAS__'?{type:'extras'}:{type:'phase',id:item.phaseId};
@@ -697,7 +699,7 @@
       let cancelled=false,dispose=null;toolDisposer=()=>{cancelled=true;dispose?.();};
       const initialSpec=route.kind||route.size?{kind:route.kind||'cube',size:Number(route.size)||3}:route.source==='cfop'?{kind:'cube',size:3}:null;
       const initialState=route.source==='cfop'?read('rg2.cfop.input',null):null;
-      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:route.source==='four'&&initialSpec?.size===4?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:()=>navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
+      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:()=>navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
       return;
     }
     if(tool.id==='solver'){

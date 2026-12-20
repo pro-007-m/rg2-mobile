@@ -1,0 +1,9 @@
+.five-sol .four-sol-face>div{grid-template-columns:repeat(5,minmax(0,1fr))}
+.five-sol .four-sol-face button:disabled{opacity:1;color:#141c2b;font:700 clamp(10px,2.4cqw,14px)/1 var(--heading-font);cursor:default}
+.five-sol .four-sol-face button.five-dark{color:white}
+.five-sol .five-progress{font-size:14px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.five-sol .four-sol-single{max-width:270px}
+.five-sol .four-sol-paint{display:grid;gap:12px}
+.five-sol .four-sol-net:not(.four-sol-single) .four-sol-face button:disabled{font-size:clamp(8px,1.9cqw,13px)}
+.five-sol .four-sol-net:not(.four-sol-single) .four-sol-face button{overflow:hidden}
+@container(max-width:360px){.five-sol .four-sol-line .four-sol-button{padding-inline:7px;font-size:14px}}

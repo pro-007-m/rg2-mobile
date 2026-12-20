@@ -145,7 +145,7 @@
   const skewbs={SKEWB:'skewb',IVY:'ivy',CLOVER:'clover',REDI:'redi',CONTAINER:'skewb',TW_SKEWB:'skewb'};
   const variant={
     MAIN3X3:()=>cube({twist:-19}), G2F:()=>cube({faces:cross}), BLIND:()=>cube({extra:band}),
-    BLIND_4X4:()=>cube({n:4,extra:band}), 'MAIN_2X2-4':()=>cube({n:2,extra:band}),
+    BLIND_4X4:()=>cube({n:4,extra:band}), BLIND_5X5:()=>cube({n:5,extra:band}), 'MAIN_2X2-4':()=>cube({n:2,extra:band}),
     MAIN_2X2:()=>cube({n:2,twist:-20}), BEGIN_2X2:()=>cube({n:2}), ADVANCED_2X2:()=>cube({n:2,twist:17}),
     ORTEGA:()=>cube({n:2,faces:['Y','GGhh','BBcc']}), CLL:()=>cube({n:2,faces:['YYWG','RYhh','YOcc']}),
     SIZE_6:()=>cube({n:6}), SIZE_7:()=>cube({n:7}), BIG_MAIN:()=>cube({n:5,twist:-20}), BIG_CUBES:()=>cube({n:6,twist:19}),
@@ -213,6 +213,7 @@
     });
   }
   function tile(item){
+    if(item.five)return cover(item.target_phase||item.phaseId||'BEGIN_5X5');
     if(item.four)return cover(item.target_phase||item.phaseId||'BEGIN_4X4');
     if(item.pocket)return pocketTile(item);
     if(item.target_phase==='F2L_CASES')return target('F2L');
